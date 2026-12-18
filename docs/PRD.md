@@ -1,10 +1,10 @@
 # Study Canvas — Product Requirements Document
 
-**Status:** Draft v2  
-**Repository:** `chndranndr/study-canvas`  
-**Primary platform:** Android tablet  
-**Architecture:** Android-only, local-first, managed AI API  
-**Product type:** AI-assisted Japanese learning workspace
+**Status:** Draft v3
+**Repository:** `chndranndr/study-canvas`
+**Primary platform:** Android tablet
+**Architecture:** Android-only, local-first, deterministic sentence generation + optional managed AI API
+**Product type:** Japanese handwriting & production learning workspace
 
 ---
 
@@ -16,9 +16,9 @@ Instead of presenting Japanese lessons as linear screens, flashcards, or chat me
 
 The product is intentionally **local-first**. Durable learner state lives on the Android device. The app does not require a custom Node/Fastify backend for the MVP.
 
-> Curated JSON owns curriculum facts and existing reviewed lesson content. AI only adds optional grammar enrichment and generates sentence-production practice. Recognition and grading are deterministic/local.
+> Curated JSON owns curriculum facts, reviewed lesson content, and enriched lexicon/template data. Sentence-production practice is generated deterministically on-device by default (with Gemini AI kept as an optional generation-only mode). Recognition and grading are 100% deterministic and local.
 
-The bundled JSON file (`grammar_n5.json`) is the curriculum source of truth for all 72 N5 lessons. AI is only an optional bounded generator for supplemental explanation notes and exactly 10 sentence-production handwriting exercises. Handwriting recognition and answer checking are completely local and deterministic.
+The bundled JSON datasets (`grammar_n5.json`, enriched `vocabulary_n5.json`, and `grammar_templates_n5.json`, rolling out N5 end-to-end first on a multi-level N5–N1 pipeline; see [deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md)) are the curriculum source of truth. Supplemental 10-exercise sentence-production practice (English prompts, progressive hints, dual-script Kanji + Kana accepted answers) is synthesized locally by `DeterministicGrammarLessonGenerator` by default, while `GeminiGrammarLessonGenerator` remains an opt-in Settings mode. Sentence generation and grading work offline by default. Handwriting recognition runs on device after the initial ML Kit language model download.
 
 Core learning loop:
 
@@ -73,14 +73,14 @@ The default practice experience should resemble:
 
 ```text
 Practice 1
-Saya ingin pergi ke Jepang.
+I want to go to Japan.
 -----------------------------------------
 [ large handwriting area ]
 
 recognized text / concise feedback
 
 Practice 2
-Saya ingin makan sushi.
+I want to eat sushi.
 -----------------------------------------
 [ large handwriting area ]
 
@@ -96,15 +96,16 @@ Hints reveal information gradually instead of immediately exposing the answer.
 
 If a learner frequently requests romaji, the tutor should not simply provide more romaji. It should infer possible kana weakness and adapt practice accordingly.
 
-### 4.7 Curated JSON owns curriculum; AI is generation-only; checking is deterministic
+### 4.7 Curated JSON owns curriculum; generation is deterministic by default (AI optional); checking is deterministic
 
-Curated JSON owns the 72 canonical N5 lessons, reviewed explanations, examples, and curated quizzes.
+Curated JSON owns the canonical lessons (72 N5 lessons in Milestone 1, phased toward N4–N1), reviewed explanations, examples, curated quizzes, enriched JLPT vocabulary, and grammar templates.
 
-AI is generation-only:
-- produces optional supplemental enrichment notes grounded in the selected `GrammarEntry`;
-- generates exactly 10 sentence-production handwriting exercises with accepted Japanese variants.
+Lesson generation (`GrammarLessonGenerator`) is bounded and schema-validated:
+- `DeterministicGrammarLessonGenerator` (default, 100% offline): synthesizes enrichment notes and exactly 10 English-prompted sentence-production handwriting exercises from the enriched lexicon, `JapaneseConjugator`, and grammar templates, emitting both Kanji and full-Kana accepted answers;
+- `GeminiGrammarLessonGenerator` (optional opt-in mode in Settings): produces the exact same validated 10-exercise contract when a user saves a key and explicitly enables Gemini for regeneration.
 
 Deterministic application logic owns:
+- lexicon-and-template sentence synthesis and morphological inflection;
 - ML Kit candidate recognition;
 - `DeterministicAnswerChecker` (Unicode NFKC, whitespace stripping, punctuation stripping);
 - curated quiz validation against `answer_raw`;
@@ -141,7 +142,7 @@ A self-directed learner who:
 
 ### Initial target range
 
-MVP content targets approximately JLPT N5–N4 while keeping the content model expandable toward N3 and beyond.
+Milestone 1 ships complete JLPT N5 coverage end-to-end (72 lessons + 738 vocabulary entries) on a multi-level pipeline and engine designed for phased rollout across N4, N3, N2, and N1.
 
 ---
 
@@ -151,14 +152,14 @@ MVP content targets approximately JLPT N5–N4 while keeping the content model e
 2. Support movable read-only lesson/reference elements.
 3. Support low-latency stylus handwriting.
 4. Recognize Japanese handwriting from stroke data.
-5. Let the learner complete many sentence-production exercises on one open canvas.
+5. Let the learner complete many English-prompted sentence-production exercises on one open canvas.
 6. Provide progressive hints without covering the writing area.
-7. Grade recognized Japanese answers and explain mistakes.
-8. Maintain persistent learner mastery and mistake history locally.
-9. Run an adaptive probe to estimate the learner's knowledge frontier.
-10. Let the AI tutor choose a bounded next pedagogical action.
+7. Check recognized Japanese answers deterministically against accepted Kanji, full-Kana, and grammatical variants with zero model calls.
+8. Maintain persistent learner progress and attempt evidence locally.
+9. Generate 10 novel sentence-production exercises offline by default from the enriched lexicon and grammar templates (`DeterministicGrammarLessonGenerator`).
+10. Keep `GeminiGrammarLessonGenerator` available as an optional, schema-validated Settings mode.
 11. Persist durable product state in on-device Room/SQLite.
-12. Keep the app usable for reading, writing, recognition, and deterministic review when AI is unavailable.
+12. Keep the entire core loop (reading, generating exercises, writing, recognition, and deterministic checking) 100% usable offline without AI configured.
 
 ---
 
@@ -359,13 +360,13 @@ Contains concise AI feedback associated with an exercise, text range, or writing
 
 Example prompt:
 
-> Saya ingin pergi ke Jepang.
+> I want to go to Japan.
 
 Initial state:
 
 ```text
 Practice 1
-Saya ingin pergi ke Jepang.
+I want to go to Japan.
 
 ------------------------------------------------
 large open handwriting space
@@ -377,24 +378,22 @@ Hint
 Learner writes:
 
 ```text
-わたしは日本に行きたいです。
+日本に行きたいです。
 ```
+
+(or full-kana `にほんにいきたいです。` / directional variant `日本へ行きたいです。`)
 
 End-to-end flow:
 
 1. Android captures raw ink strokes with Jetpack Ink.
-2. Raw strokes are persisted locally.
-3. ML Kit Digital Ink produces Japanese candidates.
-4. Recognized text is stored as an attempt draft.
-5. Local deterministic logic calculates immediately available evidence.
-6. The app sends only the required attempt context to `AiTutorClient` when semantic grading or explanation is needed.
-7. The AI returns structured grading/feedback or a bounded next action.
-8. The app validates the result.
-9. Local deterministic engines update mastery, mistakes, and review state.
-10. Feedback appears inline near the writing.
-11. The learner continues to the next exercise on the same canvas.
+2. Raw strokes are persisted locally in Room.
+3. ML Kit Digital Ink produces bounded Japanese recognition candidates locally.
+4. `DeterministicAnswerChecker` normalizes candidates (Unicode NFKC, whitespace removal, terminal punctuation stripping) and matches them locally against the exercise's dual-script `acceptedAnswers` (zero AI / network calls).
+5. Local deterministic persistence records the attempt and updates progress evidence.
+6. Concise correct/incorrect feedback and matched/revealed answers appear inline near the writing.
+7. The learner retries or continues directly to the next exercise on the same canvas.
 
-AI failure must not lose raw ink or prevent the learner from continuing local practice.
+Optional AI unavailability or failure never loses raw ink or blocks generating and checking local practice.
 
 ---
 
@@ -403,39 +402,29 @@ AI failure must not lose raw ink or prevent the learner from continuing local pr
 ### Hint 0 — Prompt only
 
 ```text
-Saya ingin pergi ke Jepang.
+I want to go to Japan.
 ```
 
 ### Hint 1 — Vocabulary
 
 ```text
-Jepang -> 日本
-pergi -> 行く
-ingin melakukan -> ～たい
+Japan = 日本, go = 行く
 ```
 
 ### Hint 2 — Grammar pattern
 
-```text
-N は Place に Vたいです
-```
-
-or:
+Exact canonical `grammar.pattern` for the lesson, e.g.:
 
 ```text
-____ は ____ に ____たいです。
+Vたいです
 ```
 
 ### Hint 3 — Reading aid
 
-Romaji appears only as a late fallback and should preferably be token-level rather than a full answer.
+Kana reading fallback for key words (or romaji fallback where applicable), without revealing the full conjugated answer:
 
 ```text
-行く
-iku
-
-たいです
-tai desu
+日本 = にほん, 行く = いく
 ```
 
 ### Final fallback — Show answer
@@ -462,7 +451,9 @@ Correctness without hints contributes stronger mastery evidence than correctness
 
 ## 13. Grading Model
 
-Grading separates several dimensions.
+> **MVP Authority Rule:** Answer checking is 100% deterministic and local via `DeterministicAnswerChecker` (Unicode NFKC normalization, whitespace stripping, terminal punctuation stripping, and exact match against pre-generated Kanji, full-Kana, and grammatical `acceptedAnswers`). No LLM or network call is ever used to grade learner handwriting.
+
+Future local diagnostic extensions may separate several dimensions without delegating correctness authority to an LLM:
 
 ### 13.1 Handwriting recognition confidence
 
@@ -725,15 +716,15 @@ Prefer active handwritten production and allow repeated exercises on the same ca
 
 ### Step 5 — Grade
 
-Combine handwriting recognition, deterministic evidence, and AI semantic judgment where useful.
+Evaluate ML Kit handwriting recognition candidates deterministically against curated `answer_raw` or generated dual-script `acceptedAnswers` via `DeterministicAnswerChecker` (zero model calls).
 
 ### Step 6 — Update learner state
 
-Deterministic engines update mastery, mistakes, and review scheduling locally.
+Deterministic engines update attempt evidence, mastery, mistakes, and review scheduling locally.
 
 ### Step 7 — Adapt
 
-AI may choose one bounded next pedagogical action.
+Local deterministic rules (or future bounded decision helpers) surface due reviews or fresh regenerated practice batches.
 
 ### Step 8 — Review
 
@@ -741,63 +732,42 @@ Weak or decaying concepts return to the learning queue.
 
 ---
 
-## 20. AI Tutor Boundary
+## 20. Lesson Generation & Optional AI Boundary
 
-The project does not use Pi Agent SDK in the MVP.
+The project does not use Pi Agent SDK or an LLM tutor loop in the MVP.
 
-The Android app depends on a small provider-neutral interface such as:
-
-```text
-AiTutorClient
-```
-
-### AI responsibilities
-
-AI may:
-
-- evaluate semantic correctness and naturalness;
-- explain a mistake;
-- generate a bounded exercise variation;
-- choose what to practice next from allowed actions;
-- diagnose unusual mistakes;
-- choose a useful hint style;
-- create concise annotation content.
-
-### AI must not own
-
-AI must not directly own:
-
-- Room/SQLite access;
-- persistence semantics;
-- mastery calculation;
-- SRS interval calculation;
-- canonical dependency rules;
-- arbitrary state mutation;
-- application navigation.
-
-### Primary MVP provider path
-
-Preferred:
+The Android app depends on a narrow, provider-neutral generation interface:
 
 ```text
-Android
-  |
-Firebase AI Logic
-  |
-Gemini
+GrammarLessonGenerator
+  |-- DeterministicGrammarLessonGenerator (Default: offline lexicon + conjugator + templates)
+  `-- GeminiGrammarLessonGenerator (Optional: opt-in Settings mode via user API key)
 ```
 
-Reason: the app can use a managed mobile-oriented AI path without operating a custom backend or embedding a production provider secret directly in the APK.
+### Generation responsibilities
 
-### Alternative adapters
+`GrammarLessonGenerator` (and optional Gemini mode when enabled) may only:
 
-Future adapters may include:
+- produce concise supplemental grammar enrichment grounded in the selected `GrammarEntry`;
+- generate exactly 10 English-prompted sentence-production handwriting exercises with validator-compliant hints (`vocabulary`, exact `grammar.pattern`, `readingFallback`) and dual-script Japanese `acceptedAnswers`.
 
-- user-supplied API key for personal/dev use;
-- a tiny serverless proxy for another model provider;
-- another managed mobile-safe AI gateway.
+### AI must never own
 
-The domain layer must not depend on provider-specific response types.
+AI must not own:
+
+- default offline exercise generation (`DeterministicGrammarLessonGenerator` owns the default offline path);
+- answer grading or semantic correctness judgment;
+- Room/SQLite access or persistence semantics;
+- mastery or SRS interval calculation;
+- canonical curriculum or vocabulary facts;
+- arbitrary state mutation or application navigation.
+
+### Generator modes
+
+1. **Default mode (`Local Deterministic`)**: On-device `TemplateSentenceEngine` + `JapaneseConjugator` + enriched JLPT lexicon (`zero network`, `<50 ms`, formally verified across all bundled lessons).
+2. **Optional mode (`Gemini AI`)**: User-configured API key stored via `ApiKeyStorage` in Settings; responses must pass `GeneratedLessonValidator` before Room snapshot persistence, and failures preserve the previous valid snapshot.
+
+The domain layer does not depend on provider-specific response types.
 
 ---
 
@@ -1130,16 +1100,16 @@ Required flow:
 1. Open lesson canvas.
 2. Display movable/collapsible reference material.
 3. Pan and zoom.
-4. Show several Indonesian sentence-production prompts on the same open canvas.
-5. Write answers with a stylus.
+4. Generate and show 10 English sentence-production prompts on the same open canvas offline via `DeterministicGrammarLessonGenerator`.
+5. Write answers with a stylus (Kanji+Okurigana or full Kana).
 6. Capture vector strokes with Jetpack Ink.
 7. Persist strokes locally.
 8. Recognize Japanese using ML Kit Digital Ink.
 9. Show recognized text inline.
-10. Grade the answer using deterministic logic plus AI where required.
-11. Update attempt, mistake, mastery, and review state in Room.
+10. Check the answer locally via `DeterministicAnswerChecker` with zero model calls.
+11. Update attempt and learning evidence state in Room.
 12. Render concise feedback near the learner's answer.
-13. Allow retry or continue directly to the next exercise on the same canvas.
+13. Allow retry, regeneration of a fresh 10-sentence batch, or continuation directly to the next exercise on the same canvas.
 14. Restore lesson state after reopening.
 
 Initial exercise set: at least five `～たいです` exercises with particle variation.
@@ -1194,13 +1164,20 @@ Do this before building the remaining learning features.
 - hint evidence;
 - review schedule.
 
-### Phase 5 — AI tutor
+### Phase 5 — JSON-backed curriculum & deterministic checking — complete
 
-- managed AI provider integration;
-- structured output validation;
-- adaptive next-action decision;
-- concise remediation/explanations;
-- bounded exercise generation.
+- canonical 72-lesson N5 grammar dataset and 3 curated quizzes per lesson;
+- non-grammar Kana, Vocabulary, and Kanji deterministic writing repositories;
+- `GrammarLessonGenerator` + `GeneratedLessonValidator` contract;
+- local `DeterministicAnswerChecker` with zero AI grading calls.
+
+### Phase 5.5 — Deterministic lexicon-and-template sentence generator ([#13](https://github.com/chndranndr/study-canvas/issues/13)) — active plan
+
+- `scripts/curriculum_pipeline.py` offline enrichment and zero-drift asset sync (`data/raw/` -> `data/` & `assets/content/`);
+- `JapaneseConjugator`, `PromptRealizer`, and `TemplateSentenceEngine` (dual-script Kanji + Kana accepted answers, English `promptEn`);
+- N5 end-to-end rollout first (72 lessons + 738 vocabulary entries) on a multi-level N5–N1 foundation;
+- `Local Deterministic` as default offline generator, keeping `Gemini AI` as an optional Settings mode;
+- formal verification gates (`FV-1`..`FV-5`) wired into `python scripts/repo.py eval` and `doctor`.
 
 ### Phase 6 — Probe
 
@@ -1257,70 +1234,65 @@ AI provider or prompt changes should be checked against this set before release.
 ```text
 study-canvas/
 ├── android/
-│   └── app/
-│       └── src/main/java/dev/studycanvas/app/
-│           ├── data/
-│           │   ├── db/
-│           │   ├── dao/
-│           │   └── repository/
-│           ├── domain/
-│           │   ├── grading/
-│           │   ├── mastery/
-│           │   ├── probe/
-│           │   ├── review/
-│           │   └── curriculum/
-│           ├── handwriting/
-│           ├── ai/
-│           │   ├── AiTutorClient.kt
-│           │   ├── TutorDecision.kt
-│           │   └── firebase/
-│           └── ui/
-│               ├── home/
-│               └── canvas/
+│   └── app/src/main/
+│       ├── assets/content/          # mirrored canonical grammar, vocabulary, kana, kanji, templates
+│       └── java/dev/studycanvas/app/
+│           ├── canvas/              # world-space canvas models, ExerciseState, LocalCanvasRepository
+│           ├── checker/             # AnswerNormalizer, DeterministicAnswerChecker
+│           ├── data/                # Room AppDatabase, DAOs, entities, LearningEvidence
+│           ├── generator/           # JapaneseConjugator, PromptRealizer, TemplateSentenceEngine (#13)
+│           ├── grammar/             # GrammarModels, FuriganaUtils, GrammarContentRepository
+│           ├── ink/                 # Jetpack Ink authoring, geometry, ML Kit recognizer, LocalInkRepository
+│           ├── tutor/               # GrammarLessonGenerator, validator, Deterministic & optional Gemini adapters
+│           ├── ui/                  # FantasyTheme, StudyCanvasScreen
+│           └── writing/             # Kana, Vocabulary, and Kanji writing repositories
+├── data/                            # raw N5-N1 datasets (data/raw/) and canonical mirrored JSON
 ├── docs/
+│   ├── index.md
 │   ├── PRD.md
-│   └── architecture.md
+│   ├── architecture.md
+│   ├── knowledge-base.md
+│   └── deterministic-sentence-generator-plan.md
+├── scripts/
+│   ├── repo.py
+│   ├── curriculum_pipeline.py       # planned (#13): enrichment, sync, and --verify gate
+│   ├── build-apk.bat
+│   └── run-tablet-emulator.bat
 └── README.md
 ```
-
-The existing `server/` directory is transitional and should be removed after the Android local-first migration is complete.
 
 ---
 
 ## 38. Open Product Decisions
 
-These do not block the next vertical slice:
+Resolved in [deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md) ([#13](https://github.com/chndranndr/study-canvas/issues/13)):
+- **Default generator vs AI**: Local deterministic lexicon-and-template generation is the offline default; Gemini AI is kept as an optional Settings mode.
+- **Exercise prompt language**: English (`promptEn`).
+- **Curriculum rollout order**: Phased starting with complete N5 coverage end-to-end on a multi-level-ready N5–N1 pipeline.
 
-1. Whether user-created notes become first-class canvas elements.
-2. Exact handwriting quality scoring beyond recognition confidence.
-3. Whether full-sentence romaji is ever allowed.
-4. Whether element movement is always enabled or uses layout/edit mode.
-5. Final mastery formula and calibration strategy.
-6. Exact SRS algorithm.
-7. Curated grammar content source and licensing.
-8. Whether lesson explanations are generated, templated, or hybrid.
-9. Which managed AI provider remains the default after MVP evaluation.
-10. Whether cross-device sync is ever necessary.
+Remaining open decisions (do not block Milestone 1):
+
+1. Whether user-created freeform text notes become first-class canvas elements.
+2. Exact handwriting stroke-order/calligraphy scoring beyond ML Kit recognition candidates.
+3. Whether element movement is always enabled or uses an explicit layout/edit toggle.
+4. Long-term mastery and SRS (e.g., FSRS) scheduling calibration once multi-level N4–N1 packs land.
+5. Whether cross-device sync is ever necessary beyond single-tablet local storage.
 
 ---
 
 ## 39. Definition of MVP Done
 
-The MVP is done when a learner can install the Android app on a tablet and complete this sequence without developer intervention:
+The MVP is done when a learner can install the Android app on a tablet and complete this sequence completely offline (with no developer intervention or required API key):
 
-1. run an initial adaptive probe;
-2. receive an initial learning recommendation;
-3. open a `～たいです` lesson canvas;
-4. move or collapse lesson reference material;
-5. zoom and pan naturally;
-6. complete several handwritten exercises on the same uncluttered canvas;
-7. use progressive hints;
-8. receive recognized Japanese text and concise structured AI corrections inline;
-9. have mastery, mistakes, ink, attempts, and review state persisted locally;
-10. receive a personalized next exercise or remediation from the AI tutor;
-11. continue practicing even if the AI service temporarily fails;
-12. close and reopen the lesson with local state preserved.
+1. browse the canonical N5 grammar library and non-grammar writing modes;
+2. open a lesson canvas (e.g., `Vたいです`) with movable/collapsible native lesson text and 3 curated quizzes;
+3. zoom and pan naturally in world coordinates while writing with palm rejection;
+4. generate 10 novel English-prompted sentence-production exercises locally on the uncluttered canvas (and regenerate fresh 10-sentence batches on demand);
+5. use progressive hints (vocabulary, exact grammar pattern, reading aid);
+6. handwrite Japanese answers (in Kanji or full Kana) and receive inline ML Kit recognition + deterministic local checking (`DeterministicAnswerChecker`) with zero network calls;
+7. optionally toggle Gemini AI generation in Settings when an API key is configured, without losing offline usability when unconfigured or offline;
+8. have layouts, vector ink strokes, generated snapshots, and attempt evidence persisted locally in Room and restored after reopening the app.
 
 At that point the core product hypothesis has been validated:
 
-> **A stylus-first open practice canvas, local learner memory, and a bounded AI tutor can provide a more focused Japanese production-learning experience than a conventional linear quiz or chat interface.**
+> **A stylus-first open practice canvas, deterministic lexicon-backed sentence generation and checking, and local Room persistence provide a fast, distraction-free Japanese production-learning experience without requiring a live LLM or backend in the critical loop.**

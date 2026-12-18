@@ -22,6 +22,7 @@ fun JetpackInkAuthoringLayer(
     onStrokesFinished: (List<Stroke>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val latestBrush by rememberUpdatedState(brush)
     val latestOnFinished by rememberUpdatedState(onStrokesFinished)
     val latestViewportScale = rememberUpdatedState(viewportScale)
 
@@ -64,7 +65,7 @@ fun JetpackInkAuthoringLayer(
                                 startStroke(
                                     event = event,
                                     pointerId = activePointerId,
-                                    brush = brush,
+                                    brush = latestBrush,
                                     motionEventToWorldTransform =
                                         createMotionEventToWorldTransform(latestViewportScale.value),
                                 )
@@ -86,7 +87,7 @@ fun JetpackInkAuthoringLayer(
                                 startStroke(
                                     event = event,
                                     pointerId = activePointerId,
-                                    brush = brush,
+                                    brush = latestBrush,
                                     motionEventToWorldTransform =
                                         createMotionEventToWorldTransform(latestViewportScale.value),
                                 )

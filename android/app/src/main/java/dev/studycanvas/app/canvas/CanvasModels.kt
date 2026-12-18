@@ -94,6 +94,7 @@ sealed interface CanvasElementContent {
         val revealAnswer: String = acceptedAnswers.firstOrNull().orEmpty(),
         val targetConceptId: String = "tai-desu",
         val solution: String = revealAnswer,
+        val exerciseInstanceId: String? = null,
     ) : CanvasElementContent
 }
 
@@ -143,7 +144,7 @@ fun createGrammarLessonCanvas(
         id = "grammar-${grammar.id}-material",
         kind = CanvasElementKind.LESSON_TEXT,
         position = WorldPoint(180f, 100f),
-        size = WorldSize(880f, 480f),
+        size = WorldSize(674f, 480f),
         zIndex = 10,
         readOnly = true,
         movable = true,
@@ -159,12 +160,26 @@ fun createGrammarLessonCanvas(
         ),
     )
 
-    var currentY = 620f
+    var currentY = 292f
+    generatedExercises.forEachIndexed { index, exercise ->
+        elements += CanvasElement(
+            id = exercise.exerciseInstanceId ?: "grammar-${grammar.id}-exercise-${index + 1}",
+            kind = CanvasElementKind.EXERCISE,
+            position = WorldPoint(916f, currentY),
+            size = WorldSize(880f, 440f),
+            zIndex = 5,
+            readOnly = true,
+            movable = false,
+            content = exercise,
+        )
+        currentY += 680f
+    }
+
     grammar.quiz.forEach { quiz ->
         elements += CanvasElement(
             id = "grammar-${grammar.id}-quiz-${quiz.id}",
             kind = CanvasElementKind.CURATED_QUIZ,
-            position = WorldPoint(180f, currentY),
+            position = WorldPoint(916f, currentY),
             size = WorldSize(880f, 260f),
             zIndex = 8,
             readOnly = true,
@@ -174,21 +189,7 @@ fun createGrammarLessonCanvas(
                 lessonId = grammar.id,
             ),
         )
-        currentY += 280f
-    }
-
-    generatedExercises.forEachIndexed { index, exercise ->
-        elements += CanvasElement(
-            id = "grammar-${grammar.id}-exercise-${index + 1}",
-            kind = CanvasElementKind.EXERCISE,
-            position = WorldPoint(180f, currentY),
-            size = WorldSize(880f, 440f),
-            zIndex = 5,
-            readOnly = true,
-            movable = false,
-            content = exercise,
-        )
-        currentY += 480f
+        currentY += 380f
     }
 
     return LessonCanvas(

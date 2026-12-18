@@ -3,9 +3,14 @@ package dev.studycanvas.app.ink
 import dev.studycanvas.app.data.InkDao
 import dev.studycanvas.app.data.InkStrokeEntity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+
+// ponytail: one process-wide lock keeps route recreation safe; shard by exercise only if concurrent canvases matter.
+private val inkPersistenceMutex = Mutex()
 
 class LocalInkRepository(
     private val inkDao: InkDao,
@@ -14,35 +19,70 @@ class LocalInkRepository(
     override suspend fun loadStrokes(
         lessonId: String,
         exerciseElementId: String,
-    ): List<InkStroke> = withContext(Dispatchers.IO) {
-        val entities = inkDao.getStrokes(lessonId, exerciseElementId)
-        entities.mapNotNull { parseStrokeEntity(it) }
+    ): List<InkStroke> = inkPersistenceMutex.withLock {
+        withContext(Dispatchers.IO) {
+            val entities = inkDao.getStrokes(lessonId, exerciseElementId)
+            entities.mapNotNull { parseStrokeEntity(it) }
+        }
     }
 
     override suspend fun saveStroke(
         lessonId: String,
         exerciseElementId: String,
         stroke: InkStroke,
-    ) = withContext(Dispatchers.IO) {
-        val entity = InkStrokeEntity(
-            id = stroke.id,
-            lessonId = lessonId,
-            exerciseElementId = exerciseElementId,
-            sequence = stroke.sequence,
-            toolType = stroke.toolType,
-            brushJson = stroke.brush.toJson().toString(),
-            pointsJson = stroke.points.toJson().toString(),
-        )
-        inkDao.insertStroke(entity)
+    ) = saveStrokes(lessonId, exerciseElementId, listOf(stroke))
+
+    override suspend fun saveStrokes(
+        lessonId: String,
+        exerciseElementId: String,
+        strokes: List<InkStroke>,
+    ) = inkPersistenceMutex.withLock {
+        withContext(Dispatchers.IO) {
+            strokes.forEach { stroke ->
+                inkDao.insertStroke(stroke.toEntity(lessonId, exerciseElementId))
+            }
+        }
     }
 
     override suspend fun deleteStroke(
         lessonId: String,
         exerciseElementId: String,
         strokeId: String,
-    ) = withContext(Dispatchers.IO) {
-        inkDao.deleteStroke(strokeId)
+    ) = inkPersistenceMutex.withLock {
+        withContext(Dispatchers.IO) {
+            inkDao.deleteStroke(strokeId)
+        }
     }
+
+    override suspend fun deleteStrokes(
+        lessonId: String,
+        exerciseElementId: String,
+        strokeIds: List<String>,
+    ) = inkPersistenceMutex.withLock {
+        withContext(Dispatchers.IO) {
+            strokeIds.forEach { inkDao.deleteStroke(it) }
+        }
+    }
+
+    override suspend fun deleteStrokesForExercise(
+        lessonId: String,
+        exerciseElementId: String,
+    ) = inkPersistenceMutex.withLock {
+        withContext(Dispatchers.IO) {
+            inkDao.deleteStrokesForExercise(lessonId, exerciseElementId)
+        }
+    }
+
+    private fun InkStroke.toEntity(lessonId: String, exerciseElementId: String): InkStrokeEntity =
+        InkStrokeEntity(
+            id = id,
+            lessonId = lessonId,
+            exerciseElementId = exerciseElementId,
+            sequence = sequence,
+            toolType = toolType,
+            brushJson = brush.toJson().toString(),
+            pointsJson = points.toJson().toString(),
+        )
 
     private fun InkBrushSpec.toJson(): JSONObject = JSONObject()
         .put("family", family)

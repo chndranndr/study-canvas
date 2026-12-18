@@ -384,6 +384,10 @@ def command_eval() -> int:
             "--tests",
             "dev.studycanvas.app.SmokePathTest",
             "--tests",
+            "dev.studycanvas.app.generator.*",
+            "--tests",
+            "dev.studycanvas.app.canvas.LocalCanvasRepositoryTest",
+            "--tests",
             "dev.studycanvas.app.grammar.GrammarDatasetTest",
             "--tests",
             "dev.studycanvas.app.checker.AnswerCheckerTest",
@@ -425,6 +429,8 @@ def command_gc(apply: bool) -> int:
 
 
 def command_doctor() -> int:
+    if _run([sys.executable, "scripts/curriculum_pipeline.py", "--verify"]):
+        return 1
     manifest, errors = _validate_manifest()
     errors.extend(_link_errors())
     errors.extend(_architecture_errors())

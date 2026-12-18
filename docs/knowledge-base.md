@@ -13,18 +13,28 @@ This is the current-state index for agents. The PRD and architecture document pr
 - Android tablet is the only MVP product surface; no custom backend is required.
 - Compose owns presentation, viewport pan/zoom, and world-to-screen rendering. Stored lesson and ink coordinates remain in world/local space; viewport state is presentation state.
 - Jetpack Ink owns stylus stroke capture/rendering. Pointer events are mapped through the inverse viewport scale before authoring so wet and persisted strokes share the same coordinate space.
-- Room/SQLite is the durable source of truth. AI generation is optional and bounded; deterministic local code owns recognition candidates, answer checking, and persistence rules.
+- Room/SQLite is the durable source of truth. Deterministic local code owns recognition candidates, answer checking, persistence rules, and the default lexicon-and-template sentence generator ([issue #13](https://github.com/chndranndr/study-canvas/issues/13)); Gemini AI generation remains an optional, schema-validated Settings mode.
+- Generated sentence-production prompts use English (`promptEn`), dual-script (`Kanji` + pure `Kana`) accepted answers, and phased JLPT rollout starting with N5 (`"1"`..`"72"`) on a multi-level-ready N5–N1 pipeline.
 - Lesson material remains native, read-only text rather than flattened images.
+- The Android study workspace uses a white canvas with native lesson text on the left, practice on the right and a floating stylus toolbar. Freehand annotations use the separate canvas-notes ink key in world units. Only exercise strokes enter handwriting recognition. Lesson upserts preserve existing ink when exercises change.
+- Generated exercise IDs are snapshot-scoped; progress projection filters attempts to canonical current exercise rows and keeps only the latest attempt per lesson/exercise, so regeneration cannot inherit stale evidence.
 
 See [architecture.md](architecture.md) for the full boundary and runtime-flow contract.
 
 ## Execution plans and completed work
 
-There is no active repository-local migration plan. Small changes use the task checklist and the review loop below; complex migrations should create a plan using the structure in the Kuskus workflow guidance before implementation.
+- N5 implementation and verification plan: [Deterministic sentence generator plan](deterministic-sentence-generator-plan.md) ([issue #13](https://github.com/chndranndr/study-canvas/issues/13)) — offline N5 data enrichment pipeline, on-device Kotlin conjugation/template sentence generator (N5 foundation first, optional Gemini mode), E2E scenarios, and formal verification gates.
+
+Small changes use the task checklist and the review loop below; complex migrations create or update a plan in `docs/` using the Kuskus plan structure before implementation.
 
 Completed milestones are represented by executable tests, CI, and the current source. Historical phase-gate files are ignored workspace artifacts and are not the current command or architecture source of truth.
 
 ## Quality
+
+- Run `python scripts/curriculum_pipeline.py` after editing reviewed N5 inputs in `data/raw/`. Run `python scripts/curriculum_pipeline.py --verify` to compare both checked-in copies byte for byte. Doctor runs verification before Gradle.
+- The N5 writing pack has 738 entries. The 178 entries in the reviewed pools are eligible for sentence generation. Only promote another level after reviewing its glosses, readings, word groups, grammar defects and template coverage.
+- The first local batch uses ordinal zero. Each successful regeneration persists the next ordinal in the exercise JSON. Version `v3-lexicon-deterministic` invalidates earlier generated content while retaining canonical layout positions. Exercise IDs include the snapshot timestamp so previous attempts remain historical.
+- The generator suite checks 72 lessons across five ordinals, 3,600 exercises in total, including serialization, kana answers, grading, and separation between successive batches. Timings measure generation with the pack loaded. Device startup and Room I/O are separate costs.
 
 - `python scripts/repo.py format` checks repository text hygiene without rewriting files.
 - `python scripts/repo.py check` runs the complete Android JVM test task through the Gradle wrapper.
@@ -35,10 +45,13 @@ Completed milestones are represented by executable tests, CI, and the current so
 The focused evaluation is intentionally behavior-oriented: it loads a canonical lesson, builds an exercise canvas, round-trips stylus ink through the local repository, grades a recognized answer deterministically, and persists the attempt. Device rendering and multi-touch remain an adapter-level manual check.
 
 - Device smoke evidence (2026-09-10, Galaxy Tab SM-X700): APK installed with `adb install -r`; `MainActivity` launched in foreground with no crash; toolbar taps and finger pan remained stable; the user manually verified pinch and reported a palm-first S Pen pass with the palm down first, no palm ink or canvas shift, and the S Pen stroke visible.
+- API 34 Pixel Tablet emulator, 2026-12-18. The debug APK started successfully, restored a lesson, generated a different offline batch, revealed all three hints, and returned retry feedback for an incorrect stylus stroke. The viewport zoomed from 67% to 97% and panned without moving stored content. The Gemini switch was disabled without a key.
+- A debug regeneration sample took about 38 ms with assets loaded. This measures synthesis and validation only. Cold start, device variability and language quality still need separate review.
 
 ## Reliability
 
 - Learner state, lesson state, ink, attempts, and review state persist locally through Room/SQLite.
+- Ink saves and deletes use a process-wide repository lock; multi-stroke batches cannot interleave with clear, and initial hydration gates authoring so late loads cannot overwrite new strokes.
 - Reading, writing, recognition, and deterministic checking remain usable when the optional AI service is unavailable.
 - AI output must be schema-validated before it can be rendered or persisted; AI cannot grade answers or mutate learning state directly.
 - Startup emits a structured `StudyCanvas` log event with `event`, `status`, and `surface` fields. Capture it with Android `logcat` when diagnosing a device run.
@@ -58,8 +71,6 @@ The focused evaluation is intentionally behavior-oriented: it loads a canonical 
 | No maintained Android instrumented smoke suite | `android/app/src/androidTest` is empty; device QA uses the documented ADB/emulator adapter. | Add a focused `androidTest` only when a repeatable interactive regression needs automation. |
 | Palm-first stylus input has no repeatable device check | Manual S Pen pass reported on Galaxy Tab SM-X700; `androidTest` is empty and ADB cannot reproduce a resting palm plus real stylus contact. | Add a focused instrumented gesture test or a repeatable hardware rig when available. |
 | No Kotlin formatter/linter dependency | The repository uses Gradle/JVM tests plus the repository text-hygiene check. | Add one stable formatter/linter only when style drift becomes a recurring failure. |
-| Optional Gemini enrichment needs network/model availability | The local-first path is deterministic, while model download/API calls are optional. | Keep offline behavior authoritative; add provider-specific checks only with a real integration environment. |
-| Curriculum copies lack a documented regeneration/sync command | Root `data/*.json` and bundled `android/app/src/main/assets/content/*.json` are both present; runtime reads the bundled assets. | Establish one canonical generation or sync check before changing curriculum ingestion. |
 | Historical ignored gate notes mention a removed server surface | `gates/` is ignored and contains stale server/npm commands. | Reconcile or remove those artifacts during an explicitly scoped maintenance task; do not use them as current checks. |
 
 ## Review loop

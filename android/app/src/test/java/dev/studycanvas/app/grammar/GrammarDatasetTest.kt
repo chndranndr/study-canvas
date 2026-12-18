@@ -1,5 +1,6 @@
 package dev.studycanvas.app.grammar
 
+import dev.studycanvas.app.GeneratorFixtures
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -311,7 +312,7 @@ class GrammarDatasetTest {
     @Test
     fun `deterministic generator generates valid exercises for all 72 lessons in dataset`() = kotlinx.coroutines.runBlocking {
         val dataset = dataSource.parse(grammarJson, enforceBundledInvariants = true)
-        val generator = dev.studycanvas.app.tutor.DeterministicGrammarLessonGenerator()
+        val generator = GeneratorFixtures.generator
         for (lesson in dataset.lessons) {
             val result = generator.generate(lesson, 10).getOrThrow()
             assertEquals("Lesson ${lesson.id} must generate 10 exercises", 10, result.exercises.size)

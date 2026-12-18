@@ -10,10 +10,10 @@ Ya Allâh! Sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang 
 - Keep the product tablet-first and stylus-first.
 - Keep canvas coordinates in world space; viewport pan/zoom is presentation state.
 - Lesson material is native read-only text, never flattened into images.
-- Keep SQLite as the backend source of truth for the MVP.
-- Pi owns tutor orchestration, not deterministic scoring or persistence rules.
-- LLM outputs that mutate learning state must be schema-validated first.
-- Prefer one `JapaneseTutorAgent` with bounded tools over multi-agent orchestration.
+- Keep on-device Room/SQLite as the durable source of truth for the MVP; bundled JSON owns canonical curriculum and lexicon facts.
+- Deterministic local code owns curriculum data, default lexicon-and-template sentence generation, answer checking (`DeterministicAnswerChecker`), and persistence rules.
+- Generated lesson/exercise payloads (from the default local deterministic generator or optional Gemini mode) must pass schema/validator checks before rendering or persistence; AI never grades answers or mutates learning state directly.
+- Prefer the single `GrammarLessonGenerator` boundary (local deterministic by default, optional single-call Gemini mode) over multi-agent orchestration.
 - If a backend is introduced later, run its typecheck before committing server changes.
 - Keep Android dependencies on stable releases unless a feature explicitly requires pre-release APIs.
 

@@ -8,6 +8,7 @@ Study Canvas is an Android-only, local-first Japanese learning workspace. This p
 - [PRD](PRD.md) — product intent, UX principles, scope, and acceptance criteria.
 - [Architecture](architecture.md) — runtime flow, layer boundaries, persistence, and AI contract.
 - [Knowledge base](knowledge-base.md) — current decisions, quality, reliability, security, plans, and technical debt.
+- [Deterministic sentence generator plan](deterministic-sentence-generator-plan.md) — implementation and verification plan for [#13](https://github.com/chndranndr/study-canvas/issues/13) (offline lexicon enrichment, conjugation/template engine, E2E scenarios, and formal verification).
 
 ## Run and verify
 
@@ -15,10 +16,13 @@ From the repository root:
 
 ```text
 python scripts/repo.py setup
+python scripts/curriculum_pipeline.py --verify
 python scripts/repo.py check
 python scripts/repo.py eval
 python scripts/repo.py doctor
 ```
+
+To rebuild both N5 curriculum mirrors after editing the reviewed inputs, run `python scripts/curriculum_pipeline.py`.
 
 The Android-specific helpers remain available:
 
@@ -27,7 +31,7 @@ The Android-specific helpers remain available:
 
 `dev` starts the tablet emulator on Windows; on other hosts it builds the debug APK through the Gradle wrapper.
 
-`doctor` validates this map, the manifest, documentation links, architecture boundaries, startup logging, and recorded checks. `gc --dry-run` reports only known reproducible Android build/cache output.
+`doctor` verifies curriculum mirror bytes and validates this map, the manifest, documentation links, architecture boundaries, startup logging, and recorded checks. `gc --dry-run` reports only known reproducible Android build/cache output.
 
 ## Agent workflow
 

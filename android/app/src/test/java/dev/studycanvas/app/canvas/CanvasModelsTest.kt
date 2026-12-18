@@ -1,7 +1,9 @@
 package dev.studycanvas.app.canvas
 
 import androidx.compose.ui.geometry.Offset
+import dev.studycanvas.app.grammar.GrammarEntry
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CanvasModelsTest {
@@ -41,5 +43,33 @@ class CanvasModelsTest {
 
         assertEquals(20f, result.x, 0.0001f)
         assertEquals(10f, result.y, 0.0001f)
+    }
+
+    @Test
+    fun generatedExerciseInstanceId_isUsedAsCanvasElementIdentity() {
+        val grammar = GrammarEntry(
+            id = "1",
+            title = "Want to",
+            level = "N5",
+            category = "Verbs",
+            pattern = "Vたいです",
+            explanation = "Expresses a desire.",
+            examples = emptyList(),
+            quiz = emptyList(),
+        )
+        val exercise = CanvasElementContent.Exercise(
+            title = "Practice 1",
+            prompt = "I want to eat.",
+            acceptedAnswers = listOf("食べたいです"),
+            exerciseInstanceId = "grammar-1-generated-123-1",
+        )
+
+        val canvas = createGrammarLessonCanvas(grammar, listOf(exercise))
+        val element = canvas.elements.single { it.kind == CanvasElementKind.EXERCISE }
+        val material = canvas.elements.single { it.kind == CanvasElementKind.LESSON_TEXT }
+        assertTrue(material.position.x + material.size.width < element.position.x)
+        assertTrue(element.position.y < material.position.y + material.size.height)
+
+        assertEquals("grammar-1-generated-123-1", element.id)
     }
 }

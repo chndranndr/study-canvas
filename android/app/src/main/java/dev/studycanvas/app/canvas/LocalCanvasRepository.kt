@@ -9,18 +9,32 @@ import dev.studycanvas.app.grammar.GrammarContentRepository
 import dev.studycanvas.app.grammar.GrammarEntry
 import dev.studycanvas.app.grammar.GrammarQuiz
 import dev.studycanvas.app.tutor.GeneratedGrammarLesson
+import dev.studycanvas.app.tutor.GeneratedGrammarExercise
+import dev.studycanvas.app.tutor.GeneratedExerciseHints
+import dev.studycanvas.app.tutor.GeneratedEnrichment
 import dev.studycanvas.app.tutor.GrammarLessonGenerator
+import dev.studycanvas.app.tutor.GeneratedLessonValidator
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-const val CURRENT_GENERATOR_VERSION = "v2-grounded"
+const val CURRENT_GENERATOR_VERSION = "v3-lexicon-deterministic"
+private val generationLock = Mutex()
+
 class LocalCanvasRepository(
     private val lessonDao: LessonDao,
     private val grammarRepository: GrammarContentRepository? = null,
     private val generatedLessonDao: GeneratedLessonDao? = null,
 ) : CanvasRepository {
+    suspend fun reconcileCanonicalLessonElements() = withContext(Dispatchers.IO) {
+        val source = grammarRepository ?: return@withContext
+        lessonDao.getLessonIdsWithExerciseElements()
+            .filter { source.getLesson(it) != null }
+            .forEach { loadLesson(it) }
+    }
 
     override suspend fun loadLesson(lessonId: String): LessonCanvas = withContext(Dispatchers.IO) {
         val grammar = grammarRepository?.getLesson(lessonId)
@@ -45,6 +59,8 @@ class LocalCanvasRepository(
                 return@withContext baseCanvas
             }
 
+            val baseElementIds = baseCanvas.elements.map(CanvasElement::id).toSet()
+            val savedElementIds = savedElements.map(LessonElementEntity::id).toSet()
             val positionMap = savedElements.associateBy({ it.id }, { WorldPoint(it.x, it.y) })
             val mergedElements = baseCanvas.elements.map { element ->
                 val savedPos = positionMap[element.id]
@@ -54,8 +70,14 @@ class LocalCanvasRepository(
                     element
                 }
             }
+            val mergedCanvas = baseCanvas.copy(elements = mergedElements)
 
-            return@withContext baseCanvas.copy(elements = mergedElements)
+            if (savedElementIds != baseElementIds) {
+                lessonDao.deleteElementsForLesson(lessonId)
+                seedLesson(mergedCanvas)
+            }
+
+            return@withContext mergedCanvas
         }
 
         // Fallback for legacy demo lessons (e.g., "tai-desu-demo")
@@ -94,29 +116,37 @@ class LocalCanvasRepository(
         grammarId: String,
         generator: GrammarLessonGenerator,
     ): Result<LessonCanvas> = withContext(Dispatchers.IO) {
-        runCatching {
-            val grammar = grammarRepository?.getLesson(grammarId)
-                ?: throw IllegalArgumentException("Grammar entry '$grammarId' not found")
+        generationLock.withLock {
+            runCatching {
+                val grammar = grammarRepository?.getLesson(grammarId)
+                    ?: throw IllegalArgumentException("Grammar entry '$grammarId' not found")
 
-            val generated = generator.generate(grammar, exerciseCount = 10).getOrThrow()
-            saveGeneratedSnapshot(generated)
-
-            val updatedCanvas = loadLesson(grammarId)
-            lessonDao.deleteElementsForLesson(grammarId)
-            seedLesson(updatedCanvas)
-            updatedCanvas
+                val previous = generatedLessonDao?.getGeneratedLesson(grammarId)
+                val ordinal = if (previous?.generatorVersion == CURRENT_GENERATOR_VERSION) {
+                    JSONArray(previous.exercisesJson).getJSONObject(0).getLong("generationOrdinal") + 1L
+                } else 0L
+                val generated = generator.generate(grammar, 10, ordinal).getOrThrow()
+                GeneratedLessonValidator.validate(grammar, generated).getOrThrow()
+                saveGeneratedSnapshot(grammar, generated, ordinal)
+                loadLesson(grammarId)
+            }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
         }
     }
 
-
-    private suspend fun saveGeneratedSnapshot(generated: GeneratedGrammarLesson) {
-        if (generatedLessonDao == null) return
+    private suspend fun saveGeneratedSnapshot(grammar: GrammarEntry, generated: GeneratedGrammarLesson, ordinal: Long) {
+        val snapshotDao = requireNotNull(generatedLessonDao)
+        val previousGeneratedAt = snapshotDao.getGeneratedLesson(generated.grammarId)?.generatedAt
+        val nextGeneratedAt = previousGeneratedAt
+            ?.takeIf { it < Long.MAX_VALUE }
+            ?.plus(1)
+        val generatedAt = maxOf(generated.generatedAt, nextGeneratedAt ?: Long.MIN_VALUE)
 
         val exercisesJson = JSONArray().apply {
             generated.exercises.forEach { ex ->
                 put(
                     JSONObject().apply {
                         put("id", ex.id)
+                        put("generationOrdinal", ordinal)
                         put("promptEn", ex.promptEn)
                         put("hint1Kosakata", ex.hints.vocabulary)
                         put("hint2Pola", ex.hints.pattern)
@@ -127,7 +157,7 @@ class LocalCanvasRepository(
             }
         }.toString()
 
-        val entity = GeneratedLessonEntity(
+        val snapshot = GeneratedLessonEntity(
             grammarId = generated.grammarId,
             generatorVersion = CURRENT_GENERATOR_VERSION,
             summary = generated.enrichment.summary,
@@ -135,15 +165,15 @@ class LocalCanvasRepository(
             commonMistakesJson = JSONArray(generated.enrichment.commonMistakes).toString(),
             notesJson = JSONArray(generated.enrichment.notes).toString(),
             exercisesJson = exercisesJson,
-            generatedAt = generated.generatedAt,
+            generatedAt = generatedAt,
         )
-
-        generatedLessonDao.insertGeneratedLesson(entity)
+        require(parseGeneratedExercises(snapshot, grammar).size == 10)
+        snapshotDao.insertGeneratedLesson(snapshot)
     }
 
     private fun parseGeneratedExercises(
         entity: GeneratedLessonEntity?,
-        grammar: GrammarEntry? = null,
+        grammar: GrammarEntry,
     ): List<CanvasElementContent.Exercise> {
         if (entity == null || entity.exercisesJson.isBlank()) return emptyList()
         if (entity.generatorVersion != CURRENT_GENERATOR_VERSION) return emptyList()
@@ -151,49 +181,39 @@ class LocalCanvasRepository(
         return runCatching {
             val array = JSONArray(entity.exercisesJson)
             if (array.length() != 10) return emptyList()
-            val expectedPattern = grammar?.pattern?.trim()?.replace("\\s+".toRegex(), " ")
-            val japaneseCharRegex = Regex("[\\p{IsHiragana}\\p{IsKatakana}\\p{IsHan}]")
-
-            val list = mutableListOf<CanvasElementContent.Exercise>()
-            for (i in 0 until array.length()) {
-                val obj = array.getJSONObject(i)
-                val prompt = obj.optString("promptEn", "").trim()
-                val hint1 = obj.optString("hint1Kosakata", "").trim()
-                val hint2 = obj.optString("hint2Pola", "").trim()
-                val hint3 = obj.optString("hint3Romaji", "").trim()
-                val acceptedAnswers = obj.optJSONArray("acceptedAnswers")?.toStringList() ?: emptyList()
-
-                // Reject stale snapshots with generic placeholders, blank hints, mismatched pattern, or non-Japanese answers
-                if (prompt.isBlank() ||
-                    hint1.isBlank() ||
-                    hint1.startsWith("Target:", ignoreCase = true) ||
-                    hint1.equals("vocab hint", ignoreCase = true) ||
-                    hint1.equals(prompt, ignoreCase = true) ||
-                    hint2.isBlank() ||
-                    hint2.equals("pattern hint", ignoreCase = true) ||
-                    (expectedPattern != null && hint2.replace("\\s+".toRegex(), " ") != expectedPattern) ||
-                    hint3.isBlank() ||
-                    hint3.startsWith("Pattern:", ignoreCase = true) ||
-                    hint3.equals("reading hint", ignoreCase = true) ||
-                    acceptedAnswers.isEmpty() ||
-                    acceptedAnswers.any { it.isBlank() || !japaneseCharRegex.containsMatchIn(it) }
-                ) {
-                    return emptyList()
-                }
-                list.add(
-                    CanvasElementContent.Exercise(
-                        title = "Practice ${i + 1}",
-                        prompt = prompt,
-                        hint1Kosakata = hint1,
-                        hint2Pola = hint2,
-                        hint3Romaji = hint3,
-                        acceptedAnswers = acceptedAnswers,
-                        revealAnswer = acceptedAnswers.firstOrNull().orEmpty(),
-                        targetConceptId = entity.grammarId,
+            val ordinal = array.getJSONObject(0).getLong("generationOrdinal")
+            require(ordinal >= 0)
+            val exercises = List(array.length()) { index ->
+                val row = array.getJSONObject(index)
+                require(row.getLong("generationOrdinal") == ordinal)
+                GeneratedGrammarExercise(
+                    row.getString("id"),
+                    row.getString("promptEn"),
+                    GeneratedExerciseHints(
+                        row.getString("hint1Kosakata"),
+                        row.getString("hint2Pola"),
+                        row.getString("hint3Romaji"),
                     ),
+                    row.getJSONArray("acceptedAnswers").toStringList(),
                 )
             }
-            list
+            val lesson = GeneratedGrammarLesson(
+                entity.grammarId, GeneratedEnrichment(entity.summary, entity.formation), exercises, entity.generatedAt,
+            )
+            GeneratedLessonValidator.validate(grammar, lesson).getOrThrow()
+            exercises.mapIndexed { i, exercise ->
+                CanvasElementContent.Exercise(
+                    title = "Practice ${i + 1} / ${exercises.size}",
+                    prompt = exercise.promptEn,
+                    hint1Kosakata = exercise.hints.vocabulary,
+                    hint2Pola = exercise.hints.pattern,
+                    hint3Romaji = exercise.hints.readingFallback,
+                    acceptedAnswers = exercise.acceptedAnswers,
+                    revealAnswer = exercise.acceptedAnswers.first(),
+                    targetConceptId = entity.grammarId,
+                    exerciseInstanceId = "grammar-${entity.grammarId}-generated-${entity.generatedAt}-${i + 1}",
+                )
+            }
         }.getOrDefault(emptyList())
     }
 
