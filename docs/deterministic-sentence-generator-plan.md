@@ -232,9 +232,9 @@ flowchart TD
 
 ## Verification notes
 
-Run `python scripts/curriculum_pipeline.py --verify` to check the generated files, `python scripts/repo.py eval` for the focused generator suite, and `python scripts/repo.py doctor` for the full repository check. The verified scope is the N5 pack. Linguistic review of every possible combination and a physical-device latency bound remain open.
+Run `python scripts/curriculum_pipeline.py --verify` to check the generated files, `python scripts/repo.py eval` for the focused generator suite, and `python scripts/repo.py doctor` for the full repository check. The verified scope is the N5 pack. The [N5 template audit](n5-template-audit.md) records the complete combination check, language review and per-lesson regression baseline. A physical-device latency bound remains open.
 
-The offline generator uses 178 reviewed N5 lexemes from the full 738-entry writing dataset. The other levels remain gated. The JVM suite exercises all 72 lessons at five consecutive ordinals and checks the emitted answers, hints, grading, persistence and regeneration. It measures generator execution after the lexicon is available. A sampled Android debug regeneration completed in 38 ms on the API 34 tablet emulator. This sample does not establish a worst-case latency bound on physical tablets.
+The offline generator uses 179 reviewed N5 lexemes from the full 738-entry writing dataset. The other levels remain gated. The JVM suite exercises all 72 lessons at five consecutive ordinals and checks the emitted answers, hints, grading, persistence and regeneration. It measures generator execution after the lexicon is available. A sampled Android debug regeneration completed in 38 ms on the API 34 tablet emulator. This sample does not establish a worst-case latency bound on physical tablets.
 
 The emulator smoke used a separate Pixel Tablet AVD because the configured StudyCanvasTablet profile lacked its config file. Gemini error tests inject a failing transport and malformed responses without sending a live request.
 

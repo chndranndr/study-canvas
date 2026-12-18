@@ -378,6 +378,8 @@ def command_test() -> int:
 
 
 def command_eval() -> int:
+    if _run([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_curriculum_pipeline.py"]):
+        return 1
     return _run_gradle(
         [
             ":app:testDebugUnitTest",

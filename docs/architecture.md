@@ -71,7 +71,7 @@ If cross-device sync, multi-user accounts, or shared content become real require
 
 ### 3. Deterministic code owns checking, curriculum, and default sentence synthesis
 
-Build the reviewed pack with `python scripts/curriculum_pipeline.py`. The pipeline maps raw N5 IDs to the original numeric lesson IDs and preserves the original twenty vocabulary IDs. The app reads only the bundled copies. `python scripts/curriculum_pipeline.py --verify` validates the inputs and compares the emitted bytes to both mirrors.
+Build the reviewed pack with `python scripts/curriculum_pipeline.py`. The pipeline maps raw N5 IDs to the original numeric lesson IDs and preserves the original twenty vocabulary IDs. The app reads only the bundled copies. The Python compiler validates the four raw inputs against closed N5 schemas before writing or comparing either mirror. See the [N5 audit](n5-template-audit.md) for slot constraints and regression evidence. `python scripts/curriculum_pipeline.py --verify` validates the inputs and compares the emitted bytes to both mirrors.
 
 `LexiconRepository` indexes eligible words by semantic group. `TemplateSentenceEngine` orders compatible bindings deterministically, excludes canonical examples, then takes ten bindings at the persisted generation ordinal. The same validator checks new batches and restored snapshots. Only valid batches replace the current snapshot. The optional Gemini switch controls explicit regeneration. First opening a lesson always uses local generation if there is no saved batch.
 

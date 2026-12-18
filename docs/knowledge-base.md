@@ -32,8 +32,9 @@ Completed milestones are represented by executable tests, CI, and the current so
 ## Quality
 
 - Run `python scripts/curriculum_pipeline.py` after editing reviewed N5 inputs in `data/raw/`. Run `python scripts/curriculum_pipeline.py --verify` to compare both checked-in copies byte for byte. Doctor runs verification before Gradle.
-- The N5 writing pack has 738 entries. The 178 entries in the reviewed pools are eligible for sentence generation. Only promote another level after reviewing its glosses, readings, word groups, grammar defects and template coverage.
+- The N5 writing pack has 738 entries. The 179 entries in the reviewed pools are eligible for sentence generation. Only promote another level after reviewing its glosses, readings, word groups, grammar defects and template coverage.
 - The first local batch uses ordinal zero. Each successful regeneration persists the next ordinal in the exercise JSON. Version `v3-lexicon-deterministic` invalidates earlier generated content while retaining canonical layout positions. Exercise IDs include the snapshot timestamp so previous attempts remain historical.
+- The [N5 audit](n5-template-audit.md) covers 4,592 candidate bindings, 4,419 emitted exercises and 58,110 accepted answers. The test compares the complete output with a reviewed digest per lesson. Python regression tests corrupt temporary inputs and both mirrors, including the empty quiz type that used to pass verification.
 - The generator suite checks 72 lessons across five ordinals, 3,600 exercises in total, including serialization, kana answers, grading, and separation between successive batches. Timings measure generation with the pack loaded. Device startup and Room I/O are separate costs.
 
 - `python scripts/repo.py format` checks repository text hygiene without rewriting files.
@@ -46,7 +47,7 @@ The focused evaluation is intentionally behavior-oriented: it loads a canonical 
 
 - Device smoke evidence (2026-09-10, Galaxy Tab SM-X700): APK installed with `adb install -r`; `MainActivity` launched in foreground with no crash; toolbar taps and finger pan remained stable; the user manually verified pinch and reported a palm-first S Pen pass with the palm down first, no palm ink or canvas shift, and the S Pen stroke visible.
 - API 34 Pixel Tablet emulator, 2026-12-18. The debug APK started successfully, restored a lesson, generated a different offline batch, revealed all three hints, and returned retry feedback for an incorrect stylus stroke. The viewport zoomed from 67% to 97% and panned without moving stored content. The Gemini switch was disabled without a key.
-- A debug regeneration sample took about 38 ms with assets loaded. This measures synthesis and validation only. Cold start, device variability and language quality still need separate review.
+- A debug regeneration sample took about 38 ms with assets loaded. This measures synthesis and validation only. Cold start and device variability still need physical-device measurements.
 
 ## Reliability
 

@@ -49,11 +49,11 @@
       "lessonId": "5",
       "pattern": "いいです / よくないです / よかったです / よくなかったです",
       "slots": {
-        "a": "good",
-        "b": "past"
+        "a": "person",
+        "b": "creative_work"
       },
-      "japanese": "{b}、{a}が{いい:past}",
-      "english": "The {a} was good {b}.",
+      "japanese": "{a}の{b}は{いい:past}",
+      "english": "{a}'s {b} was good.",
       "variants": []
     },
     {
@@ -192,11 +192,11 @@
       "lessonId": "18",
       "pattern": "~wa ... ~wa (contrast)",
       "slots": {
-        "a": "food",
-        "b": "drink"
+        "a": "contrast_food",
+        "b": "contrast_food"
       },
-      "japanese": "{a}は{食べる:masu_aff}が、{b}は{飲む:masu_neg}",
-      "english": "I eat {a}, but I do not drink {b}.",
+      "japanese": "{a}は{食べる:masu_aff}が、{b}は{食べる:masu_neg}",
+      "english": "I eat {a}, but I do not eat {b}.",
       "variants": []
     },
     {
@@ -298,7 +298,7 @@
       "pattern": "~de (by/with; means/method)",
       "slots": {
         "a": "vehicle",
-        "b": "place"
+        "b": "travel_destination"
       },
       "japanese": "{a}で{b}に{行く:masu_aff}",
       "english": "I go to the {b} by {a}.",
@@ -322,7 +322,7 @@
       "pattern": "~mo ... ~masen (not ... at all; not even one)",
       "slots": {
         "a": "person",
-        "b": "past"
+        "b": "recent"
       },
       "japanese": "{b}、{a}は{何}も{食べる:masu_past_neg}",
       "english": "{a} did not eat anything {b}.",
@@ -343,8 +343,8 @@
       "lessonId": "31",
       "pattern": "~ya",
       "slots": {
-        "a": "portable",
-        "b": "readable"
+        "a": "stationery",
+        "b": "publication"
       },
       "japanese": "{a}や{b}を{買う:masu_past_aff}",
       "english": "I bought things like {a:article} and {b:article}.",
@@ -368,9 +368,11 @@
         "a": "person",
         "b": "hour"
       },
-      "japanese": "{a}は{b}じごろ{帰る:masu_aff}",
+      "japanese": "{a}は{b}{時:hour}ごろ{帰る:masu_aff}",
       "english": "{a} will come home around {b} o'clock.",
-      "variants": []
+      "variants": [
+        "{a}は{b}{時:hour}ぐらいに{帰る:masu_aff}"
+      ]
     },
     {
       "lessonId": "34",
@@ -381,7 +383,9 @@
       },
       "japanese": "{b}、{a}はどこに{行く:masu_aff}か",
       "english": "Where will {a} go {b}?",
-      "variants": []
+      "variants": [
+        "{b}、{a}はどこへ{行く:masu_aff}か"
+      ]
     },
     {
       "lessonId": "35",
@@ -392,7 +396,9 @@
       },
       "japanese": "{b}、{a}はどこかに{行く:masu_past_aff}",
       "english": "{a} went somewhere {b}.",
-      "variants": []
+      "variants": [
+        "{b}、{a}はどこかへ{行く:masu_past_aff}"
+      ]
     },
     {
       "lessonId": "36",
@@ -402,7 +408,7 @@
         "b": "place"
       },
       "japanese": "{a}は{b}で{誰}とでも{話す:masu_aff}",
-      "english": "{a} talks to anyone at the {b}.",
+      "english": "{a} will talk to anyone at the {b}.",
       "variants": []
     },
     {
@@ -424,7 +430,7 @@
         "b": "na_quality"
       },
       "japanese": "この{a}は{b:te}、{大きい:polite}",
-      "english": "This {a} is {b} and big.",
+      "english": "This {a} is {b} and large.",
       "variants": []
     },
     {
@@ -464,12 +470,14 @@
       "lessonId": "42",
       "pattern": "V-masu stem + たいです (want to do ...)",
       "slots": {
-        "a": "future",
+        "a": "soon",
         "b": "food"
       },
       "japanese": "{a}、{b}を{食べる:tai_polite}",
       "english": "I want to eat {b} {a}.",
-      "variants": []
+      "variants": [
+        "{a}、{b}が{食べる:tai_polite}"
+      ]
     },
     {
       "lessonId": "43",
@@ -521,7 +529,7 @@
       "lessonId": "47",
       "pattern": "(Ni) agemasu (give to...)",
       "slots": {
-        "a": "person",
+        "a": "recipient",
         "b": "portable"
       },
       "japanese": "{a}に{b}をあげました",
@@ -546,10 +554,10 @@
         "a": "day",
         "b": "place"
       },
-      "japanese": "{a}に{b}に{行く:volitional_polite}",
+      "japanese": "{a}に{b}へ{行く:volitional_polite}",
       "english": "Let's go to the {b} on {a}.",
       "variants": [
-        "{a}に{b}へ{行く:volitional_polite}"
+        "{a}に{b}に{行く:volitional_polite}"
       ]
     },
     {
@@ -561,17 +569,19 @@
       },
       "japanese": "{a}、{b}に{行く:volitional_polite}か",
       "english": "Shall we go to the {b} {a}?",
-      "variants": []
+      "variants": [
+        "{a}、{b}へ{行く:volitional_polite}か"
+      ]
     },
     {
       "lessonId": "51",
       "pattern": "~masen ka",
       "slots": {
         "a": "day",
-        "b": "drink"
+        "b": "social_drink"
       },
       "japanese": "{a}に{一緒}に{b}を{飲む:masu_neg}か",
-      "english": "Would you like to drink {b} together on {a}?",
+      "english": "Would you like to have {b} with me on {a}?",
       "variants": []
     },
     {
@@ -590,10 +600,10 @@
       "pattern": "~kara / ~node",
       "slots": {
         "a": "person",
-        "b": "future"
+        "b": "visit"
       },
       "japanese": "{a}は{忙しい}から、{b}は{来る:masu_neg}",
-      "english": "{a} will not come {b} because they are busy.",
+      "english": "{a} is too busy to come {b}.",
       "variants": []
     },
     {
@@ -655,7 +665,7 @@
       "lessonId": "59",
       "pattern": "~ku / ~ni narimasu",
       "slots": {
-        "a": "room",
+        "a": "interior",
         "b": "past"
       },
       "japanese": "{b}、{a}が{明るい:adverb}{なる:masu_past_aff}",
@@ -670,7 +680,7 @@
         "b": "product"
       },
       "japanese": "{b}は{a}のに{する:masu_aff}",
-      "english": "For the {b}, I will choose the {a} one.",
+      "english": "I'll take the {a} {b}.",
       "variants": []
     },
     {
@@ -722,22 +732,24 @@
       "lessonId": "65",
       "pattern": "A wa B yori ~ desu",
       "slots": {
-        "a": "product",
-        "b": "product"
+        "a": "look",
+        "b": "look",
+        "c": "product"
       },
-      "japanese": "この{a}はあの{b}より{高い:polite}",
-      "english": "This {a} is more expensive than that {b}.",
+      "japanese": "{a}{c}は{b}{c}より{高い:polite}",
+      "english": "The {a} {c} is more expensive than the {b} one.",
       "variants": []
     },
     {
       "lessonId": "66",
       "pattern": "A to B to dochira ga ~ desu ka",
       "slots": {
-        "a": "product",
-        "b": "product"
+        "a": "look",
+        "b": "look",
+        "c": "product"
       },
-      "japanese": "{a}と{b}とどちらが{安い:polite}か",
-      "english": "Which is cheaper, the {a} or the {b}?",
+      "japanese": "{a}{c}と{b}{c}とどちらが{安い:polite}か",
+      "english": "Which {c} is cheaper, the {a} one or the {b} one?",
       "variants": []
     },
     {
@@ -756,10 +768,10 @@
       "pattern": "~tari ~tari shimasu",
       "slots": {
         "a": "readable",
-        "b": "drink"
+        "b": "leisure"
       },
-      "japanese": "{b}を{飲む:ta}り、{a}を{読む:ta}りします",
-      "english": "I do things like drink {b} and read {a:article}.",
+      "japanese": "{日曜日}は{b}を{飲む:ta}り、{a}を{読む:ta}りします",
+      "english": "On Sundays, I do things like drink {b} and read {a:article}.",
       "variants": []
     },
     {

@@ -74,8 +74,14 @@ class TemplateSentenceEngine(private val lexicon: LexiconRepository) {
             val literal = pattern.substring(cursor, match.range.first)
             val (name, form) = match.destructured
             val item = binding[name] ?: lexicon.words.getValue(name)
-            val pair = if (form.isEmpty()) InflectedSurface(item.word, item.surface.kana)
-                else JapaneseConjugator.conjugate(item.surface, InflectionForm.valueOf(form.uppercase()))
+            val pair = when (form) {
+                "" -> InflectedSurface(item.word, item.surface.kana)
+                "hour" -> {
+                    require(item.word == "時")
+                    InflectedSurface("時", "じ")
+                }
+                else -> JapaneseConjugator.conjugate(item.surface, InflectionForm.valueOf(form.uppercase()))
+            }
             val forms = listOf(pair) + pair.alternatives
             val choices = forms.flatMap { listOf(it.kanji, it.kana) } +
                 if (form.isEmpty()) item.variants else emptyList()
@@ -101,7 +107,10 @@ class TemplateSentenceEngine(private val lexicon: LexiconRepository) {
             val prompt = PromptRealizer.render(template.english, binding)
             if (!seen.add(AnswerNormalizer.normalize(surfaces.first())) || !prompts.add(prompt)) continue
             val reading = surfaces.first { kana.matches(it) }
-            val hint = binding.values.joinToString(" · ") { "${it.word} (${it.surface.kana}) — ${it.base}" }
+            val hint = template.slots.keys.joinToString(" · ") { key ->
+                val item = binding.getValue(key)
+                "${item.word} (${item.surface.kana}) — ${item.base}"
+            }
             batch += GeneratedGrammarExercise(
                 "${grammar.id}-$ordinal-$offset", prompt,
                 GeneratedExerciseHints(hint, grammar.pattern, reading), surfaces,

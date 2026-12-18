@@ -13,8 +13,10 @@
       "semanticTags": [
         "portable",
         "readable",
-        "good",
-        "fixed"
+        "fixed",
+        "publication",
+        "reusable",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -38,10 +40,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "water",
-        "article": "a",
-        "singular": "water",
-        "plural": "waters"
+        "base": "water"
       }
     },
     {
@@ -141,7 +140,8 @@
         "place",
         "building",
         "room",
-        "destination"
+        "destination",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -165,10 +165,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my teacher",
-        "article": "a",
-        "singular": "my teacher",
-        "plural": "my teachers"
+        "base": "my teacher"
       }
     },
     {
@@ -202,14 +199,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my friend",
-        "article": "a",
-        "singular": "my friend",
-        "plural": "my friends"
+        "base": "my friend"
       }
     },
     {
@@ -234,16 +229,15 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "future"
+        "future",
+        "soon",
+        "visit"
       ],
       "kanaVariants": [
         "あす"
       ],
       "glossEn": {
-        "base": "tomorrow",
-        "article": "a",
-        "singular": "tomorrow",
-        "plural": "tomorrows"
+        "base": "tomorrow"
       }
     },
     {
@@ -256,16 +250,14 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "past"
+        "past",
+        "recent"
       ],
       "kanaVariants": [
         "さくじつ"
       ],
       "glossEn": {
-        "base": "yesterday",
-        "article": "a",
-        "singular": "yesterday",
-        "plural": "yesterdays"
+        "base": "yesterday"
       }
     },
     {
@@ -295,7 +287,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "eat",
-        "article": "an",
         "thirdSingular": "eats",
         "past": "ate",
         "gerund": "eating"
@@ -324,7 +315,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "drink",
-        "article": "a",
         "thirdSingular": "drinks",
         "past": "drank",
         "gerund": "drinking"
@@ -352,7 +342,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "go",
-        "article": "a",
         "thirdSingular": "goes",
         "past": "went",
         "gerund": "going"
@@ -378,7 +367,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "come",
-        "article": "a",
         "thirdSingular": "comes",
         "past": "came",
         "gerund": "coming"
@@ -451,10 +439,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "one",
-        "article": "an",
-        "singular": "one",
-        "plural": "ones"
+        "base": "one"
       }
     },
     {
@@ -515,16 +500,14 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "past"
+        "past",
+        "recent"
       ],
       "kanaVariants": [
         "おととい"
       ],
       "glossEn": {
-        "base": "the day before yesterday",
-        "article": "a",
-        "singular": "the day before yesterday",
-        "plural": "the day before yesterdays"
+        "base": "the day before yesterday"
       }
     },
     {
@@ -553,10 +536,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "most",
-        "article": "a",
-        "singular": "most",
-        "plural": "mosts"
+        "base": "most"
       }
     },
     {
@@ -573,10 +553,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "seven",
-        "article": "a",
-        "singular": "seven",
-        "plural": "sevens"
+        "base": "seven"
       }
     },
     {
@@ -629,10 +606,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "three",
-        "article": "a",
-        "singular": "three",
-        "plural": "threes"
+        "base": "three"
       }
     },
     {
@@ -709,10 +683,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "two",
-        "article": "a",
-        "singular": "two",
-        "plural": "twos"
+        "base": "two"
       }
     },
     {
@@ -789,10 +760,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "five",
-        "article": "a",
-        "singular": "five",
-        "plural": "fives"
+        "base": "five"
       }
     },
     {
@@ -833,10 +801,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "eight",
-        "article": "an",
-        "singular": "eight",
-        "plural": "eights"
+        "base": "eight"
       }
     },
     {
@@ -877,10 +842,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "six",
-        "article": "a",
-        "singular": "six",
-        "plural": "sixes"
+        "base": "six"
       }
     },
     {
@@ -921,10 +883,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "ten",
-        "article": "a",
-        "singular": "ten",
-        "plural": "tens"
+        "base": "ten"
       }
     },
     {
@@ -1451,17 +1410,9 @@
       "meaning_en": "grandmother",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": true,
-      "semanticTags": [
-        "person"
-      ],
-      "kanaVariants": [],
-      "glossEn": {
-        "base": "my grandmother",
-        "article": "a",
-        "singular": "my grandmother",
-        "plural": "my grandmothers"
-      }
+      "usableInTemplates": false,
+      "semanticTags": [],
+      "kanaVariants": []
     },
     {
       "id": "vocab:n5:おまわりさん|おまわりさん",
@@ -1581,16 +1532,13 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "drink"
+        "drink",
+        "social_drink",
+        "leisure"
       ],
-      "kanaVariants": [
-        "おちゃ"
-      ],
+      "kanaVariants": [],
       "glossEn": {
-        "base": "tea",
-        "article": "a",
-        "singular": "tea",
-        "plural": "teas"
+        "base": "tea"
       }
     },
     {
@@ -1652,7 +1600,10 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "reusable",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -1744,14 +1695,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "rice",
-        "article": "a",
-        "singular": "rice",
-        "plural": "rices"
+        "base": "rice"
       }
     },
     {
@@ -2020,8 +1969,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "very",
-        "article": "a"
+        "base": "very"
       }
     },
     {
@@ -2254,8 +2202,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "already",
-        "article": "an"
+        "base": "already"
       }
     },
     {
@@ -2320,8 +2267,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "often",
-        "article": "an"
+        "base": "often"
       }
     },
     {
@@ -2371,7 +2317,10 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "reusable",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -2407,10 +2356,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "curry",
-        "article": "a",
-        "singular": "curry",
-        "plural": "curries"
+        "base": "curry"
       }
     },
     {
@@ -2449,7 +2395,9 @@
       "semanticTags": [
         "portable",
         "product",
-        "skill"
+        "skill",
+        "reusable",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -2539,14 +2487,13 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "drink"
+        "drink",
+        "social_drink",
+        "leisure"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "coffee",
-        "article": "a",
-        "singular": "coffee",
-        "plural": "coffees"
+        "base": "coffee"
       }
     },
     {
@@ -2615,7 +2562,9 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "reusable",
+        "tool"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -2868,7 +2817,10 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "stationery",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -2932,14 +2884,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "bread",
-        "article": "a",
-        "singular": "bread",
-        "plural": "breads"
+        "base": "bread"
       }
     },
     {
@@ -3033,7 +2983,10 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "stationery",
+        "reusable",
+        "tool"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -3067,8 +3020,7 @@
       "semanticTags": [
         "place",
         "building",
-        "room",
-        "good"
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -3224,10 +3176,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "together",
-        "article": "a",
-        "singular": "together",
-        "plural": "togethers"
+        "base": "together"
       }
     },
     {
@@ -3382,9 +3331,14 @@
       "meaning_en": "tonight; this evening",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "soon"
+      ],
+      "kanaVariants": [],
+      "glossEn": {
+        "base": "tonight"
+      }
     },
     {
       "id": "vocab:n5:今月|こんげつ",
@@ -3406,9 +3360,14 @@
       "meaning_en": "this morning",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "recent"
+      ],
+      "kanaVariants": [],
+      "glossEn": {
+        "base": "this morning"
+      }
     },
     {
       "id": "vocab:n5:今週|こんしゅう",
@@ -3520,10 +3479,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "what",
-        "article": "a",
-        "singular": "what",
-        "plural": "whats"
+        "base": "what"
       }
     },
     {
@@ -3558,9 +3514,14 @@
       "meaning_en": "writing; composition",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "creative_work"
+      ],
+      "kanaVariants": [],
+      "glossEn": {
+        "base": "essay"
+      }
     },
     {
       "id": "vocab:n5:傘|かさ",
@@ -3573,7 +3534,10 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "reusable",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -3593,14 +3557,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my older brother",
-        "article": "a",
-        "singular": "my older brother",
-        "plural": "my older brothers"
+        "base": "my older brother"
       }
     },
     {
@@ -3641,10 +3603,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "last month",
-        "article": "a",
-        "singular": "last month",
-        "plural": "last months"
+        "base": "last month"
       }
     },
     {
@@ -3661,10 +3620,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "last week",
-        "article": "a",
-        "singular": "last week",
-        "plural": "last weeks"
+        "base": "last week"
       }
     },
     {
@@ -3717,7 +3673,8 @@
         "path",
         "destination",
         "location",
-        "reading_place"
+        "reading_place",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -3750,14 +3707,11 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "good"
+        "creative_work"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "photo",
-        "article": "a",
-        "singular": "photo",
-        "plural": "photos"
+        "base": "photo"
       }
     },
     {
@@ -3858,10 +3812,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "front",
-        "article": "a",
-        "singular": "front",
-        "plural": "fronts"
+        "base": "front"
       }
     },
     {
@@ -3962,10 +3913,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "last year",
-        "article": "a",
-        "singular": "last year",
-        "plural": "last years"
+        "base": "last year"
       }
     },
     {
@@ -3990,7 +3938,8 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "room"
+        "room",
+        "interior"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4074,10 +4023,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "café",
-        "article": "a",
-        "singular": "café",
-        "plural": "cafés"
+        "base": "café"
       }
     },
     {
@@ -4092,8 +4038,10 @@
       "semanticTags": [
         "place",
         "building",
+        "room",
         "destination",
-        "reading_place"
+        "reading_place",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4129,10 +4077,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Saturday",
-        "article": "a",
-        "singular": "Saturday",
-        "plural": "Saturdays"
+        "base": "Saturday"
       }
     },
     {
@@ -4157,7 +4102,11 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "stationery",
+        "reusable",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4347,7 +4296,8 @@
       "semanticTags": [
         "place",
         "building",
-        "destination"
+        "destination",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4365,17 +4315,9 @@
       "meaning_en": "weather; the elements",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": true,
-      "semanticTags": [
-        "good"
-      ],
-      "kanaVariants": [],
-      "glossEn": {
-        "base": "weather",
-        "article": "a",
-        "singular": "weather",
-        "plural": "weathers"
-      }
+      "usableInTemplates": false,
+      "semanticTags": [],
+      "kanaVariants": []
     },
     {
       "id": "vocab:n5:奥さん|おくさん",
@@ -4423,14 +4365,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my younger sister",
-        "article": "a",
-        "singular": "my younger sister",
-        "plural": "my younger sisters"
+        "base": "my younger sister"
       }
     },
     {
@@ -4443,14 +4383,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my older sister",
-        "article": "a",
-        "singular": "my older sister",
-        "plural": "my older sisters"
+        "base": "my older sister"
       }
     },
     {
@@ -4531,7 +4469,8 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "stationery"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4588,10 +4527,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "hiragana",
-        "article": "a",
-        "singular": "hiragana",
-        "plural": "hiraganas"
+        "base": "hiragana"
       }
     },
     {
@@ -4604,8 +4540,7 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "building",
-        "good"
+        "building"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4647,7 +4582,8 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "path"
+        "path",
+        "interior"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4680,14 +4616,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my younger brother",
-        "article": "a",
-        "singular": "my younger brother",
-        "plural": "my younger brothers"
+        "base": "my younger brother"
       }
     },
     {
@@ -4834,7 +4768,8 @@
       "semanticTags": [
         "room",
         "location",
-        "reading_place"
+        "reading_place",
+        "interior"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4879,14 +4814,11 @@
       "usableInTemplates": true,
       "semanticTags": [
         "skill",
-        "good"
+        "creative_work"
       ],
       "kanaVariants": [],
       "glossEn": {
         "base": "cooking",
-        "article": "a",
-        "singular": "cooking",
-        "plural": "cookings",
         "skill": "cook"
       }
     },
@@ -4900,7 +4832,8 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "readable"
+        "readable",
+        "publication"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -4944,14 +4877,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "day"
+        "day",
+        "fixed"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Sunday",
-        "article": "a",
-        "singular": "Sunday",
-        "plural": "Sundays"
+        "base": "Sunday"
       }
     },
     {
@@ -4984,16 +4915,15 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "future"
+        "future",
+        "soon",
+        "visit"
       ],
       "kanaVariants": [
         "あさって"
       ],
       "glossEn": {
-        "base": "the day after tomorrow",
-        "article": "a",
-        "singular": "the day after tomorrow",
-        "plural": "the day after tomorrows"
+        "base": "the day after tomorrow"
       }
     },
     {
@@ -5004,17 +4934,9 @@
       "meaning_en": "movie; film",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": true,
-      "semanticTags": [
-        "good"
-      ],
-      "kanaVariants": [],
-      "glossEn": {
-        "base": "movie",
-        "article": "a",
-        "singular": "movie",
-        "plural": "movies"
-      }
+      "usableInTemplates": false,
+      "semanticTags": [],
+      "kanaVariants": []
     },
     {
       "id": "vocab:n5:映画館|えいがかん",
@@ -5027,7 +4949,8 @@
       "usableInTemplates": true,
       "semanticTags": [
         "place",
-        "building"
+        "building",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -5057,9 +4980,16 @@
       "meaning_en": "last night",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "recent"
+      ],
+      "kanaVariants": [
+        "ゆうべ"
+      ],
+      "glossEn": {
+        "base": "last night"
+      }
     },
     {
       "id": "vocab:n5:昼|ひる",
@@ -5087,10 +5017,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "lunch",
-        "article": "a",
-        "singular": "lunch",
-        "plural": "lunches"
+        "base": "lunch"
       }
     },
     {
@@ -5113,9 +5040,14 @@
       "meaning_en": "time; moment; occasion; chance",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "fixed"
+      ],
+      "kanaVariants": [],
+      "glossEn": {
+        "base": "time"
+      }
     },
     {
       "id": "vocab:n5:時々|ときどき",
@@ -5155,10 +5087,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "dinner",
-        "article": "a",
-        "singular": "dinner",
-        "plural": "dinners"
+        "base": "dinner"
       }
     },
     {
@@ -5223,10 +5152,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Monday",
-        "article": "a",
-        "singular": "Monday",
-        "plural": "Mondays"
+        "base": "Monday"
       }
     },
     {
@@ -5267,10 +5193,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "breakfast",
-        "article": "a",
-        "singular": "breakfast",
-        "plural": "breakfasts"
+        "base": "breakfast"
       }
     },
     {
@@ -5311,10 +5234,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Thursday",
-        "article": "a",
-        "singular": "Thursday",
-        "plural": "Thursdays"
+        "base": "Thursday"
       }
     },
     {
@@ -5395,10 +5315,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "next year",
-        "article": "a",
-        "singular": "next year",
-        "plural": "next years"
+        "base": "next year"
       }
     },
     {
@@ -5411,14 +5328,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "future"
+        "future",
+        "visit"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "next month",
-        "article": "a",
-        "singular": "next month",
-        "plural": "next months"
+        "base": "next month"
       }
     },
     {
@@ -5431,14 +5346,13 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "future"
+        "future",
+        "soon",
+        "visit"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "next week",
-        "article": "a",
-        "singular": "next week",
-        "plural": "next weeks"
+        "base": "next week"
       }
     },
     {
@@ -5467,10 +5381,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "fruit",
-        "article": "a",
-        "singular": "fruit",
-        "plural": "fruits"
+        "base": "fruit"
       }
     },
     {
@@ -5513,18 +5424,9 @@
       "meaning_en": "bridge",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": true,
-      "semanticTags": [
-        "path"
-      ],
-      "kanaVariants": [],
-      "glossEn": {
-        "base": "bridge",
-        "article": "a",
-        "singular": "bridge",
-        "plural": "bridges",
-        "path": "across the bridge"
-      }
+      "usableInTemplates": false,
+      "semanticTags": [],
+      "kanaVariants": []
     },
     {
       "id": "vocab:n5:次|つぎ",
@@ -5546,9 +5448,14 @@
       "meaning_en": "song",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": false,
-      "semanticTags": [],
-      "kanaVariants": []
+      "usableInTemplates": true,
+      "semanticTags": [
+        "creative_work"
+      ],
+      "kanaVariants": [],
+      "glossEn": {
+        "base": "song"
+      }
     },
     {
       "id": "vocab:n5:歯|は",
@@ -5584,14 +5491,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my mother",
-        "article": "a",
-        "singular": "my mother",
-        "plural": "my mothers"
+        "base": "my mother"
       }
     },
     {
@@ -5680,10 +5585,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Wednesday",
-        "article": "a",
-        "singular": "Wednesday",
-        "plural": "Wednesdays"
+        "base": "Wednesday"
       }
     },
     {
@@ -5737,9 +5639,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "laundry",
-        "article": "a",
-        "singular": "laundry",
-        "plural": "laundries",
         "skill": "do the laundry"
       }
     },
@@ -5769,10 +5668,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "kanji",
-        "article": "a",
-        "singular": "kanji",
-        "plural": "kanjis"
+        "base": "kanji"
       }
     },
     {
@@ -5789,10 +5685,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Tuesday",
-        "article": "a",
-        "singular": "Tuesday",
-        "plural": "Tuesdays"
+        "base": "Tuesday"
       }
     },
     {
@@ -5817,14 +5710,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "person"
+        "person",
+        "recipient"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "my father",
-        "article": "a",
-        "singular": "my father",
-        "plural": "my fathers"
+        "base": "my father"
       }
     },
     {
@@ -5841,10 +5732,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "katakana",
-        "article": "a",
-        "singular": "katakana",
-        "plural": "katakanas"
+        "base": "katakana"
       }
     },
     {
@@ -5857,14 +5745,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "drink"
+        "drink",
+        "leisure"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "milk",
-        "article": "a",
-        "singular": "milk",
-        "plural": "milks"
+        "base": "milk"
       }
     },
     {
@@ -5877,14 +5763,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "beef",
-        "article": "a",
-        "singular": "beef",
-        "plural": "beefs"
+        "base": "beef"
       }
     },
     {
@@ -5909,7 +5793,8 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "location"
+        "location",
+        "interior"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6002,7 +5887,8 @@
       "usableInTemplates": true,
       "semanticTags": [
         "place",
-        "building"
+        "building",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6142,10 +6028,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "I",
-        "article": "an",
-        "singular": "I",
-        "plural": "Is"
+        "base": "I"
       }
     },
     {
@@ -6218,14 +6101,13 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "drink"
+        "drink",
+        "social_drink",
+        "leisure"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "black tea",
-        "article": "a",
-        "singular": "black tea",
-        "plural": "black teas"
+        "base": "black tea"
       }
     },
     {
@@ -6274,14 +6156,11 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "good"
+        "creative_work"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "picture",
-        "article": "a",
-        "singular": "picture",
-        "plural": "pictures"
+        "base": "picture"
       }
     },
     {
@@ -6362,10 +6241,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "meat",
-        "article": "a",
-        "singular": "meat",
-        "plural": "meats"
+        "base": "meat"
       }
     },
     {
@@ -6508,9 +6384,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "English",
-        "article": "an",
-        "singular": "English",
-        "plural": "Englishes",
         "skill": "speak English"
       }
     },
@@ -6648,10 +6521,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "who",
-        "article": "a",
-        "singular": "who",
-        "plural": "whos"
+        "base": "who"
       }
     },
     {
@@ -6688,14 +6558,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "pork",
-        "article": "a",
-        "singular": "pork",
-        "plural": "porks"
+        "base": "pork"
       }
     },
     {
@@ -6709,7 +6577,8 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6785,7 +6654,11 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "publication",
+        "reusable",
+        "tool",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6851,9 +6724,9 @@
       "usableInTemplates": true,
       "semanticTags": [
         "room",
-        "good",
         "location",
-        "reading_place"
+        "reading_place",
+        "interior"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6874,7 +6747,8 @@
       "usableInTemplates": true,
       "semanticTags": [
         "place",
-        "building"
+        "building",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6922,10 +6796,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "Friday",
-        "article": "a",
-        "singular": "Friday",
-        "plural": "Fridays"
+        "base": "Friday"
       }
     },
     {
@@ -6938,7 +6809,10 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "portable"
+        "portable",
+        "stationery",
+        "reusable",
+        "tool"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -6959,7 +6833,8 @@
       "usableInTemplates": true,
       "semanticTags": [
         "place",
-        "building"
+        "building",
+        "travel_destination"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -7028,7 +6903,9 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "readable"
+        "readable",
+        "publication",
+        "carry"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -7150,17 +7027,9 @@
       "meaning_en": "music",
       "pos": "noun",
       "inflectionClass": "noun",
-      "usableInTemplates": true,
-      "semanticTags": [
-        "good"
-      ],
-      "kanaVariants": [],
-      "glossEn": {
-        "base": "music",
-        "article": "a",
-        "singular": "music",
-        "plural": "musics"
-      }
+      "usableInTemplates": false,
+      "semanticTags": [],
+      "kanaVariants": []
     },
     {
       "id": "vocab:n5:頭|あたま",
@@ -7302,14 +7171,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "fish",
-        "article": "a",
-        "singular": "fish",
-        "plural": "fishes"
+        "base": "fish"
       }
     },
     {
@@ -7342,14 +7209,12 @@
       "inflectionClass": "noun",
       "usableInTemplates": true,
       "semanticTags": [
-        "food"
+        "food",
+        "contrast_food"
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "chicken",
-        "article": "a",
-        "singular": "chicken",
-        "plural": "chickens"
+        "base": "chicken"
       }
     },
     {
@@ -7699,7 +7564,9 @@
       "usableInTemplates": true,
       "semanticTags": [
         "portable",
-        "product"
+        "product",
+        "reusable",
+        "tool"
       ],
       "kanaVariants": [],
       "glossEn": {
@@ -7736,7 +7603,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "exist",
-        "article": "an",
         "thirdSingular": "exists",
         "past": "existed",
         "gerund": "existing"
@@ -7798,7 +7664,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "do",
-        "article": "a",
         "thirdSingular": "does",
         "past": "did",
         "gerund": "doing"
@@ -7850,7 +7715,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "become",
-        "article": "a",
         "thirdSingular": "becomes",
         "past": "became",
         "gerund": "becoming"
@@ -8020,7 +7884,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "use",
-        "article": "an",
         "thirdSingular": "uses",
         "past": "used",
         "gerund": "using"
@@ -8029,7 +7892,7 @@
         "transitivity": "transitive",
         "objectParticle": "を",
         "allowedObjectTags": [
-          "portable"
+          "tool"
         ]
       }
     },
@@ -8048,7 +7911,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "borrow",
-        "article": "a",
         "thirdSingular": "borrows",
         "past": "borrowed",
         "gerund": "borrowing"
@@ -8057,7 +7919,7 @@
         "transitivity": "transitive",
         "objectParticle": "を",
         "allowedObjectTags": [
-          "portable"
+          "reusable"
         ]
       }
     },
@@ -8171,10 +8033,7 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "studying",
-        "article": "a",
-        "singular": "studying",
-        "plural": "studyings"
+        "base": "studying"
       },
       "verbFrame": {
         "transitivity": "intransitive",
@@ -8281,7 +8140,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "sell",
-        "article": "a",
         "thirdSingular": "sells",
         "past": "sold",
         "gerund": "selling"
@@ -8321,7 +8179,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "sleep",
-        "article": "a",
         "thirdSingular": "sleeps",
         "past": "slept",
         "gerund": "sleeping"
@@ -8383,7 +8240,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "return home",
-        "article": "a",
         "thirdSingular": "returns home",
         "past": "returned home",
         "gerund": "returning home"
@@ -8481,7 +8337,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "carry",
-        "article": "a",
         "thirdSingular": "carries",
         "past": "carried",
         "gerund": "carrying"
@@ -8490,7 +8345,7 @@
         "transitivity": "transitive",
         "objectParticle": "を",
         "allowedObjectTags": [
-          "portable"
+          "carry"
         ]
       }
     },
@@ -8509,9 +8364,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "cleaning",
-        "article": "a",
-        "singular": "cleaning",
-        "plural": "cleanings",
         "skill": "clean"
       },
       "verbFrame": {
@@ -8619,7 +8471,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "write",
-        "article": "a",
         "thirdSingular": "writes",
         "past": "wrote",
         "gerund": "writing"
@@ -8683,7 +8534,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "walk",
-        "article": "a",
         "thirdSingular": "walks",
         "past": "walked",
         "gerund": "walking"
@@ -9047,7 +8897,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "talk",
-        "article": "a",
         "thirdSingular": "talks",
         "past": "talked",
         "gerund": "talking"
@@ -9075,7 +8924,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "read",
-        "article": "a",
         "thirdSingular": "reads",
         "past": "read",
         "gerund": "reading"
@@ -9105,7 +8953,6 @@
       "kanaVariants": [],
       "glossEn": {
         "base": "buy",
-        "article": "a",
         "thirdSingular": "buys",
         "past": "bought",
         "gerund": "buying"
@@ -9114,7 +8961,8 @@
         "transitivity": "transitive",
         "objectParticle": "を",
         "allowedObjectTags": [
-          "portable"
+          "portable",
+          "publication"
         ]
       }
     },
@@ -9718,8 +9566,8 @@
       ],
       "kanaVariants": [],
       "glossEn": {
-        "base": "inexpensive",
-        "article": "an"
+        "base": "cheap",
+        "article": "a"
       }
     },
     {

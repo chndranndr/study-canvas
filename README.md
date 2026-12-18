@@ -82,7 +82,7 @@ Choose **More → Generate 10 offline** for a fresh batch. Earlier attempts stay
 
 ## N5 curriculum
 
-The writing dataset contains 738 entries. The generator uses 178 reviewed entries with slot constraints and English glosses. N4 through N1 are outside this release.
+The writing dataset contains 738 entries. The generator uses 179 reviewed entries with slot constraints and English glosses. See the [N5 template audit](docs/n5-template-audit.md) for coverage and bilingual examples. N4 through N1 are outside this release.
 
 Edit the N5 grammar, vocabulary, lexicon and template inputs in `data/raw/`, then run these commands from the repository root.
 
