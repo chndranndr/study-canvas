@@ -1,5 +1,6 @@
 package dev.studycanvas.app.canvas
 
+import dev.studycanvas.app.GeneratorFixtures
 import dev.studycanvas.app.data.GeneratedLessonDao
 import dev.studycanvas.app.data.GeneratedLessonEntity
 import dev.studycanvas.app.data.LessonDao
@@ -12,7 +13,6 @@ import dev.studycanvas.app.grammar.GrammarEntry
 import dev.studycanvas.app.grammar.GrammarExample
 import dev.studycanvas.app.grammar.GrammarQuiz
 import dev.studycanvas.app.grammar.LocalGrammarContentRepository
-import dev.studycanvas.app.tutor.DeterministicGrammarLessonGenerator
 import dev.studycanvas.app.tutor.GeneratedGrammarLesson
 import dev.studycanvas.app.tutor.GrammarLessonGenerator
 import kotlinx.coroutines.runBlocking
@@ -35,6 +35,8 @@ class FakeLessonDao : LessonDao {
 
     override suspend fun getElementsForLesson(lessonId: String): List<LessonElementEntity> =
         elements[lessonId] ?: emptyList()
+    override suspend fun getLessonIdsWithExerciseElements(): List<String> =
+        elements.values.flatten().filter { it.kind == "exercise" }.map { it.lessonId }.distinct()
 
     override suspend fun insertElements(elements: List<LessonElementEntity>) {
         for (element in elements) {
@@ -160,7 +162,7 @@ class LocalCanvasRepositoryTest {
             generatedLessonDao = generatedDao,
         )
 
-        val generator = DeterministicGrammarLessonGenerator()
+        val generator = GeneratorFixtures.generator
         val updatedCanvas = repository.generateAndSaveLesson("1", generator).getOrThrow()
 
         // Verify 10 generated exercises are now present
@@ -178,10 +180,31 @@ class LocalCanvasRepositoryTest {
         assertNotNull(savedSnapshot)
         assertEquals("1", savedSnapshot?.grammarId)
 
-        // Verify reloading restores all 10 exercises
         val reloadedCanvas = repository.loadLesson("1")
         val reloadedExercises = reloadedCanvas.elements.filter { it.kind == CanvasElementKind.EXERCISE }
         assertEquals(10, reloadedExercises.size)
+        val firstGenerationIds = reloadedExercises.map { it.id }
+        var legacyExerciseIndex = 0
+        lessonDao.elements["1"] = lessonDao.getElementsForLesson("1").map { element ->
+            if (element.kind == "exercise") {
+                element.copy(id = "grammar-1-exercise-${++legacyExerciseIndex}")
+            } else {
+                element
+            }
+        }.toMutableList()
+        val reconciledCanvas = repository.loadLesson("1")
+        val reconciledExercises = reconciledCanvas.elements.filter { it.kind == CanvasElementKind.EXERCISE }
+        assertEquals(10, reconciledExercises.size)
+        assertEquals(
+            reconciledExercises.map { it.id }.toSet(),
+            lessonDao.getElementsForLesson("1").filter { it.kind == "exercise" }.map { it.id }.toSet(),
+        )
+
+        val regeneratedCanvas = repository.generateAndSaveLesson("1", generator).getOrThrow()
+
+        val secondGenerationIds = regeneratedCanvas.elements.filter { it.kind == CanvasElementKind.EXERCISE }.map { it.id }
+        assertEquals(10, secondGenerationIds.size)
+        assertTrue(firstGenerationIds.zip(secondGenerationIds).all { (first, second) -> first != second })
     }
 
     @Test
@@ -195,13 +218,13 @@ class LocalCanvasRepositoryTest {
         )
 
         // First successful generation
-        val generator = DeterministicGrammarLessonGenerator()
+        val generator = GeneratorFixtures.generator
         repository.generateAndSaveLesson("1", generator).getOrThrow()
         assertEquals(1, generatedDao.store.size)
 
         // Second failing generation
         val failingGenerator = object : GrammarLessonGenerator {
-            override suspend fun generate(grammar: GrammarEntry, exerciseCount: Int): Result<GeneratedGrammarLesson> {
+            override suspend fun generate(grammar: GrammarEntry, exerciseCount: Int, generationOrdinal: Long): Result<GeneratedGrammarLesson> {
                 return Result.failure(IllegalStateException("Network offline"))
             }
         }
@@ -255,7 +278,7 @@ class LocalCanvasRepositoryTest {
         assertNull("Stale snapshot must be purged from DAO", generatedDao.getGeneratedLesson("1"))
 
         // Fresh generation now produces valid hints
-        val generator = DeterministicGrammarLessonGenerator()
+        val generator = GeneratorFixtures.generator
         val freshCanvas = repository.generateAndSaveLesson("1", generator).getOrThrow()
         val freshExercises = freshCanvas.elements.filter { it.kind == CanvasElementKind.EXERCISE }
         assertEquals(10, freshExercises.size)
@@ -394,7 +417,7 @@ class LocalCanvasRepositoryTest {
         generatedDao.insertGeneratedLesson(
             GeneratedLessonEntity(
                 grammarId = "1",
-                generatorVersion = "gemini-1.5-flash", // stale
+                generatorVersion = "v2-grounded",
                 summary = "Old",
                 exercisesJson = "[]",
             ),
@@ -407,6 +430,32 @@ class LocalCanvasRepositoryTest {
         val materialElement = canvas.elements.single { it.id == "grammar-1-material" }
         assertEquals("Material X position must not be wiped", 555f, materialElement.position.x, 0.001f)
         assertEquals("Material Y position must not be wiped", 777f, materialElement.position.y, 0.001f)
+    }
+
+    @Test
+    fun loadLesson_reconcilesStaleGeneratedElementsAfterSnapshotInvalidation() = runBlocking {
+        val lessonDao = FakeLessonDao()
+        val generatedDao = FakeGeneratedLessonDao()
+        val repository = LocalCanvasRepository(
+            lessonDao = lessonDao,
+            grammarRepository = grammarRepository,
+            generatedLessonDao = generatedDao,
+        )
+
+        repository.generateAndSaveLesson("1", GeneratorFixtures.generator).getOrThrow()
+        assertEquals(10, lessonDao.getElementsForLesson("1").count { it.kind == "exercise" })
+
+        generatedDao.insertGeneratedLesson(
+            GeneratedLessonEntity(
+                grammarId = "1",
+                generatorVersion = "gemini-1.5-flash",
+                exercisesJson = "[]",
+            ),
+        )
+
+        val canvas = repository.loadLesson("1")
+        assertEquals(0, canvas.elements.count { it.kind == CanvasElementKind.EXERCISE })
+        assertTrue(lessonDao.getElementsForLesson("1").none { it.kind == "exercise" })
     }
 
 }

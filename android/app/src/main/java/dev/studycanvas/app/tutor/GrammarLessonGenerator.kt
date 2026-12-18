@@ -1,6 +1,8 @@
 package dev.studycanvas.app.tutor
 
 import dev.studycanvas.app.grammar.GrammarEntry
+import dev.studycanvas.app.checker.AnswerNormalizer
+import dev.studycanvas.app.generator.TemplateSentenceEngine
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader
@@ -44,6 +46,7 @@ interface GrammarLessonGenerator {
     suspend fun generate(
         grammar: GrammarEntry,
         exerciseCount: Int = 10,
+        generationOrdinal: Long = 0,
     ): Result<GeneratedGrammarLesson>
 }
 
@@ -75,6 +78,8 @@ internal fun formatGenerationError(error: Throwable): String =
 
 
 object GeneratedLessonValidator {
+    private val spaces = Regex("""\s+""")
+    private val pureKana = Regex("[ぁ-ゖァ-ヶー、。？！!?]+")
     private val japaneseCharRegex = Regex("[\\p{IsHiragana}\\p{IsKatakana}\\p{IsHan}]")
 
     fun validate(grammar: GrammarEntry, generated: GeneratedGrammarLesson): Result<Unit> {
@@ -131,8 +136,8 @@ object GeneratedLessonValidator {
                     IllegalArgumentException("Exercise $index has blank or placeholder pattern hint: '$pHint'"),
                 )
             }
-            val normPatternHint = pHint.replace("\\s+".toRegex(), " ")
-            val normGrammarPattern = grammar.pattern.trim().replace("\\s+".toRegex(), " ")
+            val normPatternHint = pHint.replace(spaces, " ")
+            val normGrammarPattern = grammar.pattern.trim().replace(spaces, " ")
             if (normPatternHint != normGrammarPattern) {
                 return Result.failure(
                     IllegalArgumentException(
@@ -152,142 +157,71 @@ object GeneratedLessonValidator {
                 )
             }
         }
+        val primary = generated.exercises.map { AnswerNormalizer.normalize(it.acceptedAnswers.first()) }
+        if (primary.distinct().size != 10 || generated.exercises.map { it.promptEn.trim() }.distinct().size != 10) {
+            return Result.failure(IllegalArgumentException("Duplicate exercises"))
+        }
+        if (generated.exercises.any { exercise ->
+                exercise.acceptedAnswers.none { pureKana.matches(it) } ||
+                    exercise.acceptedAnswers.any { answer -> answer.any { it in "{}()" } }
+            }
+        ) return Result.failure(IllegalArgumentException("Expected resolved answers with a full kana reading"))
         return Result.success(Unit)
     }
 }
 
-class DeterministicGrammarLessonGenerator : GrammarLessonGenerator {
-
+class DeterministicGrammarLessonGenerator(
+    private val engine: TemplateSentenceEngine,
+) : GrammarLessonGenerator {
     override suspend fun generate(
         grammar: GrammarEntry,
         exerciseCount: Int,
-    ): Result<GeneratedGrammarLesson> {
-        val enrichment = GeneratedEnrichment(
-            summary = "Grounded enrichment for ${grammar.title} (${grammar.pattern}).",
-            formation = "Key pattern formation: ${grammar.pattern}. ${grammar.explanation.take(120)}",
-            commonMistakes = listOf(
-                "Do not confuse affirmative and negative endings.",
-                "Ensure correct particle placement before the verb/adjective.",
-            ),
-            notes = listOf(
-                "Source entry: Lesson ${grammar.id} (${grammar.category}).",
-                "Practice writing both kanji and kana forms clearly.",
-            ),
+        generationOrdinal: Long,
+    ): Result<GeneratedGrammarLesson> = runCatching {
+        require(exerciseCount == 10)
+        val lesson = GeneratedGrammarLesson(
+            grammar.id,
+            GeneratedEnrichment(grammar.title, grammar.pattern),
+            engine.generate(grammar, generationOrdinal),
         )
-
-        data class PracticeSeed(
-            val promptEn: String,
-            val vocabHint: String,
-            val readingHint: String,
-            val acceptedAnswers: List<String>,
-        )
-
-        fun exampleToSeed(ex: dev.studycanvas.app.grammar.GrammarExample): PracticeSeed {
-            val segments = dev.studycanvas.app.grammar.FuriganaUtils.parseFurigana(ex.jp)
-            val kanjiPairs = segments.mapIndexedNotNull { segIdx, seg ->
-                if (seg.ruby == null) return@mapIndexedNotNull null
-                val prevSeg = if (segIdx > 0) segments[segIdx - 1] else null
-                val honorific = when {
-                    prevSeg != null && prevSeg.ruby == null &&
-                        (prevSeg.text.endsWith("お") || prevSeg.text.endsWith("ご")) -> {
-                        if (prevSeg.text.endsWith("お")) "お" else "ご"
-                    }
-                    else -> ""
-                }
-                "${honorific}${seg.text} (${seg.ruby})"
-            }.joinToString(", ")
-            val vocab = if (kanjiPairs.isNotBlank()) {
-                "kanji: $kanjiPairs"
-            } else {
-                val rootWord = dev.studycanvas.app.grammar.FuriganaUtils.stripFurigana(ex.jp)
-                    .removeSuffix("。")
-                    .removeSuffix("です")
-                    .removeSuffix("ます")
-                "kosakata: $rootWord"
-            }
-            val reading = "Romaji: ${ex.romaji}"
-            val clean = listOf(dev.studycanvas.app.grammar.FuriganaUtils.stripFurigana(ex.jp))
-            return PracticeSeed(ex.en, vocab, reading, clean)
-        }
-
-        val canonicalSeeds = grammar.examples.map { exampleToSeed(it) }
-
-        val baseSeeds = if (canonicalSeeds.isNotEmpty()) {
-            canonicalSeeds
-        } else {
-            listOf(
-                PracticeSeed(
-                    promptEn = grammar.title,
-                    vocabHint = "pola: ${grammar.pattern}",
-                    readingHint = "Pattern: ${grammar.pattern}",
-                    acceptedAnswers = listOf(grammar.pattern),
-                ),
-            )
-        }
-        val exercises = mutableListOf<GeneratedGrammarExercise>()
-        for (i in 0 until exerciseCount) {
-            val baseSeed = baseSeeds[i % baseSeeds.size]
-            val prompt = if (i < baseSeeds.size) {
-                baseSeed.promptEn
-            } else {
-                "${baseSeed.promptEn} [Practice ${i + 1}]"
-            }
-            val cleanAnswers = baseSeed.acceptedAnswers.flatMap {
-                val s = dev.studycanvas.app.grammar.FuriganaUtils.stripFurigana(it).trim()
-                listOf(s, s.removeSuffix("。"))
-            }.distinct()
-
-            exercises.add(
-                GeneratedGrammarExercise(
-                    id = "generated-${grammar.id}-${i + 1}",
-                    promptEn = prompt,
-                    hints = GeneratedExerciseHints(
-                        vocabulary = baseSeed.vocabHint,
-                        pattern = grammar.pattern,
-                        readingFallback = baseSeed.readingHint,
-                    ),
-                    acceptedAnswers = cleanAnswers,
-                ),
-            )
-        }
-
-        val result = GeneratedGrammarLesson(
-            grammarId = grammar.id,
-            enrichment = enrichment,
-            exercises = exercises,
-        )
-
-        GeneratedLessonValidator.validate(grammar, result).getOrThrow()
-        return Result.success(result)
+        GeneratedLessonValidator.validate(grammar, lesson).getOrThrow()
+        lesson
     }
 }
+
+fun selectGenerator(
+    local: GrammarLessonGenerator,
+    useGemini: Boolean,
+    apiKey: String,
+    model: String,
+): GrammarLessonGenerator = if (useGemini && apiKey.isNotBlank()) {
+    GeminiGrammarLessonGenerator(apiKey, model)
+} else local
 
 class GeminiGrammarLessonGenerator(
     private val apiKey: String? = null,
     private val model: String = "gemini-3.5-flash",
     private val fallback: GrammarLessonGenerator? = null,
+    private val request: ((String) -> String)? = null,
 ) : GrammarLessonGenerator {
 
     override suspend fun generate(
         grammar: GrammarEntry,
         exerciseCount: Int,
+        generationOrdinal: Long,
     ): Result<GeneratedGrammarLesson> = withContext(Dispatchers.IO) {
         if (apiKey.isNullOrBlank()) {
             if (fallback != null) {
-                return@withContext fallback.generate(grammar, exerciseCount)
+                return@withContext fallback.generate(grammar, exerciseCount, generationOrdinal)
             }
             return@withContext Result.failure(IllegalStateException("Gemini API key is not configured"))
         }
         runCatching {
-            android.util.Log.i("StudyCanvasAI", "Starting generation with model: $model")
             val prompt = buildPrompt(grammar, exerciseCount)
-            val responseText = callGeminiApi(prompt)
+            val responseText = request?.invoke(prompt) ?: callGeminiApi(prompt)
             val parsed = parseResponse(grammar, responseText)
             GeneratedLessonValidator.validate(grammar, parsed).getOrThrow()
-            android.util.Log.i("StudyCanvasAI", "Generation succeeded for grammar ${grammar.id}")
             parsed
-        }.onFailure { err ->
-            android.util.Log.e("StudyCanvasAI", "Generation failed: ${err.message}")
         }
     }
 
@@ -316,7 +250,8 @@ class GeminiGrammarLessonGenerator(
             - hints.vocabulary MUST provide key vocabulary mappings (e.g., "Japan = 日本, go = 行く").
             - hints.pattern MUST be EXACTLY "${grammar.pattern}". Do not change or substitute this pattern string.
             - hints.readingFallback MUST provide the reading of key kanji words or romaji.
-            - Each exercise MUST have acceptedAnswers containing Japanese strings (kanji and kana variants).
+            - Each exercise MUST include an entirely kana answer plus the usual written Japanese form.
+            - All ten prompts and primary answers must be distinct. Do not include furigana in parentheses.
             - NO romaji-only or English-only acceptedAnswers.
             {
               "grammarId": "${grammar.id}",

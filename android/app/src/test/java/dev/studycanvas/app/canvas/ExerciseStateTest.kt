@@ -77,6 +77,7 @@ class ExerciseStateTest {
         // Learner retries
         state = state.onRetry()
         assertEquals(ExerciseStage.WRITING, state.stage)
+        assertEquals(0, state.strokeCount)
         assertNull(state.recognizedText)
         assertNull(state.gradeResult)
 

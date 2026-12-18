@@ -30,7 +30,7 @@ class VocabularyJsonDataSource {
                     id = obj.getString("id"),
                     word = obj.getString("word"),
                     reading = obj.getString("reading"),
-                    meaningEn = obj.getString("meaning_en"),
+                    meaningEn = obj.optJSONObject("glossEn")?.getString("base") ?: obj.getString("meaning_en"),
                     level = obj.optString("level", defaultLevel),
                 ),
             )

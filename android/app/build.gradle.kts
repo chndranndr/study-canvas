@@ -57,3 +57,10 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     testImplementation("org.json:json:20240303")
 }
+
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets/content")
+    val auditDir = layout.buildDirectory.dir("reports/n5-audit/$name")
+    systemProperty("studyCanvas.auditDir", auditDir.get().asFile.absolutePath)
+    outputs.dir(auditDir)
+}

@@ -1,16 +1,17 @@
 # study-canvas
 
-Tablet-first Japanese learning workspace built around a large zoomable canvas, stylus handwriting, progressive hints, deterministic local checking, and optional generation-only AI enrichment.
+Tablet-first Japanese learning workspace built around a large zoomable canvas, stylus handwriting, progressive hints, deterministic local checking, deterministic lexicon-and-template sentence generation, and optional generation-only AI enrichment.
 
-> Curated JSON owns curriculum facts and existing reviewed lesson content. AI only adds optional grammar enrichment and generates sentence-production practice. Recognition and grading are deterministic/local.
+> Curated JSON owns curriculum facts, reviewed lesson content, and lexicon/template data. Sentence-production practice is generated deterministically on-device by default (with Gemini AI kept as an optional generation-only mode). Recognition and grading are 100% deterministic and local.
 
-The product is designed as an **Android-only, local-first app** for the MVP. Learner state, lesson state, ink, attempts, and review scheduling live on-device. The bundled curriculum JSON file is the curriculum source of truth.
+The product is designed as an **Android-only, local-first app** for the MVP. Learner state, lesson state, ink, attempts, and review scheduling live on-device. The bundled curriculum and lexicon JSON files are the curriculum source of truth.
 ## Product spec
 
 - [`docs/PRD.md`](docs/PRD.md) — product requirements, learning model, UX principles, MVP phases, and definition of done
 - [`docs/architecture.md`](docs/architecture.md) — local-first Android architecture and layer boundaries
+- [`docs/deterministic-sentence-generator-plan.md`](docs/deterministic-sentence-generator-plan.md) — implementation and verification notes ([#13](https://github.com/chndranndr/study-canvas/issues/13)) for offline lexicon enrichment, deterministic sentence generation (N5 shipped on this branch, N4–N1 deferred), E2E scenarios, and formal verification
 
-## Target architecture
+## Architecture
 
 ```text
 Android tablet
@@ -21,10 +22,9 @@ Kotlin + Jetpack Compose
   |-- ML Kit Digital Ink recognition (local)
   |-- DeterministicAnswerChecker (local NFKC & exact matching)
   |-- Room -> SQLite (persists ink, attempts, generated snapshots)
-  `-- GrammarLessonGenerator (optional generation-only boundary)
-       |
-       v
-  Managed AI API (Gemini) — optional supplemental generation only
+  `-- GrammarLessonGenerator (validated generation-only boundary)
+       |-- DeterministicGrammarLessonGenerator (default: local lexicon + conjugator + templates)
+       `-- GeminiGrammarLessonGenerator (optional, requires a key and the Settings switch)
 ```
 
 ### Core stack
@@ -34,49 +34,66 @@ Kotlin + Jetpack Compose
 - **ML Kit Digital Ink** — Japanese handwriting recognition
 - **Room + SQLite** — on-device durable state
 - **Coroutines / Flow** — async and reactive application state
-- **GrammarLessonGenerator** — optional generation-only boundary for supplemental enrichment notes and 10 sentence-production exercises
-- **DeterministicAnswerChecker** — local, deterministic answer evaluation with zero model calls
+- **GrammarLessonGenerator** — validated generation-only boundary for supplemental enrichment notes and 10 English-prompted sentence-production exercises (local deterministic lexicon-and-template engine by default; Gemini optional)
+- **DeterministicAnswerChecker** — local, deterministic answer evaluation (Kanji, full-Kana, and grammatical variants) with zero model calls
 
 No custom application backend is required for the MVP.
 
-All persistence and AI tutor integration live directly in the Android app. No backend server is required.
+All persistence, deterministic sentence generation, and optional AI generation live directly in the Android app. No backend server is required.
+
 ## Product principles
 
 ### Practice first
 
-The canvas should maximize writable space. Avoid wrapping every exercise, recognition result, hint, and AI response in separate cards.
+The canvas should maximize writable space. Avoid wrapping every exercise, recognition result, hint, and feedback line in separate cards.
 
 A learner should be able to complete many exercises on the same canvas with minimal navigation or UI chrome.
 
-### Curated JSON owns curriculum facts; AI is generation-only
+### Curated JSON owns curriculum facts; generation is bounded and validated
 
 Curated JSON owns:
 
-- 72 canonical N5 lesson entries (`GrammarEntry`);
-- canonical titles, categories, patterns, base explanations, and 4 reviewed examples per lesson;
-- 3 reviewed curated quizzes per lesson (`choices_raw` and `answer_raw`).
+- canonical grammar entries (`GrammarEntry`: 72 N5 lessons first, with phased expansion toward N4–N1);
+- canonical titles, categories, patterns, base explanations, reviewed examples, and 3 curated quizzes per lesson (`choices_raw` and `answer_raw`);
+- enriched JLPT vocabulary (morphology, semantic tags, valency frames, clean English glosses) and grammar sentence templates.
 
-AI is generation-only:
+`GrammarLessonGenerator` (local deterministic default, optional Gemini mode) is generation-only:
 
-- produces optional supplemental enrichment notes grounded in the selected `GrammarEntry`;
-- generates exactly 10 new sentence-production handwriting exercises with accepted Japanese variants;
-- must not grade learner answers;
-- must not decide next actions or control navigation;
-- must not mutate curriculum or database state directly.
+- produces supplemental enrichment notes grounded in the selected `GrammarEntry`;
+- generates exactly 10 English-prompted sentence-production handwriting exercises with progressive hints and dual-script (Kanji + full-Kana) accepted Japanese variants;
+- must pass `GeneratedLessonValidator` before rendering or Room persistence;
+- must not grade learner answers, decide next actions, control navigation, or mutate curriculum/database state directly.
 
 Local deterministic code owns:
 
+- lexicon-and-template sentence synthesis and Japanese conjugation (`DeterministicGrammarLessonGenerator`);
 - ML Kit handwriting recognition candidate collection;
 - `DeterministicAnswerChecker` (Unicode NFKC, whitespace removal, terminal punctuation stripping);
 - curated quiz validation against `answer_raw`;
 - Room persistence of layouts, ink strokes, attempts, and generated snapshots.
-## Core learning loop
 
-`Probe -> Plan -> Teach -> Handwrite -> Grade -> Update mastery -> Adapt -> Review`
+## Practice on a tablet
 
-The main interaction loop on the canvas is intentionally simpler:
+Open **Study** and choose one of the 72 N5 lessons. The first visit creates ten exercises locally. Reopening the lesson restores the saved batch. Use **View lesson** to expand the native reference text or **More → Jump to quiz** for the curated questions.
 
-`Learn (Canonical JSON) -> Review Quizzes -> Handwrite -> Deterministic Check -> Concise Feedback`
+Write on the answer line with the pen. **Hint** reveals vocabulary, the grammar pattern, then a kana reading. **Check** grades the recognized text locally. Use a finger to pan or two fingers to zoom. Freehand notes and highlights stay separate from graded ink. Undo and redo apply to notes.
+
+Choose **More → Generate 10 offline** for a fresh batch. Earlier attempts stay in history and do not count toward the new batch. To use Gemini for explicit regeneration, configure a key in **Settings** and turn on the Gemini switch. A failed request leaves the previous batch available.
+
+## N5 curriculum
+
+The writing dataset contains 738 entries. The generator uses 179 reviewed entries with slot constraints and English glosses. See the [N5 template audit](docs/n5-template-audit.md) for coverage and bilingual examples. N4 through N1 are outside this release.
+
+Edit the N5 grammar, vocabulary, lexicon and template inputs in `data/raw/`, then run these commands from the repository root.
+
+```text
+python scripts/curriculum_pipeline.py
+python scripts/curriculum_pipeline.py --verify
+python scripts/repo.py eval
+```
+
+The pipeline writes matching JSON files to `data/` and `android/app/src/main/assets/content/`. Commit both copies together with their inputs. The doctor check rejects byte drift.
+
 ## Run Android
 
 Open `android/` in the latest stable Android Studio, sync Gradle, then run on an Android tablet or emulator.
@@ -103,7 +120,3 @@ python scripts/repo.py gc --dry-run
 See [`docs/index.md`](docs/index.md) for the repository map, source-of-truth links, smoke path, and maintenance workflow. `doctor` is the required pre-handoff check; `gc --dry-run` reports only reproducible Android build/cache output.
 
 On Windows, `dev` starts the configured tablet emulator; on other hosts it builds the debug APK through the Gradle wrapper.
-
-## Local-first architecture status
-
-The local-first migration is complete. Lesson layouts, vector ink strokes, learner profiles, and exercise attempts are persisted on-device via Room + SQLite. Pedagogical feedback and grading operate via the on-device `AiTutorClient` boundary.

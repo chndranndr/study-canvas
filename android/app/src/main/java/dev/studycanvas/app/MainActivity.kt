@@ -4,20 +4,20 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import dev.studycanvas.app.ui.StudyCanvasScreen
+import dev.studycanvas.app.ui.FantasyTheme
+import dev.studycanvas.app.ui.StudyCanvasApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
-                StudyCanvasScreen()
+            FantasyTheme {
+                StudyCanvasApp()
             }
         }
         Log.i(
             "StudyCanvas",
-            """{"event":"startup","status":"ready","surface":"canvas"}""",
+            """{"event":"startup","status":"ready","surface":"app"}""",
         )
     }
 }

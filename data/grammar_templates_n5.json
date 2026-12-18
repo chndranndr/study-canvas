@@ -1,0 +1,826 @@
+{
+  "level": "N5",
+  "templates": [
+    {
+      "lessonId": "1",
+      "pattern": "~i desu",
+      "slots": {
+        "a": "product",
+        "b": "i_size"
+      },
+      "japanese": "この{a}は{b:polite}",
+      "english": "This {a} is {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "2",
+      "pattern": "~ku arimasen / ~ku nai desu",
+      "slots": {
+        "a": "product",
+        "b": "i_size"
+      },
+      "japanese": "この{a}は{b:negative}",
+      "english": "This {a} is not {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "3",
+      "pattern": "~katta desu",
+      "slots": {
+        "a": "product",
+        "b": "i_size"
+      },
+      "japanese": "この{a}は{b:past}",
+      "english": "This {a} was {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "4",
+      "pattern": "~ku arimasen deshita / ~ku nakatta desu",
+      "slots": {
+        "a": "product",
+        "b": "i_size"
+      },
+      "japanese": "この{a}は{b:past_negative}",
+      "english": "This {a} was not {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "5",
+      "pattern": "いいです / よくないです / よかったです / よくなかったです",
+      "slots": {
+        "a": "person",
+        "b": "creative_work"
+      },
+      "japanese": "{a}の{b}は{いい:past}",
+      "english": "{a}'s {b} was good.",
+      "variants": []
+    },
+    {
+      "lessonId": "6",
+      "pattern": "~desu",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "この{a}は{b:polite}",
+      "english": "This {a} is {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "7",
+      "pattern": "~dewa arimasen / ~ja nai desu",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "この{a}は{b:negative}",
+      "english": "This {a} is not {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "8",
+      "pattern": "~deshita",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "この{a}は{b:past}",
+      "english": "This {a} was {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "9",
+      "pattern": "~dewa arimasen deshita / ~ja nakatta desu",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "この{a}は{b:past_negative}",
+      "english": "This {a} was not {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "10",
+      "pattern": "Adj-i + N",
+      "slots": {
+        "a": "product",
+        "b": "look"
+      },
+      "japanese": "{私}は{b}{a}を{買う:masu_past_aff}",
+      "english": "I bought {b:article} {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "11",
+      "pattern": "Adj-na + na + N",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "ここは{b:attributive}{a}です",
+      "english": "This is {b:article} {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "12",
+      "pattern": "N1 + no + N2",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "これは{a}の{b}です",
+      "english": "This is {a}'s {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "13",
+      "pattern": "~no (replaces a noun; “one” / “...’s”)",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "この{b}は{a}のです",
+      "english": "This {b} belongs to {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "14",
+      "pattern": "imasu (existence for living things)",
+      "slots": {
+        "a": "alive",
+        "b": "location"
+      },
+      "japanese": "{b}に{a}がいます",
+      "english": "There is {a:article} in the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "15",
+      "pattern": "arimasu (existence for non-living things)",
+      "slots": {
+        "a": "portable",
+        "b": "room"
+      },
+      "japanese": "{b}に{a}があります",
+      "english": "There is {a:article} in the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "16",
+      "pattern": "[Place] ni [Subject] ga imasu/arimasu",
+      "slots": {
+        "a": "room",
+        "b": "furniture"
+      },
+      "japanese": "{a}に{b}があります",
+      "english": "There is {b:article} in the {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "17",
+      "pattern": "~wa (topic marker)",
+      "slots": {
+        "a": "person",
+        "b": "place"
+      },
+      "japanese": "{a}は{b}にいます",
+      "english": "{a} is at the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "18",
+      "pattern": "~wa ... ~wa (contrast)",
+      "slots": {
+        "a": "contrast_food",
+        "b": "contrast_food"
+      },
+      "japanese": "{a}は{食べる:masu_aff}が、{b}は{食べる:masu_neg}",
+      "english": "I eat {a}, but I do not eat {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "19",
+      "pattern": "A wa B ga ~",
+      "slots": {
+        "a": "person",
+        "b": "attribute"
+      },
+      "japanese": "{a}は{b}が{大きい:polite}",
+      "english": "{a} has big {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "20",
+      "pattern": "Question word + ga (subject marker)",
+      "slots": {
+        "a": "place",
+        "b": "future"
+      },
+      "japanese": "{b}、{誰}が{a}に{行く:masu_aff}か",
+      "english": "Who will go to the {a} {b}?",
+      "variants": [
+        "{b}、{誰}が{a}へ{行く:masu_aff}か"
+      ]
+    },
+    {
+      "lessonId": "21",
+      "pattern": "~o (direct object marker)",
+      "slots": {
+        "a": "past",
+        "b": "readable"
+      },
+      "japanese": "{a}、{b}を{読む:masu_past_aff}",
+      "english": "I read {b:article} {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "22",
+      "pattern": "~o (path: through/across)",
+      "slots": {
+        "a": "path",
+        "b": "person"
+      },
+      "japanese": "{b}と{a}を{歩く:masu_past_aff}",
+      "english": "I walked {a:path} with {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "23",
+      "pattern": "~to (and / with)",
+      "slots": {
+        "a": "person",
+        "b": "place"
+      },
+      "japanese": "{a}と{b}に{行く:masu_past_aff}",
+      "english": "I went to the {b} with {a}.",
+      "variants": [
+        "{a}と{b}へ{行く:masu_past_aff}"
+      ]
+    },
+    {
+      "lessonId": "24",
+      "pattern": "~ni (specific time)",
+      "slots": {
+        "a": "day",
+        "b": "event"
+      },
+      "japanese": "{a}に{b}があります",
+      "english": "There is {b:article} on {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "25",
+      "pattern": "[Destination] に 行きます / [Place] に N が います・あります",
+      "slots": {
+        "a": "future",
+        "b": "place"
+      },
+      "japanese": "{a}、{b}に{行く:masu_aff}",
+      "english": "I will go to the {b} {a}.",
+      "variants": [
+        "{a}、{b}へ{行く:masu_aff}"
+      ]
+    },
+    {
+      "lessonId": "26",
+      "pattern": "~de (action location: at/in)",
+      "slots": {
+        "a": "reading_place",
+        "b": "readable"
+      },
+      "japanese": "{a}で{b}を{読む:masu_aff}",
+      "english": "I will read {b:article} in the {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "27",
+      "pattern": "~de (by/with; means/method)",
+      "slots": {
+        "a": "vehicle",
+        "b": "travel_destination"
+      },
+      "japanese": "{a}で{b}に{行く:masu_aff}",
+      "english": "I go to the {b} by {a}.",
+      "variants": [
+        "{a}で{b}へ{行く:masu_aff}"
+      ]
+    },
+    {
+      "lessonId": "28",
+      "pattern": "~mo (also / too)",
+      "slots": {
+        "a": "person",
+        "b": "food"
+      },
+      "japanese": "{a}も{b}が{好き:polite}",
+      "english": "{a} also likes {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "29",
+      "pattern": "~mo ... ~masen (not ... at all; not even one)",
+      "slots": {
+        "a": "person",
+        "b": "recent"
+      },
+      "japanese": "{b}、{a}は{何}も{食べる:masu_past_neg}",
+      "english": "{a} did not eat anything {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "30",
+      "pattern": "~ka",
+      "slots": {
+        "a": "person",
+        "b": "place"
+      },
+      "japanese": "{a}は{b}にいますか",
+      "english": "Is {a} at the {b}?",
+      "variants": []
+    },
+    {
+      "lessonId": "31",
+      "pattern": "~ya",
+      "slots": {
+        "a": "stationery",
+        "b": "publication"
+      },
+      "japanese": "{a}や{b}を{買う:masu_past_aff}",
+      "english": "I bought things like {a:article} and {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "32",
+      "pattern": "~kara / ~made (from / to)",
+      "slots": {
+        "a": "place",
+        "b": "destination"
+      },
+      "japanese": "{a}から{b}まで{歩く:masu_past_aff}",
+      "english": "I walked from the {a} to the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "33",
+      "pattern": "[Time] ごろ / [Amount・Duration] ぐらい / N だけ",
+      "slots": {
+        "a": "person",
+        "b": "hour"
+      },
+      "japanese": "{a}は{b}{時:hour}ごろ{帰る:masu_aff}",
+      "english": "{a} will come home around {b} o'clock.",
+      "variants": [
+        "{a}は{b}{時:hour}ぐらいに{帰る:masu_aff}"
+      ]
+    },
+    {
+      "lessonId": "34",
+      "pattern": "dare/nani/doko/itsu/dou (who/what/where/when/how)",
+      "slots": {
+        "a": "person",
+        "b": "future"
+      },
+      "japanese": "{b}、{a}はどこに{行く:masu_aff}か",
+      "english": "Where will {a} go {b}?",
+      "variants": [
+        "{b}、{a}はどこへ{行く:masu_aff}か"
+      ]
+    },
+    {
+      "lessonId": "35",
+      "pattern": "~ka (indefinite “some-”)",
+      "slots": {
+        "a": "person",
+        "b": "past"
+      },
+      "japanese": "{b}、{a}はどこかに{行く:masu_past_aff}",
+      "english": "{a} went somewhere {b}.",
+      "variants": [
+        "{b}、{a}はどこかへ{行く:masu_past_aff}"
+      ]
+    },
+    {
+      "lessonId": "36",
+      "pattern": "~demo (free choice “any-”)",
+      "slots": {
+        "a": "person",
+        "b": "place"
+      },
+      "japanese": "{a}は{b}で{誰}とでも{話す:masu_aff}",
+      "english": "{a} will talk to anyone at the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "37",
+      "pattern": "~kute",
+      "slots": {
+        "a": "product",
+        "b": "look"
+      },
+      "japanese": "この{a}は{b:te}、{安い:polite}",
+      "english": "This {a} is {b} and inexpensive.",
+      "variants": []
+    },
+    {
+      "lessonId": "38",
+      "pattern": "~de",
+      "slots": {
+        "a": "building",
+        "b": "na_quality"
+      },
+      "japanese": "この{a}は{b:te}、{大きい:polite}",
+      "english": "This {a} is {b} and large.",
+      "variants": []
+    },
+    {
+      "lessonId": "39",
+      "pattern": "V-te (and then / and)",
+      "slots": {
+        "a": "food",
+        "b": "drink"
+      },
+      "japanese": "{a}を{食べる:te}、{b}を{飲む:masu_past_aff}",
+      "english": "I ate {a} and then drank {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "40",
+      "pattern": "V-te kara (after doing V)",
+      "slots": {
+        "a": "drink",
+        "b": "readable"
+      },
+      "japanese": "{a}を{飲む:te}から、{b}を{読む:masu_aff}",
+      "english": "After drinking {a}, I will read {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "41",
+      "pattern": "N + ga hoshii desu (want N)",
+      "slots": {
+        "a": "product",
+        "b": "look"
+      },
+      "japanese": "{b}{a}が{欲しい:polite}",
+      "english": "I want {b:article} {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "42",
+      "pattern": "V-masu stem + たいです (want to do ...)",
+      "slots": {
+        "a": "soon",
+        "b": "food"
+      },
+      "japanese": "{a}、{b}を{食べる:tai_polite}",
+      "english": "I want to eat {b} {a}.",
+      "variants": [
+        "{a}、{b}が{食べる:tai_polite}"
+      ]
+    },
+    {
+      "lessonId": "43",
+      "pattern": "V-te imasu (in progress / resulting state)",
+      "slots": {
+        "a": "person",
+        "b": "readable"
+      },
+      "japanese": "{a}は{b}を{読む:te}います",
+      "english": "{a} is reading {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "44",
+      "pattern": "V-te kudasai",
+      "slots": {
+        "a": "portable",
+        "b": "object_action"
+      },
+      "japanese": "この{a}を{b:te}ください",
+      "english": "Please {b} this {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "45",
+      "pattern": "V-naide kudasai",
+      "slots": {
+        "a": "portable",
+        "b": "object_action"
+      },
+      "japanese": "その{a}を{b:naide}ください",
+      "english": "Please do not {b} that {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "46",
+      "pattern": "(Giver) に/から (Thing) を もらいます",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "{a}に{b}をもらいました",
+      "english": "I received {b:article} from {a}.",
+      "variants": [
+        "{a}から{b}をもらいました"
+      ]
+    },
+    {
+      "lessonId": "47",
+      "pattern": "(Ni) agemasu (give to...)",
+      "slots": {
+        "a": "recipient",
+        "b": "portable"
+      },
+      "japanese": "{a}に{b}をあげました",
+      "english": "I gave {b:article} to {a}.",
+      "variants": []
+    },
+    {
+      "lessonId": "48",
+      "pattern": "(Ga) kuremasu (give to me/in-group)",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "{a}が{b}をくれました",
+      "english": "{a} gave me {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "49",
+      "pattern": "~mashou",
+      "slots": {
+        "a": "day",
+        "b": "place"
+      },
+      "japanese": "{a}に{b}へ{行く:volitional_polite}",
+      "english": "Let's go to the {b} on {a}.",
+      "variants": [
+        "{a}に{b}に{行く:volitional_polite}"
+      ]
+    },
+    {
+      "lessonId": "50",
+      "pattern": "~mashou ka",
+      "slots": {
+        "a": "future",
+        "b": "place"
+      },
+      "japanese": "{a}、{b}に{行く:volitional_polite}か",
+      "english": "Shall we go to the {b} {a}?",
+      "variants": [
+        "{a}、{b}へ{行く:volitional_polite}か"
+      ]
+    },
+    {
+      "lessonId": "51",
+      "pattern": "~masen ka",
+      "slots": {
+        "a": "day",
+        "b": "social_drink"
+      },
+      "japanese": "{a}に{一緒}に{b}を{飲む:masu_neg}か",
+      "english": "Would you like to have {b} with me on {a}?",
+      "variants": []
+    },
+    {
+      "lessonId": "52",
+      "pattern": "Plain-form clause + N",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "これは{a}が{買う:ta}{b}です",
+      "english": "This is the {b} that {a} bought.",
+      "variants": []
+    },
+    {
+      "lessonId": "53",
+      "pattern": "~kara / ~node",
+      "slots": {
+        "a": "person",
+        "b": "visit"
+      },
+      "japanese": "{a}は{忙しい}から、{b}は{来る:masu_neg}",
+      "english": "{a} is too busy to come {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "54",
+      "pattern": "~ga / ~kedo (but)",
+      "slots": {
+        "a": "product",
+        "b": "look"
+      },
+      "japanese": "この{a}は{b:polite}が、あの{a}は{b:negative}",
+      "english": "This {a} is {b}, but that {a} is not.",
+      "variants": []
+    },
+    {
+      "lessonId": "55",
+      "pattern": "Totemo / Amari / Zenzen",
+      "slots": {
+        "a": "building",
+        "b": "quality"
+      },
+      "japanese": "この{a}は{とても}{b:polite}",
+      "english": "This {a} is very {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "56",
+      "pattern": "Itsumo / Tokidoki / Yoku",
+      "slots": {
+        "a": "person",
+        "b": "drink"
+      },
+      "japanese": "{a}は{よく}{b}を{飲む:masu_aff}",
+      "english": "{a} often drinks {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "57",
+      "pattern": "Mou / Mada",
+      "slots": {
+        "a": "person",
+        "b": "meal"
+      },
+      "japanese": "{a}は{もう}{b}を{食べる:masu_past_aff}",
+      "english": "{a} has already eaten {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "58",
+      "pattern": "Adj-i→~ku / Adj-na→~ni + V (adverb form)",
+      "slots": {
+        "a": "person",
+        "b": "reading_place"
+      },
+      "japanese": "{a}は{b}で{静か:adverb}{本}を{読む:masu_aff}",
+      "english": "{a} reads a book quietly in the {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "59",
+      "pattern": "~ku / ~ni narimasu",
+      "slots": {
+        "a": "interior",
+        "b": "past"
+      },
+      "japanese": "{b}、{a}が{明るい:adverb}{なる:masu_past_aff}",
+      "english": "The {a} got brighter {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "60",
+      "pattern": "~ku / ~ni shimasu",
+      "slots": {
+        "a": "look",
+        "b": "product"
+      },
+      "japanese": "{b}は{a}のに{する:masu_aff}",
+      "english": "I'll take the {a} {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "61",
+      "pattern": "~toki (when)",
+      "slots": {
+        "a": "person",
+        "b": "drink"
+      },
+      "japanese": "{a}は{勉強:dict}とき、{b}を{飲む:masu_aff}",
+      "english": "{a} drinks {b} when studying.",
+      "variants": []
+    },
+    {
+      "lessonId": "62",
+      "pattern": "V-dictionary / N-no + mae ni",
+      "slots": {
+        "a": "person",
+        "b": "drink"
+      },
+      "japanese": "{a}は{寝る:dict}{前}に{b}を{飲む:masu_aff}",
+      "english": "{a} drinks {b} before going to bed.",
+      "variants": []
+    },
+    {
+      "lessonId": "63",
+      "pattern": "V-ta / N-no + ato de",
+      "slots": {
+        "a": "meal",
+        "b": "readable",
+        "c": "past"
+      },
+      "japanese": "{c}、{a}を{食べる:ta}あとで、{b}を{読む:masu_past_aff}",
+      "english": "{c}, after eating {a}, I read {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "64",
+      "pattern": "Masu-stem + ni ikimasu (go to do...)",
+      "slots": {
+        "a": "person",
+        "b": "portable"
+      },
+      "japanese": "{a}と{b}を{買う:masu_stem}に{行く:masu_aff}",
+      "english": "I will go with {a} to buy {b:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "65",
+      "pattern": "A wa B yori ~ desu",
+      "slots": {
+        "a": "look",
+        "b": "look",
+        "c": "product"
+      },
+      "japanese": "{a}{c}は{b}{c}より{高い:polite}",
+      "english": "The {a} {c} is more expensive than the {b} one.",
+      "variants": []
+    },
+    {
+      "lessonId": "66",
+      "pattern": "A to B to dochira ga ~ desu ka",
+      "slots": {
+        "a": "look",
+        "b": "look",
+        "c": "product"
+      },
+      "japanese": "{a}{c}と{b}{c}とどちらが{安い:polite}か",
+      "english": "Which {c} is cheaper, the {a} one or the {b} one?",
+      "variants": []
+    },
+    {
+      "lessonId": "67",
+      "pattern": "~ ga ichiban ~ desu",
+      "slots": {
+        "a": "person",
+        "b": "food"
+      },
+      "japanese": "{a}は{b}が{一番}{好き:polite}",
+      "english": "{a} likes {b} best.",
+      "variants": []
+    },
+    {
+      "lessonId": "68",
+      "pattern": "~tari ~tari shimasu",
+      "slots": {
+        "a": "readable",
+        "b": "leisure"
+      },
+      "japanese": "{日曜日}は{b}を{飲む:ta}り、{a}を{読む:ta}りします",
+      "english": "On Sundays, I do things like drink {b} and read {a:article}.",
+      "variants": []
+    },
+    {
+      "lessonId": "69",
+      "pattern": "V-dictionary + koto / no (nominalization)",
+      "slots": {
+        "a": "person",
+        "b": "food"
+      },
+      "japanese": "{a}は{b}を{食べる:dict}ことが{好き:polite}",
+      "english": "{a} likes eating {b}.",
+      "variants": [
+        "{a}は{b}を{食べる:dict}のが{好き:polite}"
+      ]
+    },
+    {
+      "lessonId": "70",
+      "pattern": "N + ga dekimasu",
+      "slots": {
+        "a": "person",
+        "b": "skill"
+      },
+      "japanese": "{a}は{b}ができます",
+      "english": "{a} can {b:skill}.",
+      "variants": []
+    },
+    {
+      "lessonId": "71",
+      "pattern": "V-dictionary + ことができます",
+      "slots": {
+        "a": "person",
+        "b": "script"
+      },
+      "japanese": "{a}は{b}を{読む:dict}ことができます",
+      "english": "{a} can read {b}.",
+      "variants": []
+    },
+    {
+      "lessonId": "72",
+      "pattern": "Potential form: u-verbs → e-row + る; ru-verbs → られる",
+      "slots": {
+        "a": "person",
+        "b": "script"
+      },
+      "japanese": "{a}は{b}が{書く:potential_polite}",
+      "english": "{a} can write {b}.",
+      "variants": [
+        "{a}は{b}を{書く:potential_polite}"
+      ]
+    }
+  ]
+}

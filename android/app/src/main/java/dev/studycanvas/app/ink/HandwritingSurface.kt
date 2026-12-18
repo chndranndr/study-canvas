@@ -1,9 +1,9 @@
 package dev.studycanvas.app.ink
 
 import android.graphics.Matrix
+import androidx.ink.rendering.android.canvas.CanvasStrokeRenderer
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -15,13 +15,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -34,8 +30,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.PointerType
@@ -45,18 +42,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.ink.rendering.android.canvas.CanvasStrokeRenderer
 import dev.studycanvas.app.canvas.CanvasElementContent
 import dev.studycanvas.app.canvas.ExerciseStage
 import dev.studycanvas.app.canvas.ExerciseState
 import dev.studycanvas.app.data.AppDatabase
+import dev.studycanvas.app.data.DEFAULT_LEARNER_ID
 import dev.studycanvas.app.checker.AnswerChecker
 import dev.studycanvas.app.checker.DeterministicAnswerChecker
 import dev.studycanvas.app.data.ExerciseAttemptEntity
 import dev.studycanvas.app.tutor.GradeResult
+import dev.studycanvas.app.ui.FantasyTheme
 import java.util.UUID
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 
 private const val WritingAreaWidth = 820f
@@ -69,60 +69,76 @@ fun HandwritingSurface(
     exerciseElementId: String,
     viewportScale: Float,
     exerciseContent: CanvasElementContent.Exercise,
+    tool: InkTool = InkTool.PEN,
+    inkColor: Int = DEFAULT_INK_COLOR,
+    persistenceScope: CoroutineScope? = null,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current.density
     val context = LocalContext.current
     val db = remember(context) { AppDatabase.getInstance(context) }
-    val repository = remember(db) { LocalInkRepository(db.inkDao()) }
+    val repository: InkRepository = remember(db) { LocalInkRepository(db.inkDao()) }
 
     val recognizer = remember { JapaneseHandwritingRecognizer() }
     val renderer = remember { CanvasStrokeRenderer.create() }
     val answerChecker: AnswerChecker = remember { DeterministicAnswerChecker() }
-    val brush = remember { createJetpackBrush() }
+    val brushSpec = InkBrushSpec(colorArgb = inkColor)
+    val brush = remember(brushSpec) { createJetpackBrush(brushSpec) }
     val scope = rememberCoroutineScope()
+    val inkPersistenceScope = persistenceScope ?: scope
 
-    var tool by remember { mutableStateOf(InkTool.PEN) }
-    var strokes by remember { mutableStateOf<List<InkStroke>>(emptyList()) }
-    var exerciseState by remember { mutableStateOf(ExerciseState()) }
-    var statusText by remember { mutableStateOf("") }
+
+    var strokes by remember(lessonId, exerciseElementId) { mutableStateOf<List<InkStroke>>(emptyList()) }
+    var isHydrated by remember(lessonId, exerciseElementId) { mutableStateOf(false) }
+    var exerciseState by remember(lessonId, exerciseElementId) { mutableStateOf(ExerciseState()) }
+    var statusText by remember(lessonId, exerciseElementId) { mutableStateOf("") }
 
     DisposableEffect(recognizer) {
         onDispose { recognizer.close() }
     }
 
     LaunchedEffect(lessonId, exerciseElementId) {
-        runCatching { repository.loadStrokes(lessonId, exerciseElementId) }
-            .onSuccess { loaded ->
-                strokes = loaded.sortedBy(InkStroke::sequence)
-                exerciseState = exerciseState.copy(strokeCount = loaded.size)
-            }
+        isHydrated = false
 
-        // Restore previous attempt if any
-        runCatching { db.attemptDao().getAttempts(exerciseElementId) }
-            .onSuccess { attempts ->
-                val latest = attempts.firstOrNull()
-                if (latest != null) {
-                    val grade = GradeResult(
-                        correct = latest.correct,
-                        meaningScore = latest.meaningScore ?: 1f,
-                        grammarScore = latest.grammarScore ?: 1f,
-                        naturalnessScore = latest.naturalnessScore ?: 1f,
-                        explanation = if (latest.correct) "Tepat sekali! Sudah diselesaikan sebelumnya." else "Coba tulis kembali dengan pola yang benar.",
-                    )
-                    exerciseState = exerciseState.copy(
-                        recognizedText = latest.recognizedText,
-                        gradeResult = grade,
-                        isCompleted = latest.correct,
-                        hintLevel = latest.hintLevel,
-                        stage = ExerciseStage.FEEDBACK,
-                    )
-                }
-            }
+        val loaded = try {
+            repository.loadStrokes(lessonId, exerciseElementId)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            emptyList()
+        }
+        strokes = loaded.sortedBy(InkStroke::sequence)
+        exerciseState = exerciseState.copy(strokeCount = loaded.size)
 
-        runCatching { recognizer.prepare() }
+        val latest = try {
+            db.attemptEvidenceDao().getLatestAttempt(DEFAULT_LEARNER_ID, lessonId, exerciseElementId)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
+        }
+        if (latest != null) {
+            val grade = GradeResult(
+                correct = latest.correct,
+                meaningScore = latest.meaningScore ?: 1f,
+                grammarScore = latest.grammarScore ?: 1f,
+                naturalnessScore = latest.naturalnessScore ?: 1f,
+                explanation = if (latest.correct) "Tepat sekali! Sudah diselesaikan sebelumnya." else "Coba tulis kembali dengan pola yang benar.",
+            )
+            exerciseState = exerciseState.copy(
+                recognizedText = latest.recognizedText,
+                gradeResult = grade,
+                isAnswerRevealed = latest.hintLevel >= 4,
+                isCompleted = latest.correct,
+                hintLevel = latest.hintLevel,
+                stage = ExerciseStage.FEEDBACK,
+            )
+        }
+
+        isHydrated = true
     }
-    LaunchedEffect(strokes) {
+    LaunchedEffect(strokes, isHydrated) {
+        if (!isHydrated) return@LaunchedEffect
         if (strokes.isEmpty()) {
             if (!exerciseState.isCompleted) {
                 exerciseState = exerciseState.copy(recognizedText = null)
@@ -133,7 +149,7 @@ fun HandwritingSurface(
 
         delay(1000L)
 
-        val recResult = runCatching {
+        val recResult = try {
             recognizer.recognize(
                 RecognitionRequest(
                     strokes = strokes,
@@ -143,7 +159,11 @@ fun HandwritingSurface(
                     ),
                 ),
             )
-        }.getOrNull()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
+        }
 
         val recognized = recResult?.candidates?.firstOrNull()?.text?.trim().orEmpty()
         exerciseState = exerciseState.copy(
@@ -158,17 +178,18 @@ fun HandwritingSurface(
 
 
     fun commitFinished(finished: List<androidx.ink.strokes.Stroke>) {
+        if (!isHydrated) return
         val firstSequence = (strokes.maxOfOrNull(InkStroke::sequence) ?: -1) + 1
         val committed = finished.mapIndexed { index, stroke ->
-            stroke.toPersistedStroke(sequence = firstSequence + index)
+            stroke.toPersistedStroke(sequence = firstSequence + index).copy(brush = brushSpec)
         }
         if (committed.isEmpty()) return
 
         strokes = (strokes + committed).sortedBy(InkStroke::sequence)
         exerciseState = exerciseState.onStrokeAdded(strokes.size)
-        scope.launch {
+        inkPersistenceScope.launch {
             runCatching {
-                committed.forEach { repository.saveStroke(lessonId, exerciseElementId, it) }
+                repository.saveStrokes(lessonId, exerciseElementId, committed)
             }
         }
     }
@@ -191,33 +212,32 @@ fun HandwritingSurface(
                 strokeCount = remaining.size,
                 recognizedText = if (remaining.isEmpty()) null else currentExerciseState.value.recognizedText,
             )
-            scope.launch {
+            inkPersistenceScope.launch {
                 runCatching {
-                    newlyErasedIds.forEach { strokeId ->
-                        repository.deleteStroke(lessonId, exerciseElementId, strokeId)
-                    }
+                    repository.deleteStrokes(lessonId, exerciseElementId, newlyErasedIds)
                 }
             }
         }
     }
 
     fun clearAllStrokes() {
+        if (!isHydrated) return
         strokes = emptyList()
         exerciseState = exerciseState.onRetry()
-        scope.launch {
+        inkPersistenceScope.launch {
             runCatching {
-                db.inkDao().deleteStrokesForExercise(lessonId, exerciseElementId)
+                repository.deleteStrokesForExercise(lessonId, exerciseElementId)
             }
         }
     }
 
     fun checkAnswer() {
-        if (strokes.isEmpty()) return
+        if (!isHydrated || strokes.isEmpty()) return
         exerciseState = exerciseState.onRecognizing()
         statusText = "Mengenali tulisan tangan…"
 
         scope.launch {
-            val recResult = runCatching {
+            val recResult = try {
                 recognizer.recognize(
                     RecognitionRequest(
                         strokes = strokes,
@@ -227,7 +247,11 @@ fun HandwritingSurface(
                         ),
                     ),
                 )
-            }.getOrNull()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                null
+            }
 
             val candidates = recResult?.candidates?.map { it.text.trim() }?.filter { it.isNotBlank() } ?: emptyList()
             if (candidates.isEmpty()) {
@@ -268,165 +292,42 @@ fun HandwritingSurface(
                 )
             }
 
+            val attempt = ExerciseAttemptEntity(
+                id = UUID.randomUUID().toString(),
+                lessonId = lessonId,
+                exerciseElementId = exerciseElementId,
+                recognizedText = checkResult.matchedCandidate ?: recognized,
+                correct = checkResult.correct,
+                matchedAcceptedAnswer = checkResult.matchedAcceptedAnswer,
+                grammarScore = grade.grammarScore,
+                meaningScore = grade.meaningScore,
+                naturalnessScore = grade.naturalnessScore,
+                hintLevel = exerciseState.hintLevel,
+                errorsJson = JSONArray(grade.errors).toString(),
+            )
             exerciseState = exerciseState.onGraded(grade)
             statusText = ""
-
-            // Persist deterministic attempt evidence
-            runCatching {
-                db.attemptDao().insertAttempt(
-                    ExerciseAttemptEntity(
-                        id = UUID.randomUUID().toString(),
-                        lessonId = lessonId,
-                        exerciseElementId = exerciseElementId,
-                        recognizedText = checkResult.matchedCandidate ?: recognized,
-                        correct = checkResult.correct,
-                        matchedAcceptedAnswer = checkResult.matchedAcceptedAnswer,
-                        grammarScore = grade.grammarScore,
-                        meaningScore = grade.meaningScore,
-                        naturalnessScore = grade.naturalnessScore,
-                        hintLevel = exerciseState.hintLevel,
-                        errorsJson = JSONArray(grade.errors).toString(),
-                    ),
-                )
+            inkPersistenceScope.launch {
+                runCatching { db.attemptDao().insertAttempt(attempt) }
             }
         }
     }
 
     Column(modifier = modifier) {
-        // Minimal, low-chrome contextual toolbar
-        Row(
-            modifier = Modifier.width(WritingAreaWidth.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = tool == InkTool.PEN,
-                    onClick = { tool = InkTool.PEN },
-                    label = { Text("Pen") },
-                    enabled = exerciseState.canWrite,
-                )
-                FilterChip(
-                    selected = tool == InkTool.ERASER,
-                    onClick = { tool = InkTool.ERASER },
-                    label = { Text("Eraser") },
-                    enabled = exerciseState.canWrite,
-                )
-                OutlinedButton(
-                    onClick = { clearAllStrokes() },
-                    enabled = strokes.isNotEmpty() && !exerciseState.isCompleted,
-                ) {
-                    Text("Hapus", fontSize = 13.sp)
-                }
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Progressive hint button
-                AssistChip(
-                    onClick = {
-                        if (exerciseState.hintLevel < 3) {
-                            exerciseState = exerciseState.onAdvanceHint(3)
-                        } else if (!exerciseState.isAnswerRevealed) {
-                            exerciseState = exerciseState.onRevealAnswer()
-                        }
-                    },
-                    label = {
-                        val label = when (exerciseState.hintLevel) {
-                            0 -> "Bantuan 💡"
-                            1 -> "Petunjuk 2 💡"
-                            2 -> "Petunjuk 3 💡"
-                            3 -> if (exerciseState.isAnswerRevealed) "Jawaban Terbuka" else "Buka Jawaban 👁️"
-                            else -> "Jawaban Terbuka"
-                        }
-                        Text(label, fontSize = 12.sp)
-                    },
-                )
-
-                // Check or retry button
-                if (exerciseState.isCompleted) {
-                    Button(
-                        onClick = {},
-                        enabled = false,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
-                    ) {
-                        Text("Selesai ✓", color = Color.White)
-                    }
-                } else if (exerciseState.canRetry) {
-                    Button(
-                        onClick = { clearAllStrokes() },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE65100)),
-                    ) {
-                        Text("Ulangi ↺", color = Color.White)
-                    }
-                } else {
-                    Button(
-                        onClick = { checkAnswer() },
-                        enabled = exerciseState.canCheck,
-                    ) {
-                        val text = when (exerciseState.stage) {
-                            ExerciseStage.RECOGNIZING -> "Mengenali…"
-                            ExerciseStage.GRADING -> "Memeriksa…"
-                            else -> "Periksa"
-                        }
-                        Text(text)
-                    }
-                }
-            }
-        }
-
-        // Progressive hints banner (compact, low-chrome)
-        if (exerciseState.hintLevel > 0) {
-            Spacer(Modifier.height(6.dp))
-            Column(
-                modifier = Modifier
-                    .width(WritingAreaWidth.dp)
-                    .background(Color(0xFFFFFBEA), RoundedCornerShape(8.dp))
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-            ) {
-                if (exerciseState.hintLevel >= 1 && exerciseContent.hint1Kosakata.isNotBlank()) {
-                    Text(
-                        text = "💡 Kosakata: ${exerciseContent.hint1Kosakata}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF5D4037),
-                    )
-                }
-                if (exerciseState.hintLevel >= 2 && exerciseContent.hint2Pola.isNotBlank()) {
-                    Text(
-                        text = "💡 Pola: ${exerciseContent.hint2Pola}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF5D4037),
-                    )
-                }
-                if (exerciseState.hintLevel >= 3 && exerciseContent.hint3Romaji.isNotBlank()) {
-                    Text(
-                        text = "💡 Bacaan/Romaji: ${exerciseContent.hint3Romaji}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF5D4037),
-                    )
-                }
-                if (exerciseState.isAnswerRevealed && exerciseContent.solution.isNotBlank()) {
-                    Text(
-                        text = "🎯 Kunci: ${exerciseContent.solution}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF1B5E20),
-                    )
-                }
-            }
-        }
-
-        Spacer(Modifier.height(8.dp))
-
         // Open practice writing area
         Box(
             modifier = Modifier
                 .width(WritingAreaWidth.dp)
                 .height(WritingAreaHeight.dp)
-                .border(
-                    width = if (exerciseState.isCompleted) 2.dp else 1.dp,
-                    color = if (exerciseState.isCompleted) Color(0xFF4CAF50) else Color(0xFFBDBDBD),
-                    shape = RoundedCornerShape(8.dp),
-                )
-                .background(Color.White, RoundedCornerShape(8.dp))
+                .then(if (tool == InkTool.PEN && (!isHydrated || !exerciseState.canWrite)) {
+                    Modifier.pointerInput(Unit) { awaitEachGesture { awaitFirstDown() } }
+                } else Modifier)
+                .drawBehind {
+                    drawLine(
+                        androidx.compose.ui.graphics.Color(0xFFBFC4CB),
+                        Offset(0f, size.height), Offset(size.width, size.height), 1.5.dp.toPx(),
+                    )
+                }
         ) {
             val renderedStrokes = remember(strokes) {
                 strokes.mapNotNull { stroke -> runCatching { stroke.toJetpackStroke() }.getOrNull() }
@@ -442,7 +343,7 @@ fun HandwritingSurface(
                 }
             }
 
-            if (exerciseState.canWrite && tool == InkTool.PEN) {
+            if (exerciseState.canWrite && tool == InkTool.PEN && isHydrated) {
                 JetpackInkAuthoringLayer(
                     enabled = true,
                     brush = brush,
@@ -450,7 +351,7 @@ fun HandwritingSurface(
                     onStrokesFinished = ::commitFinished,
                     modifier = Modifier.fillMaxSize(),
                 )
-            } else if (exerciseState.canWrite && tool == InkTool.ERASER) {
+            } else if (exerciseState.canWrite && tool == InkTool.ERASER && isHydrated) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -510,13 +411,129 @@ fun HandwritingSurface(
             }
         }
 
+        Spacer(Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.width(WritingAreaWidth.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Progressive hint button
+            TextButton(
+                onClick = {
+                    if (exerciseState.hintLevel < 3) {
+                        exerciseState = exerciseState.onAdvanceHint(3)
+                    } else if (!exerciseState.isAnswerRevealed) {
+                        exerciseState = exerciseState.onRevealAnswer()
+                    }
+                },
+                content = {
+                    val label = when (exerciseState.hintLevel) {
+                        0 -> "Hint"
+                        1 -> "Petunjuk 2"
+                        2 -> "Petunjuk 3"
+                        3 -> if (exerciseState.isAnswerRevealed) "Jawaban Terbuka" else "Buka Jawaban"
+                        else -> "Jawaban Terbuka"
+                    }
+                    Text(label, fontSize = 23.sp)
+                },
+                shape = FantasyTheme.shapes.control,
+                enabled = isHydrated,
+            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (strokes.isNotEmpty()) TextButton(
+                    onClick = { clearAllStrokes() },
+                    shape = FantasyTheme.shapes.control,
+                    enabled = isHydrated && strokes.isNotEmpty() && exerciseState.canWrite,
+                ) {
+                    Text("Clear", fontSize = 17.sp)
+                }
+                // Check or retry button
+                if (exerciseState.isCompleted) {
+                    Button(
+                        onClick = {},
+                        enabled = false,
+                        shape = FantasyTheme.shapes.control,
+                        colors = ButtonDefaults.buttonColors(containerColor = FantasyTheme.colors.success),
+                    ) {
+                        Text("Selesai", color = FantasyTheme.colors.parchmentLight)
+                    }
+                } else if (exerciseState.canRetry) {
+                    Button(
+                        onClick = { clearAllStrokes() },
+                        enabled = isHydrated,
+                        shape = FantasyTheme.shapes.control,
+                        colors = ButtonDefaults.buttonColors(containerColor = FantasyTheme.colors.warning),
+                    ) {
+                        Text("Ulangi", color = FantasyTheme.colors.parchmentLight)
+                    }
+                } else {
+                    Button(
+                        onClick = { checkAnswer() },
+                        modifier = Modifier.height(60.dp).width(152.dp),
+                        enabled = isHydrated && exerciseState.canCheck,
+                        shape = FantasyTheme.shapes.control,
+                    ) {
+                        val text = when (exerciseState.stage) {
+                            ExerciseStage.RECOGNIZING -> "Mengenali"
+                            ExerciseStage.GRADING -> "Memeriksa"
+                            else -> "Check"
+                        }
+                        Text(text, fontSize = 23.sp)
+                    }
+                }
+            }
+        }
+
+        // Progressive hints banner (compact, low-chrome)
+        if (exerciseState.hintLevel > 0) {
+            Spacer(Modifier.height(6.dp))
+            Column(
+                modifier = Modifier
+                    .width(WritingAreaWidth.dp)
+                    .background(FantasyTheme.colors.parchmentDeep.copy(alpha = 0.28f), FantasyTheme.shapes.panel)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            ) {
+                if (exerciseState.hintLevel >= 1 && exerciseContent.hint1Kosakata.isNotBlank()) {
+                    Text(
+                        text = "Kosakata: ${exerciseContent.hint1Kosakata.removePrefix("kosakata: ")}",
+                        fontSize = 19.sp, lineHeight = 25.sp,
+                        color = FantasyTheme.colors.inkSoft,
+                    )
+                }
+                if (exerciseState.hintLevel >= 2 && exerciseContent.hint2Pola.isNotBlank()) {
+                    Text(
+                        text = "Pola: ${exerciseContent.hint2Pola}",
+                        fontSize = 19.sp, lineHeight = 25.sp,
+                        color = FantasyTheme.colors.inkSoft,
+                    )
+                }
+                if (exerciseState.hintLevel >= 3 && exerciseContent.hint3Romaji.isNotBlank()) {
+                    Text(
+                        text = "Bacaan: ${exerciseContent.hint3Romaji.removePrefix("Romaji: ")}",
+                        fontSize = 19.sp, lineHeight = 25.sp,
+                        color = FantasyTheme.colors.inkSoft,
+                    )
+                }
+                if (exerciseState.isAnswerRevealed && exerciseContent.solution.isNotBlank()) {
+                    Text(
+                        text = "Kunci: ${exerciseContent.solution}",
+                        fontSize = 19.sp, lineHeight = 25.sp,
+                        color = FantasyTheme.colors.success,
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+
         // Inline recognition & concise feedback (clean, not wrapped in heavy cards)
         if (statusText.isNotBlank()) {
             Text(
                 text = statusText,
                 modifier = Modifier.padding(top = 4.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF757575),
+                fontSize = 19.sp, lineHeight = 25.sp,
+                color = FantasyTheme.colors.inkSoft,
             )
         }
 
@@ -531,13 +548,13 @@ fun HandwritingSurface(
                 Text(
                     text = "Terbaca: ${exerciseState.recognizedText}",
                     style = MaterialTheme.typography.titleMedium,
-                    color = Color(0xFF212121),
+                    color = FantasyTheme.colors.ink,
                 )
                 if (exerciseState.isCompleted) {
                     Text(
-                        text = "Benar! ✓",
+                        text = "Benar",
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color(0xFF2E7D32),
+                        color = FantasyTheme.colors.success,
                     )
                 }
             }
@@ -546,12 +563,12 @@ fun HandwritingSurface(
         exerciseState.gradeResult?.let { feedback ->
             if (!feedback.correct) {
                 Text(
-                    text = feedback.explanation,
+                    text = "Feedback: ${feedback.explanation}",
                     modifier = Modifier
                         .width(WritingAreaWidth.dp)
                         .padding(top = 2.dp),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFFD84315),
+                    color = FantasyTheme.colors.wine,
                 )
             }
         }

@@ -9,7 +9,9 @@ import androidx.ink.strokes.StrokeInput
 import java.util.UUID
 
 enum class InkTool {
+    PAN,
     PEN,
+    MARKER,
     ERASER,
 }
 
@@ -61,7 +63,7 @@ data class RecognitionRequest(
 )
 
 const val PRESSURE_PEN_FAMILY = "pressure_pen"
-const val DEFAULT_INK_COLOR: Int = -14606309 // 0xFF21201B
+const val DEFAULT_INK_COLOR: Int = -15578663 // 0xFF1249D9
 const val DEFAULT_BRUSH_SIZE = 4.5f
 const val DEFAULT_BRUSH_EPSILON = 0.1f
 

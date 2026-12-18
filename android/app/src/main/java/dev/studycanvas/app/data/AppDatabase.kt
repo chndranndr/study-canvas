@@ -172,11 +172,13 @@ interface LessonDao {
     @Query("SELECT * FROM lessons WHERE id = :id")
     suspend fun getLesson(id: String): LessonEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @androidx.room.Upsert
     suspend fun insertLesson(lesson: LessonEntity)
 
     @Query("SELECT * FROM lesson_elements WHERE lessonId = :lessonId ORDER BY zIndex ASC")
     suspend fun getElementsForLesson(lessonId: String): List<LessonElementEntity>
+    @Query("SELECT DISTINCT lessonId FROM lesson_elements WHERE kind = 'exercise'")
+    suspend fun getLessonIdsWithExerciseElements(): List<String>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertElements(elements: List<LessonElementEntity>)
@@ -226,8 +228,44 @@ interface AttemptDao {
     @Query("SELECT * FROM exercise_attempts WHERE exerciseElementId = :exerciseElementId ORDER BY createdAt DESC")
     suspend fun getAttempts(exerciseElementId: String): List<ExerciseAttemptEntity>
 
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAttempt(attempt: ExerciseAttemptEntity)
+}
+@Dao
+interface AttemptEvidenceDao {
+    @Query(
+        "SELECT attempts.id, attempts.learnerId, attempts.lessonId, attempts.exerciseElementId, attempts.correct, attempts.createdAt " +
+            "FROM exercise_attempts AS attempts " +
+            "WHERE attempts.learnerId = :learnerId " +
+            "AND EXISTS (" +
+            "SELECT 1 FROM lesson_elements AS elements " +
+            "WHERE elements.id = attempts.exerciseElementId " +
+            "AND elements.lessonId = attempts.lessonId " +
+            "AND elements.kind = 'exercise'" +
+            ") " +
+            "ORDER BY attempts.createdAt DESC, attempts.id DESC",
+    )
+    suspend fun getAttemptEvidence(learnerId: String): List<AttemptEvidenceRow>
+
+    @Query(
+        "SELECT attempts.recognizedText, attempts.correct, attempts.grammarScore, attempts.meaningScore, attempts.naturalnessScore, attempts.hintLevel " +
+            "FROM exercise_attempts AS attempts " +
+            "WHERE attempts.learnerId = :learnerId AND attempts.lessonId = :lessonId " +
+            "AND attempts.exerciseElementId = :exerciseElementId " +
+            "AND EXISTS (" +
+            "SELECT 1 FROM lesson_elements AS elements " +
+            "WHERE elements.id = attempts.exerciseElementId " +
+            "AND elements.lessonId = attempts.lessonId " +
+            "AND elements.kind = 'exercise'" +
+            ") " +
+            "ORDER BY attempts.createdAt DESC, attempts.id DESC LIMIT 1",
+    )
+    suspend fun getLatestAttempt(
+        learnerId: String,
+        lessonId: String,
+        exerciseElementId: String,
+    ): LatestAttemptEvidence?
 }
 
 @Dao
@@ -280,6 +318,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun inkDao(): InkDao
     abstract fun learnerDao(): LearnerDao
     abstract fun attemptDao(): AttemptDao
+    abstract fun attemptEvidenceDao(): AttemptEvidenceDao
     abstract fun tutorMemoryDao(): TutorMemoryDao
     abstract fun reviewDao(): ReviewDao
     abstract fun generatedLessonDao(): GeneratedLessonDao

@@ -90,12 +90,13 @@ class NonGrammarWritingTest {
     @Test
     fun `vocabulary repository parses from JSON, exposes curated N5 vocabulary with word and reading accepted answers`() {
         val vocabulary = vocabRepo.getVocabulary("N5")
-        assertTrue(vocabulary.isNotEmpty())
+        assertEquals(738, vocabulary.size)
 
         val prompts = vocabRepo.getPracticePrompts("N5")
         assertEquals(vocabulary.size, prompts.size)
 
-        val bookPrompt = prompts.first { it.promptEn.contains("book") }
+        val bookPrompt = prompts.single { it.id == "vocab-1" }
+        assertTrue(bookPrompt.promptEn.contains("book"))
         // Both kanji "本" and reading "ほん" are accepted
         assertTrue(bookPrompt.acceptedAnswers.contains("本"))
         assertTrue(bookPrompt.acceptedAnswers.contains("ほん"))

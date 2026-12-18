@@ -57,6 +57,7 @@ data class ExerciseState(
         stage = ExerciseStage.WRITING,
         recognizedText = null,
         gradeResult = null,
+        strokeCount = 0,
     )
 
     fun onAdvanceHint(maxHints: Int = 3): ExerciseState {

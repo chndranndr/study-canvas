@@ -2,7 +2,7 @@
 
 Study Canvas is a **local-first Android tablet app**. The product does not require a custom application backend for the MVP.
 
-> Curated JSON owns curriculum facts and existing reviewed lesson content. AI only adds optional grammar enrichment and generates sentence-production practice. Recognition and grading are deterministic/local.
+> Curated JSON owns curriculum facts, reviewed lesson content, and lexicon/template data. Sentence-production practice (10 English-prompted handwriting exercises per lesson) is produced through `GrammarLessonGenerator` — using local deterministic lexicon-and-template generation by default ([deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md)), with Gemini AI kept as an optional opt-in mode. ML Kit recognizes handwriting on device after its initial model download. The local answer checker grades recognized candidates deterministically.
 ```text
 Android tablet
 Kotlin + Jetpack Compose
@@ -12,15 +12,16 @@ Kotlin + Jetpack Compose
   |   |-- movable lesson material
   |   |-- open practice surface
   |   |-- minimal floating tools
-  |   `-- inline recognition + AI annotations
+  |   `-- inline recognition + concise feedback
   |
   |-- handwriting
   |   |-- Jetpack Ink stroke capture/rendering
   |   `-- ML Kit Digital Ink recognition
   |
   |-- deterministic learning domain
-  |   |-- GrammarContentRepository (bundled grammar_n5.json)
-  |   |-- Kana/Vocabulary/Kanji writing repositories
+  |   |-- GrammarContentRepository (bundled grammar JSON: N5 foundation, N4-N1 ready)
+  |   |-- Kana/Vocabulary/Kanji writing & Lexicon repositories
+  |   |-- JapaneseConjugator + TemplateSentenceEngine (local deterministic synthesis)
   |   |-- DeterministicAnswerChecker (local NFKC & exact matching)
   |   |-- progressive hints
   |   `-- attempt evidence
@@ -28,12 +29,10 @@ Kotlin + Jetpack Compose
   |-- local data
   |   `-- Room -> SQLite (persists layouts, ink strokes, attempts, generated snapshots)
   |
-  `-- AI generation boundary (optional)
+  `-- lesson generation boundary (validated)
       `-- GrammarLessonGenerator
-           |
-           | HTTPS (Gemini) — optional generation only
-           v
-      Managed model API
+           |-- DeterministicGrammarLessonGenerator (offline default, #13)
+           `-- GeminiGrammarLessonGenerator (HTTPS Gemini — optional opt-in mode)
 ```
 
 ## Architectural principles
@@ -70,13 +69,20 @@ The MVP does not require:
 
 If cross-device sync, multi-user accounts, or shared content become real requirements later, introduce backend infrastructure then rather than designing for it prematurely.
 
-### 3. Deterministic code owns checking and curriculum
+### 3. Deterministic code owns checking, curriculum, and default sentence synthesis
 
-The bundled JSON curriculum is the source of truth for lessons and curated quizzes.
+Build the reviewed pack with `python scripts/curriculum_pipeline.py`. The pipeline maps raw N5 IDs to the original numeric lesson IDs and preserves the original twenty vocabulary IDs. The app reads only the bundled copies. The Python compiler validates the four raw inputs against closed N5 schemas before writing or comparing either mirror. See the [N5 audit](n5-template-audit.md) for slot constraints and regression evidence. `python scripts/curriculum_pipeline.py --verify` validates the inputs and compares the emitted bytes to both mirrors.
+
+`LexiconRepository` indexes eligible words by semantic group. `TemplateSentenceEngine` orders compatible bindings deterministically, excludes canonical examples, then takes ten bindings at the persisted generation ordinal. The same validator checks new batches and restored snapshots. Only valid batches replace the current snapshot. The optional Gemini switch controls explicit regeneration. First opening a lesson always uses local generation if there is no saved batch.
+
+
+The bundled JSON datasets (mirrored between `data/*.json` and `android/app/src/main/assets/content/*.json` via a verified deterministic pipeline; see [deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md)) are the source of truth for lessons, curated quizzes, enriched vocabulary, and grammar templates.
 
 On-device deterministic code owns:
 
-- canonical grammar entries (72 N5 lessons);
+- canonical grammar entries (72 N5 lessons in Milestone 1, preserving IDs `"1"`..`"72"`, with phased expansion toward N4–N1);
+- enriched vocabulary morphology, semantic tags, valency frames, and dual-surface (`Kanji` + `Kana`) conjugation;
+- default 10-exercise sentence-production synthesis (`DeterministicGrammarLessonGenerator`);
 - curated quiz validation against `answer_raw`;
 - handwriting answer checking via `DeterministicAnswerChecker`;
 - attempt persistence;
@@ -85,20 +91,19 @@ On-device deterministic code owns:
 
 Answer checking never calls Gemini or any other model.
 
-### 4. AI is generation-only
+### 4. AI is generation-only and optional
 
-AI does not grade answers, make curriculum decisions, or control navigation. It only:
+AI does not grade answers, make curriculum decisions, or control navigation, and is never required for offline sentence generation. When explicitly enabled as an optional mode in Settings, it only:
 
 - produces optional supplemental enrichment notes grounded in the selected `GrammarEntry`;
-- generates exactly 10 sentence-production handwriting exercises with accepted Japanese variants.
+- generates exactly 10 English-prompted sentence-production handwriting exercises with accepted Japanese variants.
 
-The domain layer does not depend on Gemini-specific types.
-
-For the MVP, Gemini is accessed via an API key or managed boundary. Alternative generators (including deterministic local generator for offline use) implement `GrammarLessonGenerator`.
+The domain layer does not depend on Gemini-specific types. Both the default local deterministic generator and the optional Gemini adapter implement `GrammarLessonGenerator` and must pass `GeneratedLessonValidator` before persistence or rendering:
 ```text
 GrammarLessonGenerator
-  |
-  `-- generate(grammar: GrammarEntry, exerciseCount = 10): Result<GeneratedGrammarLesson>
+  |-- DeterministicGrammarLessonGenerator (default: offline lexicon + conjugator + templates)
+  `-- GeminiGrammarLessonGenerator (explicit Settings switch and API key)
+        `-- generate(grammar: GrammarEntry, exerciseCount = 10, generationOrdinal = 0): Result<GeneratedGrammarLesson>
 ```
 
 Alternative adapters may be added later:
@@ -175,24 +180,25 @@ tutor_memories
 review_schedule
 ```
 
-### AI owns
+### Optional AI boundary owns
 
-AI may only:
+When opted into via Settings, AI may only:
 
 - generate optional supplemental grammar enrichment grounded in the selected `GrammarEntry`;
-- generate exactly 10 new sentence-production handwriting exercises with hints and accepted Japanese answers.
+- generate exactly 10 new English-prompted sentence-production handwriting exercises with hints and accepted Japanese answers matching the `GeneratedGrammarLesson` contract.
 
 AI does not own:
 
+- default offline sentence generation (`DeterministicGrammarLessonGenerator` owns the default offline path);
 - answer grading or correctness checking;
 - Room/SQLite access;
-- curriculum source of truth;
+- curriculum or lexicon source of truth;
 - mastery or review state;
 - application navigation.
 
 ## Grammar generation contract
 
-Keep AI output structured and narrow:
+Both `DeterministicGrammarLessonGenerator` (default) and `GeminiGrammarLessonGenerator` (optional) emit this narrow, schema-validated structure (`hints.pattern` must match `grammar.pattern`, and `acceptedAnswers` includes both Kanji and full-Kana Japanese variants):
 
 ```json
 {
@@ -283,28 +289,20 @@ attempt persistence in Room
 Checking an answer performs zero AI / network calls.
 AI failure must never cause raw ink or attempt data to be lost.
 
-## Suggested Android package structure
+## Android package structure
 
 ```text
 android/app/src/main/java/dev/studycanvas/app/
-├── data/
-│   ├── db/
-│   ├── dao/
-│   └── repository/
-├── domain/
-│   ├── grading/
-│   ├── mastery/
-│   ├── probe/
-│   ├── review/
-│   └── curriculum/
-├── handwriting/
-├── ai/
-│   ├── AiTutorClient.kt
-│   ├── TutorDecision.kt
-│   └── firebase/
-└── ui/
-    ├── home/
-    └── canvas/
+├── MainActivity.kt
+├── canvas/          # world-space models, ExerciseState, LocalCanvasRepository
+├── checker/         # AnswerNormalizer, DeterministicAnswerChecker
+├── data/            # Room AppDatabase, entities, DAOs, LearningEvidence (sole Room boundary)
+├── generator/       # LexiconRepository, JapaneseConjugator, PromptRealizer, TemplateSentenceEngine
+├── grammar/         # GrammarModels, FuriganaUtils, GrammarJsonDataSource, GrammarContentRepository
+├── ink/             # Jetpack Ink authoring, geometry, ML Kit recognizer, LocalInkRepository
+├── tutor/           # GrammarLessonGenerator, GeneratedLessonValidator, Deterministic & Gemini adapters, ApiKeyStorage
+├── ui/              # FantasyTheme, StudyCanvasScreen
+└── writing/         # Kana, Vocabulary, and Kanji deterministic writing repositories
 ```
 
 ## Deferred architecture
