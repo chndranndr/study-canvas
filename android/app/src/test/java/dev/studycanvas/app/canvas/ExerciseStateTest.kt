@@ -74,12 +74,14 @@ class ExerciseStateTest {
         assertFalse(state.isCompleted)
         assertTrue(state.canRetry)
 
-        // Learner retries
+        // Learner retries without losing existing strokes
         state = state.onRetry()
         assertEquals(ExerciseStage.WRITING, state.stage)
-        assertEquals(0, state.strokeCount)
-        assertNull(state.recognizedText)
+        assertEquals(2, state.strokeCount)
+        assertEquals("日本に行きます", state.recognizedText)
         assertNull(state.gradeResult)
+        assertTrue(state.canCheck)
+        assertFalse(state.canRetry)
 
         // Graded as correct
         val successGrade = GradeResult(correct = true, meaningScore = 1f, grammarScore = 1f, naturalnessScore = 1f, explanation = "Benar!")
@@ -88,6 +90,37 @@ class ExerciseStateTest {
         assertTrue(state.isCompleted)
         assertFalse(state.canRetry)
         assertFalse(state.canWrite)
+    }
+
+    @Test
+    fun editingStrokesDuringFailedFeedback_returnsToWritingWithoutClearing() {
+        val failGrade = GradeResult(correct = false, meaningScore = 0f, grammarScore = 0f, naturalnessScore = 0f, explanation = "Periksa dakuten.")
+        val failed = ExerciseState().onStrokeAdded(5).onRecognized("たへます").onGraded(failGrade)
+        assertTrue(failed.canRetry)
+
+        // Adding a missing dakuten stroke exits feedback and re-enables Check
+        val afterAdd = failed.onStrokeAdded(7)
+        assertEquals(ExerciseStage.WRITING, afterAdd.stage)
+        assertEquals(7, afterAdd.strokeCount)
+        assertNull(afterAdd.gradeResult)
+        assertTrue(afterAdd.canCheck)
+        assertFalse(afterAdd.canRetry)
+
+        // Erasing a single stroke also exits feedback while keeping remaining strokes
+        val afterPartialErase = failed.onStrokesErased(4)
+        assertEquals(ExerciseStage.WRITING, afterPartialErase.stage)
+        assertEquals(4, afterPartialErase.strokeCount)
+        assertEquals("たへます", afterPartialErase.recognizedText)
+        assertNull(afterPartialErase.gradeResult)
+        assertTrue(afterPartialErase.canCheck)
+
+        // Erasing the last stroke resets to READY and clears recognizedText
+        val afterFullErase = failed.onStrokesErased(0)
+        assertEquals(ExerciseStage.READY, afterFullErase.stage)
+        assertEquals(0, afterFullErase.strokeCount)
+        assertNull(afterFullErase.recognizedText)
+        assertNull(afterFullErase.gradeResult)
+        assertFalse(afterFullErase.canCheck)
     }
 
     @Test
@@ -100,10 +133,12 @@ class ExerciseStateTest {
     }
 
     @Test
-    fun clearingStrokes_clearsRecognizedText() {
+    fun clearingStrokes_resetsStateAndClearsRecognizedText() {
         var state = ExerciseState().onStrokeAdded(3).onRecognized("日本")
-        state = state.copy(strokeCount = 0, recognizedText = null)
+        state = state.onClear()
+        assertEquals(ExerciseStage.READY, state.stage)
         assertNull(state.recognizedText)
+        assertNull(state.gradeResult)
         assertEquals(0, state.strokeCount)
         assertFalse(state.canCheck)
         assertTrue(state.canWrite)

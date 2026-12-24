@@ -31,7 +31,23 @@ data class ExerciseState(
 
     fun onStrokeAdded(count: Int): ExerciseState = copy(
         strokeCount = count,
-        stage = if (count > 0 && stage == ExerciseStage.READY) ExerciseStage.WRITING else stage,
+        gradeResult = if (stage == ExerciseStage.FEEDBACK && !isCompleted) null else gradeResult,
+        stage = if (count > 0 && (stage == ExerciseStage.READY || (stage == ExerciseStage.FEEDBACK && !isCompleted))) {
+            ExerciseStage.WRITING
+        } else {
+            stage
+        },
+    )
+
+    fun onStrokesErased(remainingCount: Int): ExerciseState = copy(
+        strokeCount = remainingCount,
+        recognizedText = if (remainingCount == 0) null else recognizedText,
+        gradeResult = if (stage == ExerciseStage.FEEDBACK && !isCompleted) null else gradeResult,
+        stage = when {
+            remainingCount == 0 && !isCompleted -> ExerciseStage.READY
+            stage == ExerciseStage.FEEDBACK && !isCompleted -> ExerciseStage.WRITING
+            else -> stage
+        },
     )
 
     fun onRecognizing(): ExerciseState = copy(
@@ -54,7 +70,13 @@ data class ExerciseState(
     )
 
     fun onRetry(): ExerciseState = copy(
-        stage = ExerciseStage.WRITING,
+        stage = if (strokeCount > 0) ExerciseStage.WRITING else ExerciseStage.READY,
+        recognizedText = if (strokeCount > 0) recognizedText else null,
+        gradeResult = null,
+    )
+
+    fun onClear(): ExerciseState = copy(
+        stage = ExerciseStage.READY,
         recognizedText = null,
         gradeResult = null,
         strokeCount = 0,

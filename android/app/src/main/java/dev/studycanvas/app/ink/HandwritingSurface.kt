@@ -208,10 +208,7 @@ fun HandwritingSurface(
         if (newlyErasedIds.isNotEmpty()) {
             val remaining = currentStrokes.value.filterNot { it.id in erasedIds }
             strokes = remaining
-            exerciseState = currentExerciseState.value.copy(
-                strokeCount = remaining.size,
-                recognizedText = if (remaining.isEmpty()) null else currentExerciseState.value.recognizedText,
-            )
+            exerciseState = currentExerciseState.value.onStrokesErased(remaining.size)
             inkPersistenceScope.launch {
                 runCatching {
                     repository.deleteStrokes(lessonId, exerciseElementId, newlyErasedIds)
@@ -220,10 +217,15 @@ fun HandwritingSurface(
         }
     }
 
+    fun retryExercise() {
+        if (!isHydrated) return
+        exerciseState = exerciseState.onRetry()
+    }
+
     fun clearAllStrokes() {
         if (!isHydrated) return
         strokes = emptyList()
-        exerciseState = exerciseState.onRetry()
+        exerciseState = exerciseState.onClear()
         inkPersistenceScope.launch {
             runCatching {
                 repository.deleteStrokesForExercise(lessonId, exerciseElementId)
@@ -460,7 +462,7 @@ fun HandwritingSurface(
                     }
                 } else if (exerciseState.canRetry) {
                     Button(
-                        onClick = { clearAllStrokes() },
+                        onClick = { retryExercise() },
                         enabled = isHydrated,
                         shape = FantasyTheme.shapes.control,
                         colors = ButtonDefaults.buttonColors(containerColor = FantasyTheme.colors.warning),
