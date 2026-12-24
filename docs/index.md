@@ -34,6 +34,16 @@ The Android-specific helpers remain available:
 
 `doctor` verifies curriculum mirror bytes and validates this map, the manifest, documentation links, architecture boundaries, startup logging, and recorded checks. `gc --dry-run` reports only known reproducible Android build/cache output.
 
+## Build and publish an APK with GitHub Actions
+
+This workflow publishes a **public GitHub Release** with a signed APK.
+
+1. In [app/build.gradle.kts](../android/app/build.gradle.kts), increase both `versionCode` and `versionName` (for example, `2` and `"0.1.1"`). Merge the change into `main`.
+2. Open [Release Android APK](https://github.com/chndranndr/study-canvas/actions/workflows/release-apk.yml), select **Run workflow**, choose `main`, then click **Run workflow**. GitHub creates the version tag automatically.
+3. Once the run succeeds, download `study-canvas.apk` and its SHA-256 checksum from [Releases](https://github.com/chndranndr/study-canvas/releases).
+
+Alternatively, push a new tag matching the release commit's `versionName` (for example, `v0.1.1`). Use only one trigger per version. Keep the existing `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` repository secrets so updates use the same signing key.
+
 ## Agent workflow
 
 1. Read [AGENTS.md](../AGENTS.md), this map, and the relevant source-of-truth document.
