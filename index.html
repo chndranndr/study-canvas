@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Canvas — Belajar bahasa Jepang di tablet Android</title>
+<meta name="description" content="Latih tata bahasa Jepang N5 dengan stylus di tablet Android. Tulis jawaban, cek hasilnya, dan lanjutkan belajar secara offline. Gratis.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(88%,1140px);background:#faf8f1;color:#202321;font:17px/1.55 system-ui,sans-serif;--red:#cf3827}
+header,footer,.brand,a,section,article{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:26px 0}
+header,section,footer{border-bottom:1px solid #d8d5ca}
+a{color:inherit;text-decoration:none;gap:9px;font-weight:600;font-size:15px}
+a:hover{text-decoration:underline}
+.brand{font-size:21px;font-weight:750;letter-spacing:-1px;gap:10px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{background:var(--red);color:white;width:36px;height:36px;border-radius:10px;padding:5px}
+main{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(64px,7vw,110px) 0}
+small{color:var(--red);font-size:12px;font-weight:750;letter-spacing:2px}
+h1{font-size:clamp(44px,5.4vw,75px);letter-spacing:-.065em;line-height:1.04;margin:18px 0 24px}
+em{font:italic 1.08em/1 Georgia,serif;color:var(--red);letter-spacing:-.06em}
+p{color:#585c54;margin:0;max-width:395px}
+.cta{background:var(--red);color:white;padding:15px 23px;width:fit-content;border-radius:12px;margin:30px 0 10px;font-size:16px}
+.cta:hover{background:#ac291e;text-decoration:none}
+aside,footer,footer a{font-size:13px;color:#66675e}
+figure{margin:0;position:relative;container-type:inline-size;isolation:isolate}
+figure:before{content:"";position:absolute;background:#ed513a;width:69%;aspect-ratio:1;border-radius:50%;right:1%;top:-10%;z-index:-1}
+.tablet{width:92%;margin:4% auto;transform:rotate(-6deg);background:#fffef9;border:2.55cqw solid #232421;border-radius:5cqw;box-shadow:0 0 0 .45cqw #56564f,0 1cqw 0 #111,0 5cqw 6cqw #47322030;overflow:hidden}
+.bar{font:bold 2.45cqw system-ui;padding:2.6cqw 4cqw;border-bottom:1px solid #ddd}
+.bar span{float:right;color:var(--red)}
+.sheet{background:radial-gradient(#cccac0 .13cqw,transparent .17cqw) 0 0/2.6cqw 2.6cqw;padding:5cqw 7cqw 7cqw;font-size:2.6cqw}
+.sheet b{font-size:3.6cqw}
+.sheet div{font:600 4.8cqw/2 serif;margin:2cqw 0}
+strong{color:var(--red)}
+.ink{display:block;color:#244d93;width:94%;height:auto;stroke-width:4}
+.pen{position:absolute;bottom:9%;right:-2%;width:58%;height:3.5cqw;background:linear-gradient(#cccac4,#fff 40%,#e5e3de 74%,#aaa);border-radius:0 2cqw 2cqw 0;transform:rotate(-38deg);filter:drop-shadow(0 1cqw .6cqw #302b2244)}
+.pen:before{content:"";position:absolute;right:99%;width:6cqw;height:100%;background:linear-gradient(90deg,#333 17%,#ebe9e4 18%);clip-path:polygon(0 46%,100% 0,100% 100%,0 54%)}
+section{border-top:1px solid #d8d5ca;padding:35px 0;gap:4%;align-items:flex-start}
+article{flex:1;gap:15px;align-items:flex-start}
+article svg{color:var(--red);width:30px;height:30px}
+article p{font-size:15px;margin-top:5px}
+footer{border:0}
+@media(max-width:800px){
+main{grid-template-columns:1fr;padding:45px 0;gap:62px}
+h1{font-size:clamp(42px,10vw,64px)}
+figure{width:min(98%,540px);margin:auto}
+section{display:grid;gap:26px}
+header{padding:18px 0}.brand{font-size:18px}header a{font-size:13px}
+}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 3v18M12 7Q9 14 3 17M12 7q3 7 9 10M8 16h8"/></svg>Study Canvas</div>
+<a href="https://github.com/chndranndr/study-canvas">GitHub ↗</a>
+</header>
+<main>
+<div>
+<small>GRATIS UNTUK TABLET ANDROID</small>
+<h1>Belajar Jepang<br>lewat <em>tulisan<br>tangan.</em></h1>
+<p>Pelajari pola kalimat N5, tulis jawaban dengan stylus, dan cek hasilnya langsung di satu kanvas.</p>
+<a class="cta" href="https://github.com/chndranndr/study-canvas/releases"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Unduh APK di GitHub</a>
+<aside id="status">Cek ketersediaan APK di GitHub Releases.</aside>
+</div>
+<figure role="img" aria-label="Ilustrasi latihan partikel は di tablet dengan jawaban tulisan tangan 日本">
+<div class="tablet">
+<div class="bar">‹　 Tata bahasa N5 <span>Latihan　 01 / 05</span></div>
+<div class="sheet">
+<b>Lengkapi kalimat</b>
+<div lang="ja">ここ<strong>は</strong> ＿＿＿ です。</div>
+Di sini Jepang.
+<svg class="ink" viewBox="0 0 340 112"><path d="M31 23Q34 47 30 96M32 25L92 18 86 94M34 58L79 53M32 90L86 86M133 40L226 29M183 9L177 101M179 37Q157 72 120 88M183 38Q209 73 239 81M152 78L205 72"/><path stroke="#cc402b" d="M12 105Q105 93 244 102M266 59l12 12 30-37"/></svg>
+</div></div><div class="pen"></div>
+</figure>
+</main>
+<section>
+<article><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><div><b>Mulai dari N5</b><p>Kenali pola dasar bahasa Jepang lewat contoh dan latihan kalimat.</p></div></article>
+<article><svg viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-5 1zM14 6l4 4M13 21h9"/></svg><div><b>Ruang untuk mencatat</b><p>Geser dan perbesar kanvas untuk menulis di samping materi.</p></div></article>
+<article><svg viewBox="0 0 24 24"><path d="M3 3l18 18M2 9q2-2 4-2M10 5q7-1 12 4M5 13q3-3 6-2M9 17q3-3 6 0M12 21h.1"/></svg><div><b>Latihan offline</b><p>Setelah penyiapan awal, berlatih tanpa internet. Progres tersimpan di tablet.</p></div></article>
+</section>
+<footer>Study Canvas<a href="https://github.com/chndranndr/study-canvas/releases">Semua rilis ↗</a></footer>
+<script>
+fetch('https://api.github.com/repos/chndranndr/study-canvas/releases/latest')
+.then(response => response.ok ? response.json() : response.status === 404 ? null : undefined)
+.then(release => {
+  if (release === null) document.querySelector("#status").textContent = "APK pertama belum tersedia."
+  if (release?.assets.some(file => file.name.endsWith('.apk'))) {
+    document.querySelector('.cta').href = release.html_url
+    document.querySelector('#status').textContent = release.tag_name + ' · Android 8.0+'
+  }
+}).catch(() => {
+  document.querySelector('#status').textContent = 'Cek ketersediaan APK di GitHub Releases.'
+})
+</script>
+</html>
+
