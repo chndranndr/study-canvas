@@ -38,11 +38,11 @@ The Android-specific helpers remain available:
 
 This workflow publishes a **public GitHub Release** with a signed APK.
 
-1. In [app/build.gradle.kts](../android/app/build.gradle.kts), increase both `versionCode` and `versionName` (for example, `2` and `"0.1.1"`). Merge the change into `main`.
-2. Open [Release Android APK](https://github.com/chndranndr/study-canvas/actions/workflows/release-apk.yml), select **Run workflow**, choose `main`, then click **Run workflow**. GitHub creates the version tag automatically.
+1. Merge the changes to release into `main`. Leave the Gradle version unchanged.
+2. Open [Release Android APK](https://github.com/chndranndr/study-canvas/actions/workflows/release-apk.yml), choose **Run workflow** on `main`, select **patch** (default), **minor**, or **major**, then click **Run workflow**. From `0.1.0` these produce `0.1.1`, `0.2.0`, or `1.0.0`. Each increments `versionCode` by one. After verifying the APK, the workflow pushes the Gradle version commit and tag together.
 3. Once the run succeeds, download `study-canvas.apk` and its SHA-256 checksum from [Releases](https://github.com/chndranndr/study-canvas/releases).
 
-Alternatively, push a new tag matching the release commit's `versionName` (for example, `v0.1.1`). Use only one trigger per version. Keep the existing `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` repository secrets so updates use the same signing key.
+For a manual tag push, first increment both Gradle fields yourself and push a new tag matching the release commit's `versionName` (for example, `v0.1.1`). Use only one trigger per version. Keep the existing `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` repository secrets so updates use the same signing key.
 
 ## Agent workflow
 

@@ -90,4 +90,4 @@ A finding is actionable only when it has repository evidence, a smallest remedia
 
 ## Android releases
 
-Run **Release Android APK** on main to create a tag from the APK version or push a matching vX.Y.Z tag. Increase both versionName and versionCode before the next release. The workflow checks the repository, signs the release APK using ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD, then publishes study-canvas.apk and its SHA-256 checksum. Preserve the original signing key outside Git so installed copies can accept updates.
+Run **Release Android APK** on main to create a tag from the APK version or push a matching vX.Y.Z tag. Manual runs bump both Gradle fields automatically after checking the latest published version. Tag pushes require a pre-versioned commit. If publishing fails after the atomic push, run the workflow on the existing tag to retry publication. The workflow checks the repository, signs the release APK using ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD, then publishes study-canvas.apk and its SHA-256 checksum. Preserve the original signing key outside Git so installed copies can accept updates.
