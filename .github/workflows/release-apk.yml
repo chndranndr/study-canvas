@@ -1,0 +1,65 @@
+name: Release Android APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: android-release
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check repository and build release
+        run: |
+          chmod +x android/gradlew
+          python scripts/repo.py doctor
+          android/gradlew -p android :app:assembleRelease
+      - name: Check version and sign APK
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          version=$("$tools/aapt" dump badging "$apk" | sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "v$version" ]]
+          fi
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 -d > "$key"
+          "$tools/apksigner" sign --ks "$key" --ks-pass env:KS_PASS --out study-canvas.apk "$apk"
+          "$tools/apksigner" verify --print-certs study-canvas.apk
+          sha256sum study-canvas.apk > study-canvas.apk.sha256
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/tags" --paginate --jq '.[].name' > tags.txt
+            if grep -Fxq "$TAG" tags.txt; then
+              echo "Tag already exists. Bump versionName and versionCode before releasing."
+              exit 1
+            fi
+          fi
+          gh release create "$TAG" study-canvas.apk study-canvas.apk.sha256 \
+            --target "$GITHUB_SHA" --title "Study Canvas $TAG" --generate-notes \
+            --notes "Unduh **study-canvas.apk** untuk tablet Android 8.0 atau lebih baru."
