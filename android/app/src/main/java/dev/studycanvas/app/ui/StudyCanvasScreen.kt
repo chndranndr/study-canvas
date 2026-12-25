@@ -116,6 +116,10 @@ import dev.studycanvas.app.generator.LexiconRepository
 import dev.studycanvas.app.generator.TemplateSentenceEngine
 import androidx.compose.material3.Switch
 import dev.studycanvas.app.tutor.formatGenerationError
+import dev.studycanvas.app.writing.JsonKanaWritingRepository
+import dev.studycanvas.app.writing.JsonKanjiWritingRepository
+import dev.studycanvas.app.writing.KanaType
+import dev.studycanvas.app.writing.WritingGroup
 import java.util.Locale
 import java.time.ZoneId
 import kotlin.math.PI
@@ -134,6 +138,7 @@ sealed interface AppSection {
 sealed interface StudyPage {
     data object Library : StudyPage
     data class Canvas(val lessonId: String) : StudyPage
+    data class WritingCanvas(val groupId: String) : StudyPage
 }
 
 
@@ -153,8 +158,16 @@ private const val ExpandedWidthDp = 960
 fun StudyCanvasApp() {
     val context = LocalContext.current
     val grammarRepository = remember(context) { LocalGrammarContentRepository.fromAssets(context) }
+    val kanaRepository = remember(context) { JsonKanaWritingRepository.fromAssets(context) }
+    val kanjiRepository = remember(context) { JsonKanjiWritingRepository.fromAssets(context) }
     val allLessons = remember(grammarRepository) { grammarRepository.getLessons() }
     val categories = remember(grammarRepository) { grammarRepository.getCategories() }
+    val hiraganaGroups = remember(kanaRepository) { kanaRepository.getWritingGroups(KanaType.HIRAGANA) }
+    val katakanaGroups = remember(kanaRepository) { kanaRepository.getWritingGroups(KanaType.KATAKANA) }
+    val kanjiGroups = remember(kanjiRepository) { kanjiRepository.getWritingGroups("N5") }
+    val writingGroupsById = remember(hiraganaGroups, katakanaGroups, kanjiGroups) {
+        (hiraganaGroups + katakanaGroups + kanjiGroups).associateBy(WritingGroup::id)
+    }
     val canonicalLessonIds = remember(allLessons) { allLessons.map(GrammarEntry::id).toSet() }
     val db = remember(context) { AppDatabase.getInstance(context) }
     val canvasRepository = remember(context, grammarRepository) {
@@ -197,7 +210,7 @@ fun StudyCanvasApp() {
 
     val currentSection = navigation.section
     val isCanvasRoute = currentSection is AppSection.Study &&
-        currentSection.page is StudyPage.Canvas
+        (currentSection.page is StudyPage.Canvas || currentSection.page is StudyPage.WritingCanvas)
     val drawerIsOpen = drawerState.isOpen || drawerState.targetValue == DrawerValue.Open
     BackHandler(
         enabled = drawerIsOpen || currentSection != AppSection.Home,
@@ -206,27 +219,45 @@ fun StudyCanvasApp() {
             layoutSaveScope.launch { drawerState.close() }
         } else {
             navigation = when {
-                currentSection is AppSection.Study && currentSection.page is StudyPage.Canvas ->
+                currentSection is AppSection.Study &&
+                    (currentSection.page is StudyPage.Canvas || currentSection.page is StudyPage.WritingCanvas) ->
                     AppNavigationState(AppSection.Study(StudyPage.Library))
                 else -> AppNavigationState(AppSection.Home)
             }
         }
     }
     if (isCanvasRoute) {
-        val canvasPage = (currentSection as AppSection.Study).page as StudyPage.Canvas
-        StudyCanvasScreen(
-            initialLessonId = canvasPage.lessonId,
-            apiKey = apiKey,
-            modelName = modelName,
-            onOpenKeyDialog = { showKeyDialog = true },
-            onBackToLibrary = { navigation = AppNavigationState(AppSection.Study(StudyPage.Library)) },
-            initialViewport = rememberedViewports[canvasPage.lessonId],
-            onViewportChanged = { lessonId, next ->
-                rememberedViewports = rememberedViewports + (lessonId to next)
-            },
-            layoutSaveScope = layoutSaveScope,
-            modifier = Modifier.fillMaxSize(),
-        )
+        when (val page = (currentSection as AppSection.Study).page) {
+            is StudyPage.Canvas -> {
+                StudyCanvasScreen(
+                    initialLessonId = page.lessonId,
+                    apiKey = apiKey,
+                    modelName = modelName,
+                    onOpenKeyDialog = { showKeyDialog = true },
+                    onBackToLibrary = { navigation = AppNavigationState(AppSection.Study(StudyPage.Library)) },
+                    initialViewport = rememberedViewports[page.lessonId],
+                    onViewportChanged = { lessonId, next ->
+                        rememberedViewports = rememberedViewports + (lessonId to next)
+                    },
+                    layoutSaveScope = layoutSaveScope,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            is StudyPage.WritingCanvas -> {
+                val selectedGroup = writingGroupsById[page.groupId]
+                if (selectedGroup != null) {
+                    CharacterWritingScreen(
+                        group = selectedGroup,
+                        onBackToLibrary = { navigation = AppNavigationState(AppSection.Study(StudyPage.Library)) },
+                        persistenceScope = layoutSaveScope,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    navigation = AppNavigationState(AppSection.Study(StudyPage.Library))
+                }
+            }
+            StudyPage.Library -> Unit
+        }
     } else {
     val snapshot = (evidenceState as? EvidenceState.Ready)?.snapshot
     ModalNavigationDrawer(
@@ -264,6 +295,9 @@ fun StudyCanvasApp() {
                         navigation = navigation,
                         allLessons = allLessons,
                         categories = categories,
+                        hiraganaGroups = hiraganaGroups,
+                        katakanaGroups = katakanaGroups,
+                        kanjiGroups = kanjiGroups,
                         evidenceState = evidenceState,
                         apiKey = apiKey,
                         modelName = modelName,
@@ -311,6 +345,9 @@ fun StudyCanvasApp() {
                             navigation = navigation,
                             allLessons = allLessons,
                             categories = categories,
+                            hiraganaGroups = hiraganaGroups,
+                            katakanaGroups = katakanaGroups,
+                            kanjiGroups = kanjiGroups,
                             evidenceState = evidenceState,
                             apiKey = apiKey,
                             modelName = modelName,
@@ -352,6 +389,9 @@ private fun AppRoute(
     navigation: AppNavigationState,
     allLessons: List<GrammarEntry>,
     categories: List<String>,
+    hiraganaGroups: List<WritingGroup>,
+    katakanaGroups: List<WritingGroup>,
+    kanjiGroups: List<WritingGroup>,
     evidenceState: EvidenceState,
     apiKey: String,
     modelName: String,
@@ -372,8 +412,12 @@ private fun AppRoute(
             StudyPage.Library -> StudyLibraryScreen(
                 lessons = allLessons,
                 categories = categories,
+                hiraganaGroups = hiraganaGroups,
+                katakanaGroups = katakanaGroups,
+                kanjiGroups = kanjiGroups,
                 evidenceState = evidenceState,
                 onSelectLesson = { lessonId -> onNavigate(AppSection.Study(StudyPage.Canvas(lessonId))) },
+                onSelectWritingGroup = { groupId -> onNavigate(AppSection.Study(StudyPage.WritingCanvas(groupId))) },
                 modifier = modifier,
             )
             is StudyPage.Canvas -> StudyCanvasScreen(
@@ -385,6 +429,18 @@ private fun AppRoute(
                 layoutSaveScope = layoutSaveScope,
                 modifier = modifier,
             )
+            is StudyPage.WritingCanvas -> {
+                val selectedGroup = (hiraganaGroups + katakanaGroups + kanjiGroups)
+                    .firstOrNull { it.id == page.groupId }
+                if (selectedGroup != null) {
+                    CharacterWritingScreen(
+                        group = selectedGroup,
+                        onBackToLibrary = { onNavigate(AppSection.Study(StudyPage.Library)) },
+                        persistenceScope = layoutSaveScope,
+                        modifier = modifier,
+                    )
+                }
+            }
         }
         AppSection.Progress -> ProgressScreen(
             lessons = allLessons,
@@ -664,36 +720,89 @@ private fun EvidenceMetrics(snapshot: LearningEvidenceSnapshot) {
     }
 }
 
+private enum class LibraryTab(val label: String) {
+    HIRAGANA("Hiragana"),
+    KATAKANA("Katakana"),
+    KANJI("Kanji N5"),
+    GRAMMAR("Grammar N5"),
+}
+
 @Composable
 private fun StudyLibraryScreen(
     lessons: List<GrammarEntry>,
     categories: List<String>,
+    hiraganaGroups: List<WritingGroup>,
+    katakanaGroups: List<WritingGroup>,
+    kanjiGroups: List<WritingGroup>,
     evidenceState: EvidenceState,
     onSelectLesson: (String) -> Unit,
+    onSelectWritingGroup: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var activeTab by remember { mutableStateOf(LibraryTab.HIRAGANA) }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
-    val filteredLessons = if (selectedCategory == null) lessons else lessons.filter { it.category == selectedCategory }
     val snapshot = (evidenceState as? EvidenceState.Ready)?.snapshot
+
+    val activeWritingGroups = when (activeTab) {
+        LibraryTab.HIRAGANA -> hiraganaGroups
+        LibraryTab.KATAKANA -> katakanaGroups
+        LibraryTab.KANJI -> kanjiGroups
+        LibraryTab.GRAMMAR -> emptyList()
+    }
+    val activeCategories = when (activeTab) {
+        LibraryTab.GRAMMAR -> categories
+        else -> activeWritingGroups.map(WritingGroup::categoryLabel).distinct()
+    }
+
+    val headerSubtitle = when (activeTab) {
+        LibraryTab.HIRAGANA -> "Gojūon, Dakuten, Handakuten, Yōon, dan pasangan mirip — lengkap dengan panduan urutan goresan KanjiVG."
+        LibraryTab.KATAKANA -> "Gojūon, Dakuten, Handakuten, Yōon, serta latihan arah goresan untuk シ/ツ/ソ/ン."
+        LibraryTab.KANJI -> "80 Kanji N5 kurasi lengkap dengan urutan goresan KanjiVG, onyomi/kunyomi, dan latihan stylus."
+        LibraryTab.GRAMMAR -> "All 72 canonical N5 lessons remain available from the bundled curriculum. Open any folio to practice its native lesson material."
+    }
+    val headerMark = when (activeTab) {
+        LibraryTab.HIRAGANA -> "${hiraganaGroups.size} sets"
+        LibraryTab.KATAKANA -> "${katakanaGroups.size} sets"
+        LibraryTab.KANJI -> "${kanjiGroups.sumOf { it.characters.size }} kanji"
+        LibraryTab.GRAMMAR -> "${lessons.size} lessons"
+    }
 
     PageScaffold(modifier, scrollable = false) {
         PageHeader(
-            eyebrow = "Study · the grammar library",
-            title = "Choose a grammar folio.",
-            description = "All 72 canonical N5 lessons remain available from the bundled curriculum. Open any folio to practice its native lesson material.",
-            mark = "${lessons.size} lessons",
+            eyebrow = "Study · ${activeTab.label.lowercase()}",
+            title = when (activeTab) {
+                LibraryTab.GRAMMAR -> "Choose a grammar folio."
+                else -> "Practice ${activeTab.label} writing."
+            },
+            description = headerSubtitle,
+            mark = headerMark,
         )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(LibraryTab.entries) { tab ->
+                FilterChip(
+                    selected = activeTab == tab,
+                    onClick = {
+                        activeTab = tab
+                        selectedCategory = null
+                    },
+                    label = { Text(tab.label) },
+                    shape = FantasyTheme.shapes.control,
+                    modifier = Modifier.height(FantasyTheme.dimensions.target),
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FilterChip(
                     selected = selectedCategory == null,
                     onClick = { selectedCategory = null },
-                    label = { Text("All categories") },
+                    label = { Text("All") },
                     shape = FantasyTheme.shapes.control,
                     modifier = Modifier.height(FantasyTheme.dimensions.target),
                 )
             }
-            items(categories) { category ->
+            items(activeCategories) { category ->
                 FilterChip(
                     selected = selectedCategory == category,
                     onClick = { selectedCategory = category },
@@ -704,26 +813,115 @@ private fun StudyLibraryScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
-        if (lessons.isEmpty()) {
-            EmptyPanel("No canonical lessons are available.")
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 260.dp),
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(bottom = 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(filteredLessons, key = { it.id }) { lesson ->
-                    LessonLibraryItem(
-                        lesson = lesson,
-                        progress = snapshot?.lessonProgress?.get(lesson.id),
-                        onClick = { onSelectLesson(lesson.id) },
-                    )
+        if (activeTab == LibraryTab.GRAMMAR) {
+            val filteredLessons = if (selectedCategory == null) lessons else lessons.filter { it.category == selectedCategory }
+            if (lessons.isEmpty()) {
+                EmptyPanel("No canonical lessons are available.")
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 260.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(filteredLessons, key = { it.id }) { lesson ->
+                        LessonLibraryItem(
+                            lesson = lesson,
+                            progress = snapshot?.lessonProgress?.get(lesson.id),
+                            onClick = { onSelectLesson(lesson.id) },
+                        )
+                    }
                 }
             }
+        } else {
+            val filteredGroups = if (selectedCategory == null) {
+                activeWritingGroups
+            } else {
+                activeWritingGroups.filter { it.categoryLabel == selectedCategory }
+            }
+            if (filteredGroups.isEmpty()) {
+                EmptyPanel("No writing sets available.")
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 260.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(filteredGroups, key = { it.id }) { group ->
+                        WritingGroupLibraryItem(
+                            group = group,
+                            progress = snapshot?.lessonProgress?.get(group.id),
+                            onClick = { onSelectWritingGroup(group.id) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WritingGroupLibraryItem(
+    group: WritingGroup,
+    progress: LessonProgressEvidence?,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick),
+        shape = FantasyTheme.shapes.panel,
+        color = FantasyTheme.colors.parchmentLight.copy(alpha = 0.7f),
+        tonalElevation = FantasyTheme.elevation.surface,
+    ) {
+        Column(modifier = Modifier.padding(FantasyTheme.dimensions.panelPadding)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(group.categoryLabel, style = FantasyTheme.typography.labelSmall, color = FantasyTheme.colors.wine)
+                    Text(
+                        group.title,
+                        modifier = Modifier.padding(top = 4.dp),
+                        style = FantasyTheme.typography.titleLarge,
+                        color = FantasyTheme.colors.ink,
+                    )
+                }
+                Text(
+                    "${group.characters.size} chars",
+                    style = FantasyTheme.typography.labelSmall,
+                    color = FantasyTheme.colors.inkSoft,
+                )
+            }
+            Text(
+                text = group.characters.joinToString("  ") { it.character },
+                modifier = Modifier.padding(top = 10.dp),
+                fontSize = 24.sp,
+                color = FantasyTheme.colors.ink,
+            )
+            Text(
+                text = group.subtitle,
+                modifier = Modifier.padding(top = 6.dp),
+                style = FantasyTheme.typography.bodySmall,
+                color = FantasyTheme.colors.inkSoft,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = progress?.let { "${it.completedExercises} completed of ${it.attemptedExercises} checked" } ?: "Tap to start writing",
+                modifier = Modifier.padding(top = 10.dp),
+                style = FantasyTheme.typography.labelMedium,
+                color = FantasyTheme.colors.wine,
+            )
         }
     }
 }
