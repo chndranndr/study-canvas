@@ -1,10 +1,11 @@
 package dev.studycanvas.app.ui
 
+import android.view.MotionEvent
+import android.view.View
 import android.widget.Toast
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.IconButton
@@ -17,8 +18,6 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
-import androidx.compose.ui.input.pointer.PointerType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -139,52 +138,72 @@ internal fun NoteLayer(lessonId: String, book: Notebook, scope: CoroutineScope, 
         }
     }
     var preview by remember(book) { mutableStateOf<InkStroke?>(null) }
-    Canvas(modifier.pointerInput(book, book.tool, book.color) {
-        try {
-            awaitEachGesture {
-                val down = awaitFirstDown()
-                if (!book.ready || book.tool == InkTool.PAN || down.type !in listOf(PointerType.Stylus, PointerType.Eraser)) return@awaitEachGesture
-                val erase = book.tool == InkTool.ERASER || down.type == PointerType.Eraser
-                val brush = if (book.tool == InkTool.MARKER) InkBrushSpec(colorArgb = 0x80FFEA39.toInt(), size = 28f)
-                    else InkBrushSpec(colorArgb = book.color, size = 3f)
-                val stroke = InkStroke(sequence = (book.strokes.maxOfOrNull { it.sequence } ?: -1) + 1, brush = brush, points = emptyList())
-                val points = mutableListOf<InkPoint>()
-                val removed = mutableSetOf<String>()
-                var change = down
-                var last = down.position / density
-                do {
-                    val pos = change.position / density
-                    if (erase) {
-                        findStrokesTouched(book.strokes, last, pos, 14f).forEach { removed.add(it.id) }
-                    } else {
-                        points.add(InkPoint(pos.x, pos.y, change.uptimeMillis - down.uptimeMillis))
-                        preview = stroke.copy(points = points.toList())
+    val fingers = LocalFingerWriting.current
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    Box(modifier) {
+        Canvas(Modifier.matchParentSize()) {
+            scale(density, pivot = Offset.Zero) {
+                for (stroke in book.strokes + listOfNotNull(preview)) {
+                    val path = Path()
+                    stroke.points.forEachIndexed { index, point ->
+                        if (index == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
                     }
-                    last = pos
-                    change.consume()
-                    if (!change.pressed) break
-                    change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                } while (true)
-                if (!erase || removed.isNotEmpty()) {
-                    book.redo.clear()
-                    book.edit(if (erase) book.strokes.filterNot { it.id in removed } else book.strokes + stroke.copy(points = points))
+                    val color = Color(stroke.brush.colorArgb)
+                    stroke.points.singleOrNull()?.let { drawCircle(color, stroke.brush.size / 2, Offset(it.x, it.y)) }
+                    drawPath(path, color, style = Stroke(stroke.brush.size, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
-                preview = null
             }
-        } finally {
-            preview = null
         }
-    }) {
-        scale(density, pivot = Offset.Zero) {
-            for (stroke in book.strokes + listOfNotNull(preview)) {
-                val path = Path()
-                stroke.points.forEachIndexed { index, point ->
-                    if (index == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+        if (book.ready && book.tool != InkTool.PAN) key(book, book.tool, book.color, fingers, density) {
+            DisposableEffect(Unit) { onDispose { preview = null } }
+            AndroidView(modifier = Modifier.matchParentSize(), factory = { ctx ->
+                View(ctx).apply {
+                    val points = mutableListOf<InkPoint>()
+                    val removed = mutableSetOf<String>()
+                    var stroke: InkStroke? = null
+                    var startedAt = 0L
+                    var erase = false
+                    var last = Offset.Zero
+                    fun append(e: MotionEvent, id: Int) {
+                        val i = e.findPointerIndex(id)
+                        if (i < 0) return
+                        fun add(x: Float, y: Float, time: Long) {
+                            val pos = Offset(x, y) / density
+                            if (erase) findStrokesTouched(book.strokes, last, pos, 14f).forEach { removed.add(it.id) }
+                            else points.add(InkPoint(pos.x, pos.y, time - startedAt))
+                            last = pos
+                        }
+                        for (h in 0 until e.historySize) add(e.getHistoricalX(i, h), e.getHistoricalY(i, h), e.getHistoricalEventTime(h))
+                        add(e.getX(i), e.getY(i), e.eventTime)
+                        preview = if (erase) null else stroke?.copy(points = points.toList())
+                    }
+                    captureWriting({ fingers }, {},
+                        start = { e, id ->
+                            val i = e.findPointerIndex(id)
+                            erase = book.tool == InkTool.ERASER || e.getToolType(i) == MotionEvent.TOOL_TYPE_ERASER
+                            startedAt = e.eventTime
+                            last = Offset(e.getX(i), e.getY(i)) / density
+                            points.clear(); removed.clear()
+                            val brush = if (book.tool == InkTool.MARKER) InkBrushSpec(colorArgb = 0x80FFEA39.toInt(), size = 28f)
+                                else InkBrushSpec(colorArgb = book.color, size = 3f)
+                            stroke = InkStroke(sequence = (book.strokes.maxOfOrNull { it.sequence } ?: -1) + 1, brush = brush,
+                                toolType = if (e.getToolType(i) == MotionEvent.TOOL_TYPE_FINGER) "touch" else "stylus", points = emptyList())
+                            append(e, id)
+                        }, move = ::append,
+                        finish = { e, id ->
+                            append(e, id)
+                            if (!erase || removed.isNotEmpty()) {
+                                book.redo.clear()
+                                book.edit(if (erase) book.strokes.filterNot { it.id in removed }
+                                    else book.strokes + checkNotNull(stroke).copy(points = points.toList()))
+                            }
+                            preview = null
+                        },
+                        cancel = { _, _ -> preview = null; points.clear(); removed.clear() },
+                        passNonPenDown = !fingers,
+                    )
                 }
-                val color = Color(stroke.brush.colorArgb)
-                stroke.points.singleOrNull()?.let { drawCircle(color, stroke.brush.size / 2, Offset(it.x, it.y)) }
-                drawPath(path, color, style = Stroke(stroke.brush.size, cap = StrokeCap.Round, join = StrokeJoin.Round))
-            }
+            })
         }
     }
 }

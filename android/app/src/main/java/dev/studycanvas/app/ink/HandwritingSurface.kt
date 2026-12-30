@@ -35,8 +35,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.input.pointer.PointerType
-import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -74,6 +72,7 @@ fun HandwritingSurface(
     persistenceScope: CoroutineScope? = null,
     modifier: Modifier = Modifier,
 ) {
+    val fingers = LocalFingerWriting.current
     val density = LocalDensity.current.density
     val context = LocalContext.current
     val db = remember(context) { AppDatabase.getInstance(context) }
@@ -350,66 +349,12 @@ fun HandwritingSurface(
                     enabled = true,
                     brush = brush,
                     viewportScale = viewportScale,
+                    fingers = fingers,
                     onStrokesFinished = ::commitFinished,
                     modifier = Modifier.fillMaxSize(),
                 )
             } else if (exerciseState.canWrite && tool == InkTool.ERASER && isHydrated) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .pointerInput(lessonId, exerciseElementId) {
-                            awaitEachGesture {
-                                val down = awaitFirstDown(requireUnconsumed = false)
-                                var activePointerId: PointerId? = if (down.type == PointerType.Stylus || down.type == PointerType.Eraser) {
-                                    down.id
-                                } else {
-                                    null
-                                }
-
-                                val erasedIds = mutableSetOf<String>()
-                                var previousPosition = if (activePointerId != null) down.position else Offset.Zero
-                                if (activePointerId != null) {
-                                    eraseSegment.value(previousPosition, previousPosition, erasedIds)
-                                }
-
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    // Consume non-stylus/palm events inside writing area only while actively erasing
-                                    if (activePointerId != null) {
-                                        event.changes.forEach {
-                                            if (it.type != PointerType.Stylus && it.type != PointerType.Eraser) {
-                                                it.consume()
-                                            }
-                                        }
-                                    }
-                                    // If active pointer exists, process its movement or final lift
-                                    if (activePointerId != null) {
-                                        val change = event.changes.firstOrNull { it.id == activePointerId }
-                                        if (change != null) {
-                                            val currentPosition = change.position
-                                            eraseSegment.value(previousPosition, currentPosition, erasedIds)
-                                            previousPosition = currentPosition
-                                            if (!change.pressed) {
-                                                activePointerId = null
-                                            }
-                                        }
-                                    } else {
-                                        // If palm touched down first, start eraser when stylus/eraser contacts surface
-                                        val stylusDown = event.changes.firstOrNull {
-                                            it.pressed && (it.type == PointerType.Stylus || it.type == PointerType.Eraser)
-                                        }
-                                        if (stylusDown != null) {
-                                            activePointerId = stylusDown.id
-                                            previousPosition = stylusDown.position
-                                            eraseSegment.value(previousPosition, previousPosition, erasedIds)
-                                        }
-                                    }
-
-                                    if (event.changes.none { it.pressed }) break
-                                }
-                            }
-                        },
-                )
+                EraserLayer(fingers, eraseSegment.value, Modifier.fillMaxSize())
             }
         }
 

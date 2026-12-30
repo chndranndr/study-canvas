@@ -232,8 +232,21 @@ interface AttemptDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAttempt(attempt: ExerciseAttemptEntity)
 }
+data class WritingCredit(val lessonId: String, val exerciseElementId: String)
+
 @Dao
 interface AttemptEvidenceDao {
+    // Writing IDs belong to the bundled curriculum, not lesson_elements (grammar canvas only).
+    @Query("SELECT DISTINCT lessonId, exerciseElementId FROM exercise_attempts " +
+        "WHERE learnerId = :learnerId AND lessonId IN (:groups) AND correct = 1")
+    fun observeWritingCredits(learnerId: String, groups: List<String>): kotlinx.coroutines.flow.Flow<List<WritingCredit>>
+
+    @Query("SELECT recognizedText, correct, grammarScore, meaningScore, naturalnessScore, hintLevel " +
+        "FROM exercise_attempts WHERE learnerId = :learnerId AND lessonId = :lessonId " +
+        "AND exerciseElementId = :exerciseElementId ORDER BY createdAt DESC, id DESC LIMIT 1")
+    suspend fun latestWritingAttempt(learnerId: String, lessonId: String, exerciseElementId: String): LatestAttemptEvidence?
+
+
     @Query(
         "SELECT attempts.id, attempts.learnerId, attempts.lessonId, attempts.exerciseElementId, attempts.correct, attempts.createdAt " +
             "FROM exercise_attempts AS attempts " +

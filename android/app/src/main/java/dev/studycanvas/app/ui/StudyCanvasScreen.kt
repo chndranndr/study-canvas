@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
 import dev.studycanvas.app.ink.InkTool
 import androidx.compose.foundation.background
@@ -70,6 +69,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import dev.studycanvas.app.ink.LocalFingerWriting
+import dev.studycanvas.app.ink.LocalSetFingerWriting
+import dev.studycanvas.app.ink.ProvideWritingInput
 import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -138,7 +144,7 @@ sealed interface AppSection {
 sealed interface StudyPage {
     data object Library : StudyPage
     data class Canvas(val lessonId: String) : StudyPage
-    data class WritingCanvas(val groupId: String) : StudyPage
+    data class WritingCanvas(val groupId: String, val characterId: String? = null) : StudyPage
 }
 
 
@@ -155,7 +161,35 @@ private sealed interface EvidenceState {
 private const val ExpandedWidthDp = 960
 
 @Composable
-fun StudyCanvasApp() {
+fun StudyCanvasApp() = ProvideWritingInput { StudyCanvasContent() }
+
+private val NavigationSaver = listSaver<AppNavigationState, String>(
+    save = { state ->
+        when (val section = state.section) {
+            AppSection.Home -> listOf("home")
+            AppSection.Settings -> listOf("settings")
+            AppSection.Progress -> listOf("progress")
+            is AppSection.Study -> when (val page = section.page) {
+                StudyPage.Library -> listOf("library")
+                is StudyPage.Canvas -> listOf("grammar", page.lessonId)
+                is StudyPage.WritingCanvas -> listOf("writing", page.groupId, page.characterId.orEmpty())
+            }
+        }
+    },
+    restore = { route ->
+        AppNavigationState(when (route.firstOrNull()) {
+            "settings" -> AppSection.Settings
+            "progress" -> AppSection.Progress
+            "library" -> AppSection.Study(StudyPage.Library)
+            "grammar" -> AppSection.Study(StudyPage.Canvas(route[1]))
+            "writing" -> AppSection.Study(StudyPage.WritingCanvas(route[1], route[2].ifEmpty { null }))
+            else -> AppSection.Home
+        })
+    },
+)
+
+@Composable
+private fun StudyCanvasContent() {
     val context = LocalContext.current
     val grammarRepository = remember(context) { LocalGrammarContentRepository.fromAssets(context) }
     val kanaRepository = remember(context) { JsonKanaWritingRepository.fromAssets(context) }
@@ -180,7 +214,8 @@ fun StudyCanvasApp() {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val isExpanded = LocalConfiguration.current.screenWidthDp >= ExpandedWidthDp
 
-    var navigation by remember { mutableStateOf(AppNavigationState()) }
+    val libraryState = rememberSaveableStateHolder()
+    var navigation by rememberSaveable(stateSaver = NavigationSaver) { mutableStateOf(AppNavigationState()) }
     var evidenceState by remember { mutableStateOf<EvidenceState>(EvidenceState.Loading) }
     var apiKey by remember { mutableStateOf(ApiKeyStorage.getApiKey(context)) }
     var modelName by remember { mutableStateOf(ApiKeyStorage.getModel(context)) }
@@ -248,6 +283,7 @@ fun StudyCanvasApp() {
                 if (selectedGroup != null) {
                     CharacterWritingScreen(
                         group = selectedGroup,
+                        initialCharacterId = page.characterId,
                         onBackToLibrary = { navigation = AppNavigationState(AppSection.Study(StudyPage.Library)) },
                         persistenceScope = layoutSaveScope,
                         modifier = Modifier.fillMaxSize(),
@@ -292,6 +328,7 @@ fun StudyCanvasApp() {
                         onNavigate = ::navigate,
                     )
                     AppRoute(
+                        libraryState = libraryState,
                         navigation = navigation,
                         allLessons = allLessons,
                         categories = categories,
@@ -342,6 +379,7 @@ fun StudyCanvasApp() {
                             }
                         }
                         AppRoute(
+                            libraryState = libraryState,
                             navigation = navigation,
                             allLessons = allLessons,
                             categories = categories,
@@ -386,6 +424,7 @@ fun StudyCanvasApp() {
 
 @Composable
 private fun AppRoute(
+    libraryState: SaveableStateHolder,
     navigation: AppNavigationState,
     allLessons: List<GrammarEntry>,
     categories: List<String>,
@@ -409,7 +448,7 @@ private fun AppRoute(
             modifier = modifier,
         )
         is AppSection.Study -> when (val page = section.page) {
-            StudyPage.Library -> StudyLibraryScreen(
+            StudyPage.Library -> libraryState.SaveableStateProvider("library") { StudyLibraryScreen(
                 lessons = allLessons,
                 categories = categories,
                 hiraganaGroups = hiraganaGroups,
@@ -417,9 +456,9 @@ private fun AppRoute(
                 kanjiGroups = kanjiGroups,
                 evidenceState = evidenceState,
                 onSelectLesson = { lessonId -> onNavigate(AppSection.Study(StudyPage.Canvas(lessonId))) },
-                onSelectWritingGroup = { groupId -> onNavigate(AppSection.Study(StudyPage.WritingCanvas(groupId))) },
+                onSelectWritingGroup = { groupId, charId -> onNavigate(AppSection.Study(StudyPage.WritingCanvas(groupId, charId))) },
                 modifier = modifier,
-            )
+            ) }
             is StudyPage.Canvas -> StudyCanvasScreen(
                 initialLessonId = page.lessonId,
                 apiKey = apiKey,
@@ -435,6 +474,7 @@ private fun AppRoute(
                 if (selectedGroup != null) {
                     CharacterWritingScreen(
                         group = selectedGroup,
+                        initialCharacterId = page.characterId,
                         onBackToLibrary = { onNavigate(AppSection.Study(StudyPage.Library)) },
                         persistenceScope = layoutSaveScope,
                         modifier = modifier,
@@ -736,11 +776,11 @@ private fun StudyLibraryScreen(
     kanjiGroups: List<WritingGroup>,
     evidenceState: EvidenceState,
     onSelectLesson: (String) -> Unit,
-    onSelectWritingGroup: (String) -> Unit,
+    onSelectWritingGroup: (String, String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var activeTab by remember { mutableStateOf(LibraryTab.HIRAGANA) }
-    var selectedCategory by remember { mutableStateOf<String?>(null) }
+    var activeTab by rememberSaveable { mutableStateOf(LibraryTab.HIRAGANA) }
+    var selectedCategory by rememberSaveable { mutableStateOf<String?>(null) }
     val snapshot = (evidenceState as? EvidenceState.Ready)?.snapshot
 
     val activeWritingGroups = when (activeTab) {
@@ -757,7 +797,7 @@ private fun StudyLibraryScreen(
     val headerSubtitle = when (activeTab) {
         LibraryTab.HIRAGANA -> "Gojūon, Dakuten, Handakuten, Yōon, dan pasangan mirip — lengkap dengan panduan urutan goresan KanjiVG."
         LibraryTab.KATAKANA -> "Gojūon, Dakuten, Handakuten, Yōon, serta latihan arah goresan untuk シ/ツ/ソ/ン."
-        LibraryTab.KANJI -> "80 Kanji N5 kurasi lengkap dengan urutan goresan KanjiVG, onyomi/kunyomi, dan latihan stylus."
+        LibraryTab.KANJI -> "Latih satu karakter setiap kali, dengan jari atau stylus."
         LibraryTab.GRAMMAR -> "All 72 canonical N5 lessons remain available from the bundled curriculum. Open any folio to practice its native lesson material."
     }
     val headerMark = when (activeTab) {
@@ -768,7 +808,10 @@ private fun StudyLibraryScreen(
     }
 
     PageScaffold(modifier, scrollable = false) {
-        PageHeader(
+        if (activeTab == LibraryTab.KANJI || LocalConfiguration.current.screenHeightDp < 550 ||
+            LocalConfiguration.current.screenWidthDp < 600) {
+            Text("Latihan · ${activeTab.label}", style = MaterialTheme.typography.titleLarge)
+        } else PageHeader(
             eyebrow = "Study · ${activeTab.label.lowercase()}",
             title = when (activeTab) {
                 LibraryTab.GRAMMAR -> "Choose a grammar folio."
@@ -790,6 +833,10 @@ private fun StudyLibraryScreen(
                     modifier = Modifier.height(FantasyTheme.dimensions.target),
                 )
             }
+        }
+        if (activeTab == LibraryTab.KANJI) {
+            KanjiPicker(kanjiGroups, onSelectWritingGroup, Modifier.weight(1f).fillMaxWidth())
+            return@PageScaffold
         }
         Spacer(Modifier.height(8.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -858,7 +905,7 @@ private fun StudyLibraryScreen(
                         WritingGroupLibraryItem(
                             group = group,
                             progress = snapshot?.lessonProgress?.get(group.id),
-                            onClick = { onSelectWritingGroup(group.id) },
+                            onClick = { onSelectWritingGroup(group.id, null) },
                         )
                     }
                 }
@@ -1340,6 +1387,7 @@ fun StudyCanvasScreen(
     var selectedElementId by remember { mutableStateOf<String?>(null) }
     var draggingElementId by remember { mutableStateOf<String?>(null) }
     var syncState by remember { mutableStateOf(SyncState.LOADING) }
+    val fingers = LocalFingerWriting.current
     val book = remember(lesson.id) { Notebook() }
     fun homeViewport() = ViewportState(
         scale = (configuration.screenWidthDp / 1920f).coerceIn(0.5f, 1.1f),
@@ -1425,7 +1473,9 @@ fun StudyCanvasScreen(
                     } while (change.pressed)
                 }
             }
-            .pointerInput(draggingElementId) {
+            .pointerInput(draggingElementId, fingers, book.tool) {
+                // Navigation is explicit while finger writing: even a palm outside the pad cannot pan or zoom.
+                if (fingers && book.tool != InkTool.PAN) return@pointerInput
                 detectTouchTransformGestures { centroid, pan, zoom ->
                     if (draggingElementId == null) {
                         updateViewport(viewport.zoomAndPan(centroid, pan, zoom))
@@ -1751,6 +1801,8 @@ private fun CanvasStatusOverlay(
         SyncState.OFFLINE -> "Offline fallback"
         SyncState.GENERATING -> "Generating exercises"
     }
+    val fingers = LocalFingerWriting.current
+    val setFingers = LocalSetFingerWriting.current
     var menu by remember { mutableStateOf(false) }
     Surface(color = Color.White, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
@@ -1772,6 +1824,8 @@ private fun CanvasStatusOverlay(
                 Box {
                     IconButton(onClick = { menu = true }) { GlyphIcon(Glyph.More, "More") }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text(if (fingers) "Jari aktif · ganti ke stylus" else "Aktifkan tulisan jari") },
+                            onClick = { menu = false; setFingers(!fingers) })
                         if (onJumpToQuiz != null) DropdownMenuItem(
                             text = { Text("Jump to quiz") },
                             onClick = { menu = false; onJumpToQuiz() },

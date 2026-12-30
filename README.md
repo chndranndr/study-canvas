@@ -5,6 +5,13 @@ Tablet-first Japanese learning workspace built around a large zoomable canvas, s
 > Curated JSON owns curriculum facts, reviewed lesson content, and lexicon/template data. Sentence-production practice is generated deterministically on-device by default (with Gemini AI kept as an optional generation-only mode). Recognition and grading are 100% deterministic and local.
 
 The product is designed as an **Android-only, local-first app** for the MVP. Learner state, lesson state, ink, attempts, and review scheduling live on-device. The bundled curriculum and lexicon JSON files are the curriculum source of truth.
+## Writing on a phone
+
+Open **Study → Kanji N5**. Continue with the first unfinished character or use **Pilih kanji** to search by glyph, meaning, or reading. Each page lists up to six choices. In Trace, follow the highlighted strokes in order and tap **Cek Tulisan**: checking the visible guide works offline, even on first use. A successful check in any mode counts the character once.
+
+Use one finger inside the pad and scroll outside it. On tablets the pad defaults to stylus-only. The input chip toggles finger writing on either device; on the grammar canvas the same setting lives under **More** and the hand tool enables pan/zoom. Extra contacts do not take over an active stroke. A device that reports the palm as an ordinary first finger cannot distinguish it from an intended touch.
+
+
 ## Product spec
 
 - [`docs/PRD.md`](docs/PRD.md) — product requirements, learning model, UX principles, MVP phases, and definition of done
