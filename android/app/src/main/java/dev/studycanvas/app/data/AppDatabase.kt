@@ -319,6 +319,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun learnerDao(): LearnerDao
     abstract fun attemptDao(): AttemptDao
     abstract fun attemptEvidenceDao(): AttemptEvidenceDao
+    abstract fun writingPracticeDao(): WritingPracticeDao
     abstract fun tutorMemoryDao(): TutorMemoryDao
     abstract fun reviewDao(): ReviewDao
     abstract fun generatedLessonDao(): GeneratedLessonDao

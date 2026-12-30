@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             FantasyTheme {
-                StudyCanvasApp()
+                dev.studycanvas.app.ink.WritingInputProvider { StudyCanvasApp() }
             }
         }
         Log.i(

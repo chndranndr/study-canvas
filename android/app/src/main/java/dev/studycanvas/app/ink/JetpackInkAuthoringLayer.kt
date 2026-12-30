@@ -21,7 +21,11 @@ fun JetpackInkAuthoringLayer(
     viewportScale: Float,
     onStrokesFinished: (List<Stroke>) -> Unit,
     modifier: Modifier = Modifier,
+    onContactStream: (Boolean) -> Unit = {},
 ) {
+    val fingers = LocalWritingInput.current.fingers
+    val latestFingers by rememberUpdatedState(fingers)
+    val stream by rememberUpdatedState(onContactStream)
     val latestBrush by rememberUpdatedState(brush)
     val latestOnFinished by rememberUpdatedState(onStrokesFinished)
     val latestViewportScale = rememberUpdatedState(viewportScale)
@@ -29,7 +33,7 @@ fun JetpackInkAuthoringLayer(
     AndroidView(
         modifier = modifier,
         factory = { context ->
-            var activePointerId = INVALID_POINTER_ID
+            val owner = ContactOwner()
 
             InProgressStrokesView(context).apply {
                 setBackgroundColor(AndroidColor.TRANSPARENT)
@@ -52,96 +56,27 @@ fun JetpackInkAuthoringLayer(
                 setOnTouchListener { view, event ->
                     if (!view.isEnabled) return@setOnTouchListener false
 
-                    when (event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> {
-                            val pointerIndex = event.actionIndex
-                            val toolType = event.getToolType(pointerIndex)
-                            view.parent?.requestDisallowInterceptTouchEvent(true)
-                            if (toolType == MotionEvent.TOOL_TYPE_STYLUS ||
-                                toolType == MotionEvent.TOOL_TYPE_ERASER
-                            ) {
-                                activePointerId = event.getPointerId(pointerIndex)
-                                view.requestUnbufferedDispatch(event)
-                                startStroke(
-                                    event = event,
-                                    pointerId = activePointerId,
-                                    brush = latestBrush,
-                                    motionEventToWorldTransform =
-                                        createMotionEventToWorldTransform(latestViewportScale.value),
-                                )
-                            } else {
-                                activePointerId = INVALID_POINTER_ID
-                            }
-                            true
-                        }
-
-                        MotionEvent.ACTION_POINTER_DOWN -> {
-                            val pointerIndex = event.actionIndex
-                            val toolType = event.getToolType(pointerIndex)
-                            if (activePointerId == INVALID_POINTER_ID &&
-                                (toolType == MotionEvent.TOOL_TYPE_STYLUS || toolType == MotionEvent.TOOL_TYPE_ERASER)
-                            ) {
-                                activePointerId = event.getPointerId(pointerIndex)
-                                view.parent?.requestDisallowInterceptTouchEvent(true)
-                                view.requestUnbufferedDispatch(event)
-                                startStroke(
-                                    event = event,
-                                    pointerId = activePointerId,
-                                    brush = latestBrush,
-                                    motionEventToWorldTransform =
-                                        createMotionEventToWorldTransform(latestViewportScale.value),
-                                )
-                            }
-                            true
-                        }
-
-                        MotionEvent.ACTION_MOVE -> {
-                            if (activePointerId != INVALID_POINTER_ID) {
-                                view.parent?.requestDisallowInterceptTouchEvent(true)
-                                addToStroke(event, activePointerId)
-                            }
-                            true
-                        }
-
-                        MotionEvent.ACTION_POINTER_UP -> {
-                            val pointerIndex = event.actionIndex
-                            val pointerId = event.getPointerId(pointerIndex)
-                            if (pointerId == activePointerId) {
-                                if ((event.flags and MotionEvent.FLAG_CANCELED) != 0) {
-                                    cancelStroke(event, activePointerId)
-                                } else {
-                                    finishStroke(event, activePointerId)
-                                }
-                                activePointerId = INVALID_POINTER_ID
-                                view.parent?.requestDisallowInterceptTouchEvent(false)
-                            }
-                            true
-                        }
-
-                        MotionEvent.ACTION_UP -> {
-                            view.parent?.requestDisallowInterceptTouchEvent(false)
-                            if (activePointerId != INVALID_POINTER_ID) {
-                                if ((event.flags and MotionEvent.FLAG_CANCELED) != 0) {
-                                    cancelStroke(event, activePointerId)
-                                } else {
-                                    finishStroke(event, activePointerId)
-                                }
-                                activePointerId = INVALID_POINTER_ID
-                            }
-                            true
-                        }
-
-                        MotionEvent.ACTION_CANCEL -> {
-                            view.parent?.requestDisallowInterceptTouchEvent(false)
-                            if (activePointerId != INVALID_POINTER_ID) {
-                                cancelStroke(event, activePointerId)
-                                activePointerId = INVALID_POINTER_ID
-                            }
-                            true
-                        }
-
-                        else -> true
+                    if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                        view.parent?.requestDisallowInterceptTouchEvent(true)
+                        stream(true)
                     }
+                    owner.dispatch(event, latestFingers,
+                        start = { id ->
+                            view.requestUnbufferedDispatch(event)
+                            startStroke(event = event, pointerId = id, brush = latestBrush,
+                                motionEventToWorldTransform = createMotionEventToWorldTransform(latestViewportScale.value))
+                        },
+                        move = { id -> addToStroke(event, id) },
+                        end = { id, canceled ->
+                            if (canceled) cancelStroke(event, id) else finishStroke(event, id)
+                        },
+                    )
+                    // Keep the stream captured even if only an ignored palm remains.
+                    if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                        view.parent?.requestDisallowInterceptTouchEvent(false)
+                        stream(false)
+                    }
+                    true
                 }
             }
         },
@@ -152,8 +87,6 @@ fun JetpackInkAuthoringLayer(
         },
     )
 }
-
-private const val INVALID_POINTER_ID = -1
 
 private fun createMotionEventToWorldTransform(viewportScale: Float): Matrix =
     Matrix().apply {
