@@ -17,11 +17,19 @@ class KanjiPhoneJourneyTest {
 
     @Test fun selectOneTraceWithTwoContactsAndRecoverProgressAfterRecreation() {
         assumeTrue(ui.activity.resources.configuration.smallestScreenWidthDp < 600)
-        ui.onNodeWithText("Study").performClick()
-        ui.onNodeWithText("Kanji N5").performClick()
+        // The closed navigation drawer remains composed outside the visible root.
+        val visibleStudy = ui.onAllNodesWithText("Study").filter(
+            SemanticsMatcher("visible Study tab") { node ->
+                val bounds = node.boundsInRoot
+                bounds.left >= 0f && bounds.top >= 0f && bounds.width > 0f && bounds.height > 0f
+            }
+        )
+        visibleStudy.assertCountEquals(1)
+        visibleStudy.onFirst().performClick()
+        ui.onNode(hasText("Kanji N5") and hasClickAction()).performClick()
         ui.onNodeWithText("Cari").performClick()
         ui.onNode(hasSetTextAction()).performTextInput("one")
-        ui.onNodeWithText("一  one").performClick()
+        ui.onNode(hasText("一  one") and hasClickAction()).performClick()
         val pad = ui.onNodeWithTag("writing-pad")
         ui.waitUntil(10000) { ui.onAllNodesWithTag("writing-pad").fetchSemanticsNodes().isNotEmpty() }
         // "Hapus" is safe only on the disposable test target.
