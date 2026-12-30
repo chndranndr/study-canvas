@@ -80,6 +80,14 @@ Write on the answer line with the pen. **Hint** reveals vocabulary, the grammar 
 
 Choose **More → Generate 10 offline** for a fresh batch. Earlier attempts stay in history and do not count toward the new batch. To use Gemini for explicit regeneration, configure a key in **Settings** and turn on the Gemini switch. A failed request leaves the previous batch available.
 
+## N5 handwriting on a phone or tablet
+
+Open **Study → Kanji N5**. **Mulai/Lanjut** opens the next unfinished character. Open a set to choose among at most six kanji, or use **Cari** to find a glyph, English meaning or reading. Only the active character is on the page. Each kanji counts once after a successful check in any mode. Clearing the current pad does not erase that history.
+
+**Trace** checks the N5 guide's shape, order and direction locally, even on a fresh install without the Japanese recognition model. Other practice modes use the existing on-device recognizer (one initial model download). A missing model is not a failed answer.
+
+On phones finger ink is on by default; tablets default to stylus only. Change this under **Settings → Tulis dengan jari** or **Alat** in character practice. Scroll *outside* the character pad; inside, one contact owns the stroke and extra contacts cannot scroll or take over. In grammar notebooks with finger ink on, select **Pan** explicitly to move the page. Android-reported cancellations discard the pending stroke, and a real stylus has priority. A palm reported as an ordinary first finger cannot always be distinguished from intentional ink.
+
 ## N5 curriculum
 
 The writing dataset contains 738 entries. The generator uses 179 reviewed entries with slot constraints and English glosses. See the [N5 template audit](docs/n5-template-audit.md) for coverage and bilingual examples. N4 through N1 are outside this release.
@@ -96,7 +104,7 @@ The pipeline writes matching JSON files to `data/` and `android/app/src/main/ass
 
 ## Run Android
 
-Open `android/` in the latest stable Android Studio, sync Gradle, then run on an Android tablet or emulator.
+Open `android/` in the latest stable Android Studio, sync Gradle, then run on an Android phone, tablet or emulator.
 
 The current Android client targets `compileSdk 36`, Compose BOM `2026.06.01`, Room `2.6.1`, Jetpack Ink `1.0.0`, and ML Kit Digital Ink `19.0.0`.
 

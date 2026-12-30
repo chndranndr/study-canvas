@@ -104,6 +104,7 @@ fun Stroke.toPersistedStroke(
     return InkStroke(
         id = id,
         sequence = sequence,
+        toolType = if (inputs.size > 0 && inputs[0].toolType == InputToolType.TOUCH) "touch" else "stylus",
         points = points,
     )
 }
@@ -113,7 +114,7 @@ fun InkStroke.toJetpackStroke(): Stroke {
     points.sortedBy { it.elapsedTimeMs }.forEach { point ->
         runCatching {
             batch.add(
-                type = InputToolType.STYLUS,
+                type = if (toolType == "touch") InputToolType.TOUCH else InputToolType.STYLUS,
                 x = point.x,
                 y = point.y,
                 elapsedTimeMillis = point.elapsedTimeMs,

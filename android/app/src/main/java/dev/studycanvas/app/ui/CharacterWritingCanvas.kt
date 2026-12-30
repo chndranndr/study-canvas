@@ -4,15 +4,10 @@ import android.graphics.Matrix
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,14 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -47,7 +38,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -58,9 +48,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.input.pointer.PointerId
-import androidx.compose.ui.input.pointer.PointerType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -103,6 +90,22 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.testTag
+import dev.studycanvas.app.ink.LocalWritingInput
+import dev.studycanvas.app.ink.ownedEraser
+import dev.studycanvas.app.data.LessonEntity
+import dev.studycanvas.app.writing.checkGuidedTrace
+import dev.studycanvas.app.writing.completedCharacters
+import dev.studycanvas.app.writing.nextCharacter
+
 enum class WritingPracticeMode(val label: String) {
     TRACE("Trace"),
     FAINT("Faint"),
@@ -120,152 +123,90 @@ fun CharacterWritingScreen(
     group: WritingGroup,
     onBackToLibrary: () -> Unit,
     persistenceScope: CoroutineScope,
+    initialCharacterId: String? = null,
     modifier: Modifier = Modifier,
 ) {
-    var mode by remember(group.id) { mutableStateOf(WritingPracticeMode.TRACE) }
-    var tool by remember(group.id) { mutableStateOf(InkTool.PEN) }
-    val listState = rememberLazyListState()
-    val uiScope = rememberCoroutineScope()
-
+    var mode by rememberSaveable(group.id) { mutableStateOf(WritingPracticeMode.TRACE) }
+    var tool by rememberSaveable(group.id) { mutableStateOf(InkTool.PEN) }
+    var showPicker by remember { mutableStateOf(false) }
+    var showOptions by remember { mutableStateOf(false) }
+    val input = LocalWritingInput.current
     val context = LocalContext.current
     val db = remember(context) { AppDatabase.getInstance(context) }
-    val inkRepository: InkRepository = remember(db) { LocalInkRepository(db.inkDao()) }
+    val dao = db.writingPracticeDao()
+    val inkRepository = remember(db) { LocalInkRepository(db.inkDao()) }
     val recognizer = remember { JapaneseHandwritingRecognizer() }
     val renderer = remember { CanvasStrokeRenderer.create() }
-
-    DisposableEffect(recognizer) {
-        onDispose { recognizer.close() }
+    val rows by remember(dao, group.id) { dao.observeCompleted(DEFAULT_LEARNER_ID, listOf(group.id)) }
+        .collectAsState(initial = null)
+    val done = remember(group, rows) { completedCharacters(group, rows.orEmpty()) }
+    // Null until the first Room emission; never auto-advance or yank a learner off the current glyph.
+    var chosen by rememberSaveable(group.id) { mutableStateOf<String?>(initialCharacterId) }
+    LaunchedEffect(group.id, rows != null) {
+        if (rows != null && chosen == null) chosen = nextCharacter(group, done).id
     }
+    var ready by remember(group.id) { mutableStateOf(false) }
+    var loadError by remember(group.id) { mutableStateOf(false) }
+    LaunchedEffect(group.id) {
+        try {
+            dao.ensureInkParent(LessonEntity(id = group.id, title = group.title))
+            ready = true
+        } catch (e: CancellationException) { throw e }
+        catch (_: Exception) { loadError = true }
+    }
+    DisposableEffect(recognizer) { onDispose { recognizer.close() } }
+    val index = group.characters.indexOfFirst { it.id == chosen }
+    val character = group.characters.getOrNull(index)
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(FantasyTheme.colors.parchment)
-            .safeDrawingPadding(),
-    ) {
-        // Minimal top toolbar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBackToLibrary) {
-                    Text("← Library", color = FantasyTheme.colors.ink)
-                }
-                Spacer(Modifier.width(8.dp))
-                Column {
-                    Text(
-                        text = group.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = FantasyTheme.colors.ink,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        text = "${group.categoryLabel} · ${group.characters.size} karakter",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = FantasyTheme.colors.inkSoft,
-                    )
-                }
+    Column(modifier.fillMaxSize().background(FantasyTheme.colors.parchment).safeDrawingPadding()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBackToLibrary) { Text("← Library") }
+            Column(Modifier.weight(1f)) {
+                Text(group.title, maxLines = 1, style = MaterialTheme.typography.titleMedium)
+                Text("${done.size}/${group.characters.size} selesai", style = MaterialTheme.typography.labelMedium)
             }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                WritingPracticeMode.entries.forEach { option ->
-                    FilterChip(
-                        selected = mode == option,
-                        onClick = { mode = option },
-                        label = { Text(option.label) },
-                    )
-                }
-                Spacer(Modifier.width(8.dp))
-                FilterChip(
-                    selected = tool == InkTool.PEN,
-                    onClick = { tool = InkTool.PEN },
-                    label = { Text("Pen") },
-                )
-                FilterChip(
-                    selected = tool == InkTool.ERASER,
-                    onClick = { tool = InkTool.ERASER },
-                    label = { Text("Eraser") },
-                )
-            }
-        }
-
-        // Quick character jump bar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            group.characters.forEachIndexed { index, ch ->
-                val chipText = if (mode == WritingPracticeMode.RECALL) {
-                    ch.primaryPrompt.substringBefore(';')
-                } else {
-                    "${ch.character} (${ch.primaryPrompt.substringBefore(';')})"
-                }
-                Surface(
-                    shape = FantasyTheme.shapes.control,
-                    color = FantasyTheme.colors.parchmentDeep,
-                    modifier = Modifier.clickable {
-                        uiScope.launch { listState.animateScrollToItem(index) }
-                    },
-                ) {
-                    Text(
-                        text = chipText,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = FantasyTheme.colors.ink,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    )
+            Box {
+                TextButton(onClick = { showOptions = true }) { Text("Alat") }
+                DropdownMenu(expanded = showOptions, onDismissRequest = { showOptions = false }) {
+                    WritingPracticeMode.entries.forEach { option ->
+                        DropdownMenuItem(text = { Text((if (mode == option) "✓ " else "") + option.label) },
+                            onClick = { mode = option; showOptions = false })
+                    }
+                    HorizontalDivider()
+                    DropdownMenuItem(text = { Text(if (tool == InkTool.PEN) "Ganti ke penghapus" else "Ganti ke pena") },
+                        onClick = { tool = if (tool == InkTool.PEN) InkTool.ERASER else InkTool.PEN; showOptions = false })
+                    DropdownMenuItem(text = { Text(if (input.fingers) "Gunakan stylus saja" else "Izinkan tulisan jari") },
+                        onClick = { input.choose(!input.fingers); showOptions = false })
                 }
             }
         }
-
-        if (group.tip.isNotBlank()) {
-            Text(
-                text = "Tip: ${group.tip}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = FantasyTheme.colors.warning,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
-            )
-        }
-
-        HorizontalDivider(color = FantasyTheme.colors.outline)
-
-        // Open scrollable notebook canvas for all characters in this group
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(28.dp),
-        ) {
-            item { Spacer(Modifier.height(8.dp)) }
-            items(group.characters, key = { it.id }) { character ->
-                CharacterPracticeRow(
-                    groupId = group.id,
-                    character = character,
-                    mode = mode,
-                    tool = tool,
-                    db = db,
-                    inkRepository = inkRepository,
-                    recognizer = recognizer,
-                    renderer = renderer,
-                    persistenceScope = persistenceScope,
-                )
-                HorizontalDivider(
-                    color = FantasyTheme.colors.outline.copy(alpha = 0.5f),
-                    modifier = Modifier.padding(top = 20.dp),
-                )
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) {
+            TextButton(enabled = index > 0, onClick = { chosen = group.characters[index-1].id }) { Text("‹ Kembali") }
+            Box {
+                TextButton(onClick = { showPicker = true }) { Text("Pilih (${index + 1}/${group.characters.size})") }
+                DropdownMenu(expanded = showPicker, onDismissRequest = { showPicker = false }) {
+                    group.characters.forEach { c ->
+                        val label = if (mode == WritingPracticeMode.RECALL) c.primaryPrompt else "${c.character} · ${c.primaryPrompt}"
+                        DropdownMenuItem(text = { Text((if (c.id in done) "✓ " else "") + label) },
+                            onClick = { chosen = c.id; showPicker = false })
+                    }
+                }
             }
-            item { Spacer(Modifier.height(48.dp)) }
+            TextButton(enabled = index in 0 until group.characters.lastIndex,
+                onClick = { chosen = group.characters[index+1].id }) { Text("Lanjut ›") }
+        }
+        HorizontalDivider()
+        if (loadError) Text("Penyimpanan latihan tidak tersedia. Kembali dan coba lagi.")
+        if (ready && character != null) key(group.id, character.id, mode) {
+            var captured by remember(tool) { mutableStateOf(false) }
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), enabled = !captured).padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("${mode.label} · ${if (input.fingers) "Jari / stylus" else "Stylus"} · ${if (tool == InkTool.PEN) "Pena" else "Penghapus"}",
+                    style = MaterialTheme.typography.labelMedium)
+                if (group.tip.isNotBlank()) Text(group.tip, style = MaterialTheme.typography.bodySmall)
+                CharacterPracticeRow(group.id, character, mode, tool, db, inkRepository, recognizer, renderer, persistenceScope, onContactStream = { captured = it })
+            }
         }
     }
 }
@@ -281,6 +222,7 @@ private fun CharacterPracticeRow(
     recognizer: JapaneseHandwritingRecognizer,
     renderer: CanvasStrokeRenderer,
     persistenceScope: CoroutineScope,
+    onContactStream: (Boolean) -> Unit,
 ) {
     val guides = remember(character.id) { StrokePathParser.parseComponentGuides(character.components) }
     val isWide = character.components.size > 1
@@ -290,6 +232,8 @@ private fun CharacterPracticeRow(
     val refBoxHeightDp: Dp = 160.dp
 
     val density = LocalDensity.current.density
+    var padWidth by remember { mutableIntStateOf(0) }
+    var padHeight by remember { mutableIntStateOf(0) }
     val exerciseElementId = "${character.id}:${mode.name.lowercase()}"
     val brushSpec = remember { InkBrushSpec(colorArgb = DEFAULT_INK_COLOR) }
     val brush = remember(brushSpec) { createJetpackBrush(brushSpec) }
@@ -299,6 +243,7 @@ private fun CharacterPracticeRow(
     var isHydrated by remember(groupId, exerciseElementId) { mutableStateOf(false) }
     var isChecking by remember(groupId, exerciseElementId) { mutableStateOf(false) }
     var evaluation by remember(groupId, exerciseElementId) { mutableStateOf<CharacterWritingEvaluation?>(null) }
+    var checkMessage by remember { mutableStateOf("") }
     var recallPeeking by remember(groupId, exerciseElementId) { mutableStateOf(false) }
 
     // Stroke-order animation state
@@ -333,7 +278,7 @@ private fun CharacterPracticeRow(
         strokes = loaded.sortedBy(InkStroke::sequence)
 
         val latest = try {
-            db.attemptEvidenceDao().getLatestAttempt(DEFAULT_LEARNER_ID, groupId, exerciseElementId)
+            db.writingPracticeDao().latest(DEFAULT_LEARNER_ID, groupId, exerciseElementId)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
@@ -361,6 +306,8 @@ private fun CharacterPracticeRow(
             stroke.toPersistedStroke(sequence = firstSeq + index).copy(brush = brushSpec)
         }
         if (committed.isEmpty()) return
+        evaluation = null
+        checkMessage = ""
         strokes = (strokes + committed).sortedBy(InkStroke::sequence)
         persistenceScope.launch {
             runCatching { inkRepository.saveStrokes(groupId, exerciseElementId, committed) }
@@ -378,6 +325,8 @@ private fun CharacterPracticeRow(
         )
         val newlyErased = touched.map(InkStroke::id).filter { erasedIds.add(it) }
         if (newlyErased.isNotEmpty()) {
+            evaluation = null
+            checkMessage = ""
             strokes = currentStrokes.value.filterNot { it.id in erasedIds }
             persistenceScope.launch {
                 runCatching { inkRepository.deleteStrokes(groupId, exerciseElementId, newlyErased) }
@@ -386,6 +335,7 @@ private fun CharacterPracticeRow(
     }
 
     fun clearBox() {
+        checkMessage = ""
         strokes = emptyList()
         evaluation = null
         persistenceScope.launch {
@@ -397,33 +347,24 @@ private fun CharacterPracticeRow(
         if (!isHydrated || strokes.isEmpty() || isChecking) return
         isChecking = true
         scope.launch {
-            val widthPx = boxWidthDp.value * density
-            val heightPx = boxHeightDp.value * density
-            val recResult = try {
-                recognizer.recognize(
-                    RecognitionRequest(
-                        strokes = strokes,
-                        writingArea = InkWritingArea(width = widthPx, height = heightPx),
-                    ),
-                )
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                null
+            val widthPx = padWidth.toFloat()
+            val heightPx = padHeight.toFloat()
+            val samples = strokes.toList()
+            val result = if (mode == WritingPracticeMode.TRACE && character.script == WritingScript.KANJI) {
+                checkGuidedTrace(character, guides, samples, widthPx, heightPx)
+            } else {
+                val recResult = try {
+                    recognizer.recognize(RecognitionRequest(strokes = samples, writingArea = InkWritingArea(widthPx, heightPx)))
+                } catch (error: CancellationException) { throw error }
+                catch (_: Exception) {
+                    checkMessage = "Pengenalan tulisan tidak tersedia. Model bahasa Jepang perlu diunduh sekali."
+                    isChecking = false
+                    return@launch
+                }
+                StrokeOrderValidator.evaluate(character, samples,
+                    recResult.candidates.map { it.text.trim() }.filter { it.isNotBlank() }, widthPx, heightPx)
             }
-
-            val candidates = recResult?.candidates
-                ?.map { it.text.trim() }
-                ?.filter { it.isNotBlank() }
-                ?: emptyList()
-
-            val result = StrokeOrderValidator.evaluate(
-                character = character,
-                userStrokes = strokes,
-                recognitionCandidates = candidates,
-                boxWidth = widthPx,
-                boxHeight = heightPx,
-            )
+            checkMessage = ""
             evaluation = result
             isChecking = false
 
@@ -449,32 +390,23 @@ private fun CharacterPracticeRow(
     val showReference = mode != WritingPracticeMode.RECALL || recallPeeking || evaluation?.correct == true
     val themeInkColor = FantasyTheme.colors.ink
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
+    val compact = LocalConfiguration.current.screenWidthDp < 600
+    val prompt: @Composable () -> Unit = {
+        Text(
+            text = if (character.script == WritingScript.KANJI) character.primaryPrompt else character.primaryPrompt.uppercase(),
+            style = MaterialTheme.typography.headlineSmall,
+            color = FantasyTheme.colors.ink,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(character.secondaryInfo, style = MaterialTheme.typography.bodySmall, color = FantasyTheme.colors.inkSoft)
+    }
+    val reference: @Composable () -> Unit = {
         // Left column: Character info + animated stroke-order reference box
         Column(
             modifier = Modifier.width(220.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val promptHeadline = when (character.script) {
-                WritingScript.KANJI -> character.primaryPrompt
-                else -> character.primaryPrompt.uppercase()
-            }
-            Text(
-                text = promptHeadline,
-                style = MaterialTheme.typography.headlineSmall,
-                color = FantasyTheme.colors.ink,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = character.secondaryInfo,
-                style = MaterialTheme.typography.bodySmall,
-                color = FantasyTheme.colors.inkSoft,
-            )
-
+            if (!compact) prompt()
             if (showReference) {
                 Box(
                     modifier = Modifier
@@ -564,9 +496,9 @@ private fun CharacterPracticeRow(
             }
         }
 
-        // Right column: Large stylus genkōyōshi practice box + inline actions & feedback
+    }
+    val practice: @Composable () -> Unit = {
         Column(
-            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             val nextStrokeIndex = strokes.size
@@ -574,7 +506,9 @@ private fun CharacterPracticeRow(
             Box(
                 modifier = Modifier
                     .width(boxWidthDp)
+                    .testTag(if (isHydrated) "writing-pad" else "writing-pad-loading")
                     .height(boxHeightDp)
+                    .onSizeChanged { padWidth = it.width; padHeight = it.height }
                     .background(Color.White, FantasyTheme.shapes.surface)
                     .border(1.5.dp, GridBorderColor, FantasyTheme.shapes.surface),
             ) {
@@ -637,54 +571,14 @@ private fun CharacterPracticeRow(
                         brush = brush,
                         viewportScale = 1f,
                         onStrokesFinished = ::commitFinished,
+                        onContactStream = onContactStream,
                         modifier = Modifier.fillMaxSize(),
                     )
                 } else if (tool == InkTool.ERASER && isHydrated) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .pointerInput(groupId, exerciseElementId) {
-                                awaitEachGesture {
-                                    val down = awaitFirstDown(requireUnconsumed = false)
-                                    var activePointerId: PointerId? =
-                                        if (down.type == PointerType.Stylus || down.type == PointerType.Eraser) {
-                                            down.id
-                                        } else {
-                                            null
-                                        }
-                                    val erasedIds = mutableSetOf<String>()
-                                    var prevPos = if (activePointerId != null) down.position else Offset.Zero
-                                    if (activePointerId != null) {
-                                        eraseSegment.value(prevPos, prevPos, erasedIds)
-                                    }
-                                    while (true) {
-                                        val event = awaitPointerEvent()
-                                        if (activePointerId != null) {
-                                            event.changes.forEach {
-                                                if (it.type != PointerType.Stylus && it.type != PointerType.Eraser) {
-                                                    it.consume()
-                                                }
-                                            }
-                                            val change = event.changes.firstOrNull { it.id == activePointerId }
-                                            if (change != null) {
-                                                eraseSegment.value(prevPos, change.position, erasedIds)
-                                                prevPos = change.position
-                                                if (!change.pressed) activePointerId = null
-                                            }
-                                        } else {
-                                            val stylusDown = event.changes.firstOrNull {
-                                                it.pressed && (it.type == PointerType.Stylus || it.type == PointerType.Eraser)
-                                            }
-                                            if (stylusDown != null) {
-                                                activePointerId = stylusDown.id
-                                                prevPos = stylusDown.position
-                                                eraseSegment.value(prevPos, prevPos, erasedIds)
-                                            }
-                                        }
-                                        if (event.changes.none { it.pressed }) break
-                                    }
-                                }
-                            },
+                            .ownedEraser(LocalWritingInput.current.fingers, eraseSegment.value, onContactStream),
                     )
                 }
 
@@ -728,6 +622,8 @@ private fun CharacterPracticeRow(
                 }
             }
 
+            if (checkMessage.isNotBlank()) Text(checkMessage)
+
             // Inline feedback
             evaluation?.let { eval ->
                 val feedbackColor = if (eval.correct) {
@@ -743,6 +639,11 @@ private fun CharacterPracticeRow(
                 )
             }
         }
+    }
+    if (compact) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { prompt(); practice(); reference() }
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) { reference(); practice() }
     }
 }
 

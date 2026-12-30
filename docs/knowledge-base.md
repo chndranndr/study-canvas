@@ -49,7 +49,11 @@ The focused evaluation is intentionally behavior-oriented: it loads a canonical 
 - API 34 Pixel Tablet emulator, 2026-12-18. The debug APK started successfully, restored a lesson, generated a different offline batch, revealed all three hints, and returned retry feedback for an incorrect stylus stroke. The viewport zoomed from 67% to 97% and panned without moving stored content. The Gemini switch was disabled without a key.
 - A debug regeneration sample took about 38 ms with assets loaded. This measures synthesis and validation only. Cold start and device variability still need physical-device measurements.
 
+On a fresh disposable compact phone emulator, run the **KanjiPhoneJourneyTest** in `android/app/src/androidTest` (Gradle `:app:connectedDebugAndroidTest` with only that target connected). It starts MainActivity, selects 一, injects a second contact during a trace, checks that the pad stays put and that one stroke, one completion and the next target survive navigation/recreation. This is a synthetic gesture, not a physical palm test. Also check a real phone (finger first, second contact at the edge and on the pad) and a pen tablet (palm first, pen stroke, finger navigation outside a pad); on hardware a palm can look like the first finger.
+
 ## Reliability
+
+- Writing sets reuse bundled group, character and mode IDs. Room initializes the lesson parent with INSERT OR IGNORE before opening ink. Writing progress observes distinct passed exercise IDs for the current learner/set and counts each bundled character once in any mode. Grammar evidence still requires a canonical lesson element; writing does not pollute those totals.
 
 - Learner state, lesson state, ink, attempts, and review state persist locally through Room/SQLite.
 - Ink saves and deletes use a process-wide repository lock; multi-stroke batches cannot interleave with clear, and initial hydration gates authoring so late loads cannot overwrite new strokes.

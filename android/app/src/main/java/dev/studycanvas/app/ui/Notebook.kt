@@ -138,43 +138,35 @@ internal fun NoteLayer(lessonId: String, book: Notebook, scope: CoroutineScope, 
             Toast.makeText(context, "Could not load notes", Toast.LENGTH_SHORT).show()
         }
     }
-    var preview by remember(book) { mutableStateOf<InkStroke?>(null) }
-    Canvas(modifier.pointerInput(book, book.tool, book.color) {
-        try {
-            awaitEachGesture {
-                val down = awaitFirstDown()
-                if (!book.ready || book.tool == InkTool.PAN || down.type !in listOf(PointerType.Stylus, PointerType.Eraser)) return@awaitEachGesture
-                val erase = book.tool == InkTool.ERASER || down.type == PointerType.Eraser
-                val brush = if (book.tool == InkTool.MARKER) InkBrushSpec(colorArgb = 0x80FFEA39.toInt(), size = 28f)
-                    else InkBrushSpec(colorArgb = book.color, size = 3f)
-                val stroke = InkStroke(sequence = (book.strokes.maxOfOrNull { it.sequence } ?: -1) + 1, brush = brush, points = emptyList())
-                val points = mutableListOf<InkPoint>()
+    val input = LocalWritingInput.current
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val brush = if (book.tool == InkTool.MARKER) InkBrushSpec(colorArgb = 0x80FFEA39.toInt(), size = 28f)
+        else InkBrushSpec(colorArgb = book.color, size = 3f)
+    var preview by remember(book, book.tool) { mutableStateOf<InkStroke?>(null) }
+    fun stroke(samples: List<ContactSample>, kind: ContactOwner.Kind): InkStroke {
+        val start = samples.first().elapsed
+        return InkStroke(sequence = (book.strokes.maxOfOrNull { it.sequence } ?: -1) + 1,
+            toolType = if (kind == ContactOwner.Kind.FINGER) "touch" else "stylus",
+            brush = brush, points = samples.map { InkPoint(it.position.x / density, it.position.y / density, it.elapsed - start) })
+    }
+    val capture = if (!book.ready || book.tool == InkTool.PAN) Modifier else Modifier.ownedPath(input.fingers,
+        onPreview = { samples ->
+            preview = if (samples.isEmpty() || book.tool == InkTool.ERASER) null else stroke(samples, ContactOwner.Kind.PEN)
+        },
+    ) { samples, kind, eraser ->
+        if (samples.isNotEmpty()) {
+            val next = if (eraser || book.tool == InkTool.ERASER) {
                 val removed = mutableSetOf<String>()
-                var change = down
-                var last = down.position / density
-                do {
-                    val pos = change.position / density
-                    if (erase) {
-                        findStrokesTouched(book.strokes, last, pos, 14f).forEach { removed.add(it.id) }
-                    } else {
-                        points.add(InkPoint(pos.x, pos.y, change.uptimeMillis - down.uptimeMillis))
-                        preview = stroke.copy(points = points.toList())
-                    }
-                    last = pos
-                    change.consume()
-                    if (!change.pressed) break
-                    change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                } while (true)
-                if (!erase || removed.isNotEmpty()) {
-                    book.redo.clear()
-                    book.edit(if (erase) book.strokes.filterNot { it.id in removed } else book.strokes + stroke.copy(points = points))
+                samples.forEachIndexed { i, sample ->
+                    findStrokesTouched(book.strokes, samples[(i-1).coerceAtLeast(0)].position / density,
+                        sample.position / density, 14f).forEach { removed.add(it.id) }
                 }
-                preview = null
-            }
-        } finally {
-            preview = null
+                book.strokes.filterNot { it.id in removed }
+            } else book.strokes + stroke(samples, kind)
+            if (next != book.strokes) { book.redo.clear(); book.edit(next) }
         }
-    }) {
+    }
+    Canvas(modifier.then(capture)) {
         scale(density, pivot = Offset.Zero) {
             for (stroke in book.strokes + listOfNotNull(preview)) {
                 val path = Path()
