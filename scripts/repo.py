@@ -378,6 +378,12 @@ def command_test() -> int:
 
 
 def command_eval() -> int:
+    if _run([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_import_advanced_vocabulary.py"]):
+        return 1
+    if _run([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_advanced_kanji.py"]):
+        return 1
+    if _run([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_advanced_curriculum.py"]):
+        return 1
     if _run([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_curriculum_pipeline.py"]):
         return 1
     return _run_gradle(
@@ -431,6 +437,10 @@ def command_gc(apply: bool) -> int:
 
 
 def command_doctor() -> int:
+    if _run([sys.executable, "scripts/build_advanced_kanji.py", "--verify"]):
+        return 1
+    if _run([sys.executable, "scripts/advanced_curriculum.py", "--verify"]):
+        return 1
     if _run([sys.executable, "scripts/curriculum_pipeline.py", "--verify"]):
         return 1
     manifest, errors = _validate_manifest()

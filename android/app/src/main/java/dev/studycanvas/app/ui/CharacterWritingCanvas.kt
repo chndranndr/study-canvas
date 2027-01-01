@@ -71,6 +71,7 @@ import androidx.ink.rendering.android.canvas.CanvasStrokeRenderer
 import dev.studycanvas.app.data.AppDatabase
 import dev.studycanvas.app.data.DEFAULT_LEARNER_ID
 import dev.studycanvas.app.data.ExerciseAttemptEntity
+import dev.studycanvas.app.data.prepare
 import dev.studycanvas.app.ink.DEFAULT_INK_COLOR
 import dev.studycanvas.app.ink.InkBrushSpec
 import dev.studycanvas.app.ink.InkRepository
@@ -129,6 +130,27 @@ fun CharacterWritingScreen(
 
     val context = LocalContext.current
     val db = remember(context) { AppDatabase.getInstance(context) }
+    var canWrite by remember(group.id) { mutableStateOf(false) }
+    var groupError by remember(group.id) { mutableStateOf(false) }
+    var retry by remember(group.id) { mutableIntStateOf(0) }
+    LaunchedEffect(db, group.id, retry) {
+        try {
+            db.writingGroupDao().prepare(group, WritingPracticeMode.entries.map { it.name.lowercase() })
+            canWrite = true
+        } catch (e: CancellationException) { throw e }
+        catch (e: Exception) {
+            android.util.Log.e("StudyCanvas", "Could not prepare writing group", e)
+            groupError = true
+        }
+    }
+    if (!canWrite) {
+        Column(modifier.safeDrawingPadding().padding(20.dp)) {
+            Text(if (groupError) "Could not open this writing set." else "Opening writing set…")
+            if (groupError) TextButton(onClick = { groupError = false; retry++ }) { Text("Retry") }
+            TextButton(onClick = onBackToLibrary) { Text("← Library") }
+        }
+        return
+    }
     val inkRepository: InkRepository = remember(db) { LocalInkRepository(db.inkDao()) }
     val recognizer = remember { JapaneseHandwritingRecognizer() }
     val renderer = remember { CanvasStrokeRenderer.create() }
@@ -300,6 +322,19 @@ private fun CharacterPracticeRow(
     var isChecking by remember(groupId, exerciseElementId) { mutableStateOf(false) }
     var evaluation by remember(groupId, exerciseElementId) { mutableStateOf<CharacterWritingEvaluation?>(null) }
     var recallPeeking by remember(groupId, exerciseElementId) { mutableStateOf(false) }
+    var storageError by remember(groupId, exerciseElementId) { mutableStateOf<String?>(null) }
+    var reload by remember(groupId, exerciseElementId) { mutableIntStateOf(0) }
+    fun persist(operation: suspend () -> Unit) {
+        persistenceScope.launch {
+            try { operation() }
+            catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                android.util.Log.e("StudyCanvas", "Writing change not saved", e)
+                storageError = "This change was not saved. Reload the saved copy to continue."
+                isHydrated = false
+            }
+        }
+    }
 
     // Stroke-order animation state
     var isAnimating by remember(character.id) { mutableStateOf(false) }
@@ -321,14 +356,16 @@ private fun CharacterPracticeRow(
         isAnimating = false
     }
 
-    LaunchedEffect(groupId, exerciseElementId) {
+    LaunchedEffect(groupId, exerciseElementId, reload) {
         isHydrated = false
+        evaluation = null
         val loaded = try {
             inkRepository.loadStrokes(groupId, exerciseElementId)
         } catch (error: CancellationException) {
             throw error
-        } catch (_: Exception) {
-            emptyList()
+        } catch (e: Exception) {
+            storageError = "Could not load saved ink."
+            return@LaunchedEffect
         }
         strokes = loaded.sortedBy(InkStroke::sequence)
 
@@ -336,19 +373,20 @@ private fun CharacterPracticeRow(
             db.attemptEvidenceDao().getLatestAttempt(DEFAULT_LEARNER_ID, groupId, exerciseElementId)
         } catch (error: CancellationException) {
             throw error
-        } catch (_: Exception) {
-            null
+        } catch (e: Exception) {
+            storageError = "Could not load your last attempt."
+            return@LaunchedEffect
         }
-        if (latest != null && latest.correct) {
+        if (latest != null) {
             evaluation = CharacterWritingEvaluation(
-                correct = true,
+                correct = latest.correct,
                 recognizedCharacter = latest.recognizedText,
                 expectedCharacter = character.character,
-                strokeCountMatches = true,
+                strokeCountMatches = strokes.size == character.strokeCount,
                 expectedStrokeCount = character.strokeCount,
                 actualStrokeCount = strokes.size,
                 directionIssues = emptyList(),
-                feedback = "Sudah diselesaikan sebelumnya (${character.character}).",
+                feedback = if (latest.correct) "Sudah diselesaikan sebelumnya (${character.character})." else "Terakhir dicoba, belum benar.",
             )
         }
         isHydrated = true
@@ -362,9 +400,7 @@ private fun CharacterPracticeRow(
         }
         if (committed.isEmpty()) return
         strokes = (strokes + committed).sortedBy(InkStroke::sequence)
-        persistenceScope.launch {
-            runCatching { inkRepository.saveStrokes(groupId, exerciseElementId, committed) }
-        }
+        persist { inkRepository.saveStrokes(groupId, exerciseElementId, committed) }
     }
 
     val currentStrokes = rememberUpdatedState(strokes)
@@ -379,18 +415,14 @@ private fun CharacterPracticeRow(
         val newlyErased = touched.map(InkStroke::id).filter { erasedIds.add(it) }
         if (newlyErased.isNotEmpty()) {
             strokes = currentStrokes.value.filterNot { it.id in erasedIds }
-            persistenceScope.launch {
-                runCatching { inkRepository.deleteStrokes(groupId, exerciseElementId, newlyErased) }
-            }
+            persist { inkRepository.deleteStrokes(groupId, exerciseElementId, newlyErased) }
         }
     }
 
     fun clearBox() {
         strokes = emptyList()
         evaluation = null
-        persistenceScope.launch {
-            runCatching { inkRepository.deleteStrokesForExercise(groupId, exerciseElementId) }
-        }
+        persist { inkRepository.deleteStrokesForExercise(groupId, exerciseElementId) }
     }
 
     fun checkBox() {
@@ -440,9 +472,7 @@ private fun CharacterPracticeRow(
                 hintLevel = if (mode == WritingPracticeMode.RECALL && !recallPeeking) 0 else 1,
                 errorsJson = JSONArray(result.directionIssues.map { "stroke-$it-direction" }).toString(),
             )
-            persistenceScope.launch {
-                runCatching { db.attemptDao().insertAttempt(attempt) }
-            }
+            persist { db.attemptDao().insertAttempt(attempt) }
         }
     }
 
@@ -570,6 +600,10 @@ private fun CharacterPracticeRow(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             val nextStrokeIndex = strokes.size
+            storageError?.let {
+                Text(it, color = FantasyTheme.colors.warning)
+                TextButton(onClick = { storageError = null; reload++ }) { Text("Reload saved copy") }
+            }
 
             Box(
                 modifier = Modifier
@@ -712,7 +746,7 @@ private fun CharacterPracticeRow(
             ) {
                 Button(
                     onClick = ::checkBox,
-                    enabled = strokes.isNotEmpty() && !isChecking,
+                    enabled = isHydrated && strokes.isNotEmpty() && !isChecking,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = FantasyTheme.colors.wine,
                         contentColor = Color.White,
@@ -722,7 +756,7 @@ private fun CharacterPracticeRow(
                 }
                 OutlinedButton(
                     onClick = ::clearBox,
-                    enabled = strokes.isNotEmpty() || evaluation != null,
+                    enabled = isHydrated && (strokes.isNotEmpty() || evaluation != null),
                 ) {
                     Text("Hapus")
                 }

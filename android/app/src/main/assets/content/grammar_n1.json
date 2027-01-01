@@ -1,0 +1,1538 @@
+{
+  "meta": {
+    "jlpt_level": "N1",
+    "lesson_count": 20,
+    "enriched": true,
+    "reviewed": false,
+    "created": "2027-01-01",
+    "notes": [
+      "Original practice material; editorial study level, not an official JLPT syllabus.",
+      "No claim of teacher validation."
+    ],
+    "review_sources": [
+      "Original examples and locally checked answer keys."
+    ]
+  },
+  "lessons": [
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "大雪で路線バスは運休を余儀なくされた。",
+          "romaji": "Ōyuki de rosen basu wa unkyū o yoginaku sareta.",
+          "en": "Heavy snow forced the local buses to suspend service."
+        },
+        {
+          "jp": "原材料が届かず、工場は減産を余儀なくされた。",
+          "romaji": "Genzairyō ga todokazu, kōjō wa gensan o yoginaku sareta.",
+          "en": "Without the raw materials, the factory was forced to cut production."
+        }
+      ],
+      "explanation": "Place a noun naming an action before を余儀なくされる. External circumstances leave the affected party no reasonable alternative.",
+      "id": "grammar:n1:1",
+      "level": "N1",
+      "pattern": "を余儀なくされる",
+      "title": "Being forced into a course of action",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Heavy snow forced the local buses to suspend service.",
+          "choices": [
+            "を余儀なくされた",
+            "を見合わせた",
+            "を提案した"
+          ],
+          "choices_raw": [
+            "を余儀なくされた",
+            "を見合わせた",
+            "を提案した"
+          ],
+          "answer": "を余儀なくされた",
+          "answer_raw": "を余儀なくされた",
+          "question_jp": "大雪で路線バスは運休（　）。",
+          "sentence_en": "Heavy snow forced the local buses to suspend service."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The factory freely chose to increase output.",
+            "Cutting production allowed the factory to deliver raw materials.",
+            "Lack of raw materials left the factory no choice but to reduce production."
+          ],
+          "choices_raw": [
+            "The factory freely chose to increase output.",
+            "Cutting production allowed the factory to deliver raw materials.",
+            "Lack of raw materials left the factory no choice but to reduce production."
+          ],
+          "answer": "Lack of raw materials left the factory no choice but to reduce production.",
+          "answer_raw": "Lack of raw materials left the factory no choice but to reduce production.",
+          "target_jp": "原材料が届かず、工場は減産を余儀なくされた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A river has flooded and the organizers have no choice but to relocate a festival. Which pattern emphasizes compulsion?",
+          "choices": [
+            "たりとも",
+            "まみれ",
+            "を余儀なくされる"
+          ],
+          "choices_raw": [
+            "たりとも",
+            "まみれ",
+            "を余儀なくされる"
+          ],
+          "answer": "を余儀なくされる",
+          "answer_raw": "を余儀なくされる"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "今月末をもって、この窓口での受付を終了します。",
+          "romaji": "Kongetsumatsu o motte, kono madoguchi de no uketsuke o shūryō shimasu.",
+          "en": "We will stop accepting applications at this counter at the end of this month."
+        },
+        {
+          "jp": "本日をもって、委員としての任期が満了します。",
+          "romaji": "Honjitsu o motte, iin to shite no ninki ga manryō shimasu.",
+          "en": "My term as a committee member expires today."
+        }
+      ],
+      "explanation": "In formal announcements, a time plus をもって marks the point at which something ends or takes effect. This lesson does not cover its instrumental use.",
+      "id": "grammar:n1:2",
+      "level": "N1",
+      "pattern": "をもって",
+      "title": "Marking a formal boundary",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We will stop accepting applications at this counter at the end of this month.",
+          "choices": [
+            "に先駆けて",
+            "を除いて",
+            "をもって"
+          ],
+          "choices_raw": [
+            "に先駆けて",
+            "を除いて",
+            "をもって"
+          ],
+          "answer": "をもって",
+          "answer_raw": "をもって",
+          "question_jp": "今月末（　）、この窓口での受付を終了します。",
+          "sentence_en": "We will stop accepting applications at this counter at the end of this month."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Today marks the formal end of the committee member's term.",
+            "The term starts tomorrow.",
+            "The committee member is merely taking today off."
+          ],
+          "choices_raw": [
+            "Today marks the formal end of the committee member's term.",
+            "The term starts tomorrow.",
+            "The committee member is merely taking today off."
+          ],
+          "answer": "Today marks the formal end of the committee member's term.",
+          "answer_raw": "Today marks the formal end of the committee member's term.",
+          "target_jp": "本日をもって、委員としての任期が満了します。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A notice formally states that telephone support ends on March 31. Which expression marks the cutoff date?",
+          "choices": [
+            "を禁じ得ない",
+            "をもって",
+            "を余儀なくされる"
+          ],
+          "choices_raw": [
+            "を禁じ得ない",
+            "をもって",
+            "を余儀なくされる"
+          ],
+          "answer": "をもって",
+          "answer_raw": "をもって"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "十年ぶりの公演とあって、会場は熱気に包まれた。",
+          "romaji": "Jūnenburi no kōen to atte, kaijō wa nekki ni tsutsumareta.",
+          "en": "As it was the first performance in ten years, the venue buzzed with excitement."
+        },
+        {
+          "jp": "最終日とあって、展示室には朝から長い列ができた。",
+          "romaji": "Saishūbi to atte, tenjishitsu ni wa asa kara nagai retsu ga dekita.",
+          "en": "Since it was the final day, a long line formed at the exhibition room from the morning."
+        }
+      ],
+      "explanation": "X とあって explains why a noteworthy occasion or situation gives rise to the following reaction. It is not reported speech.",
+      "id": "grammar:n1:3",
+      "level": "N1",
+      "pattern": "とあって",
+      "title": "An unusual circumstance explains a reaction",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: As it was the first performance in ten years, the venue buzzed with excitement.",
+          "choices": [
+            "とあって",
+            "に先んじて",
+            "とはいえ"
+          ],
+          "choices_raw": [
+            "とあって",
+            "に先んじて",
+            "とはいえ"
+          ],
+          "answer": "とあって",
+          "answer_raw": "とあって",
+          "question_jp": "十年ぶりの公演（　）、会場は熱気に包まれた。",
+          "sentence_en": "As it was the first performance in ten years, the venue buzzed with excitement."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The exhibition closed early because no one came.",
+            "Visitors were unaware of the final day and arrived late.",
+            "Because it was the final day, people lined up from the morning."
+          ],
+          "choices_raw": [
+            "The exhibition closed early because no one came.",
+            "Visitors were unaware of the final day and arrived late.",
+            "Because it was the final day, people lined up from the morning."
+          ],
+          "answer": "Because it was the final day, people lined up from the morning.",
+          "answer_raw": "Because it was the final day, people lined up from the morning.",
+          "target_jp": "最終日とあって、展示室には朝から長い列ができた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A stadium is particularly busy because it is the final appearance of a famous player. Which expression accounts for the atmosphere?",
+          "choices": [
+            "ものを",
+            "とあって",
+            "を皮切りに"
+          ],
+          "choices_raw": [
+            "ものを",
+            "とあって",
+            "を皮切りに"
+          ],
+          "answer": "とあって",
+          "answer_raw": "とあって"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "現場の実情に即して、手順を改めた。",
+          "romaji": "Genba no jitsujō ni sokushite, tejun o aratameta.",
+          "en": "We revised the procedure to fit the actual conditions on site."
+        },
+        {
+          "jp": "個々の事例に即して、条文の意味を考えてみよう。",
+          "romaji": "Koko no jirei ni sokushite, jōbun no imi o kangaete miyō.",
+          "en": "Let us consider the meaning of the provision in light of individual cases."
+        }
+      ],
+      "explanation": "Use に即して to describe a response consistent with facts, reality or the actual circumstances; it stresses practical alignment.",
+      "id": "grammar:n1:4",
+      "level": "N1",
+      "pattern": "に即して",
+      "title": "Taking actual conditions as the guide",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We revised the procedure to fit the actual conditions on site.",
+          "choices": [
+            "に反して",
+            "に即して",
+            "をよそに"
+          ],
+          "choices_raw": [
+            "に反して",
+            "に即して",
+            "をよそに"
+          ],
+          "answer": "に即して",
+          "answer_raw": "に即して",
+          "question_jp": "現場の実情（　）、手順を改めた。",
+          "sentence_en": "We revised the procedure to fit the actual conditions on site."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The provision should be interpreted without reference to any actual case.",
+            "The cases must be changed to match a decision already made.",
+            "The individual cases serve as the basis for interpreting the provision."
+          ],
+          "choices_raw": [
+            "The provision should be interpreted without reference to any actual case.",
+            "The cases must be changed to match a decision already made.",
+            "The individual cases serve as the basis for interpreting the provision."
+          ],
+          "answer": "The individual cases serve as the basis for interpreting the provision.",
+          "answer_raw": "The individual cases serve as the basis for interpreting the provision.",
+          "target_jp": "個々の事例に即して、条文の意味を考えてみよう。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A policy must be adjusted to local circumstances rather than a rigid textbook model. Which phrase introduces those circumstances?",
+          "choices": [
+            "にひきかえ",
+            "を皮切りに",
+            "に即して"
+          ],
+          "choices_raw": [
+            "にひきかえ",
+            "を皮切りに",
+            "に即して"
+          ],
+          "answer": "に即して",
+          "answer_raw": "に即して"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "設計からねじの配置に至るまで、職人が見直した。",
+          "romaji": "Sekkei kara neji no haichi ni itaru made, shokunin ga minaoshita.",
+          "en": "The craftsperson reviewed everything from the design down to the placement of the screws."
+        },
+        {
+          "jp": "式の進行から席札の色に至るまで、二人で決めた。",
+          "romaji": "Shiki no shinkō kara sekifuda no iro ni itaru made, futari de kimeta.",
+          "en": "We decided everything together, from the order of the ceremony to the color of the place cards."
+        }
+      ],
+      "explanation": "Use A から B に至るまで to emphasize the breadth of a range, often ending in a small or unexpected detail.",
+      "id": "grammar:n1:5",
+      "level": "N1",
+      "pattern": "に至るまで",
+      "title": "Extending to the last detail",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The craftsperson reviewed everything from the design down to the placement of the screws.",
+          "choices": [
+            "を問わず",
+            "に応じて",
+            "に至るまで"
+          ],
+          "choices_raw": [
+            "を問わず",
+            "に応じて",
+            "に至るまで"
+          ],
+          "answer": "に至るまで",
+          "answer_raw": "に至るまで",
+          "question_jp": "設計からねじの配置（　）、職人が見直した。",
+          "sentence_en": "The craftsperson reviewed everything from the design down to the placement of the screws."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The couple chose everything, down to the color of the place cards.",
+            "The couple chose only the place cards.",
+            "The couple delegated the smallest details to someone else."
+          ],
+          "choices_raw": [
+            "The couple chose everything, down to the color of the place cards.",
+            "The couple chose only the place cards.",
+            "The couple delegated the smallest details to someone else."
+          ],
+          "answer": "The couple chose everything, down to the color of the place cards.",
+          "answer_raw": "The couple chose everything, down to the color of the place cards.",
+          "target_jp": "式の進行から席札の色に至るまで、二人で決めた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A restorer checks everything from a building's structure down to its smallest nail. Which phrase follows the last item?",
+          "choices": [
+            "ともなく",
+            "に至るまで",
+            "にひきかえ"
+          ],
+          "choices_raw": [
+            "ともなく",
+            "に至るまで",
+            "にひきかえ"
+          ],
+          "answer": "に至るまで",
+          "answer_raw": "に至るまで"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "検査の結果いかんでは、橋を閉鎖する可能性がある。",
+          "romaji": "Kensa no kekka ikan de wa, hashi o heisa suru kanōsei ga aru.",
+          "en": "Depending on the inspection results, the bridge may be closed."
+        },
+        {
+          "jp": "交渉の進展いかんでは、出発を延期することもある。",
+          "romaji": "Kōshō no shinten ikan de wa, shuppatsu o enki suru koto mo aru.",
+          "en": "Depending on how negotiations progress, departure might be postponed."
+        }
+      ],
+      "explanation": "After a noun, いかんでは introduces a formal condition: a particular outcome could change what follows. In contrast, the separate expression いかんにかかわらず means regardless of the outcome.",
+      "id": "grammar:n1:6",
+      "level": "N1",
+      "pattern": "いかんでは",
+      "title": "Depending on the outcome",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Depending on the inspection results, the bridge may be closed.",
+          "choices": [
+            "いかんにかかわらず",
+            "いかんでは",
+            "をよそに"
+          ],
+          "choices_raw": [
+            "いかんにかかわらず",
+            "いかんでは",
+            "をよそに"
+          ],
+          "answer": "いかんでは",
+          "answer_raw": "いかんでは",
+          "question_jp": "検査の結果（　）、橋を閉鎖する可能性がある。",
+          "sentence_en": "Depending on the inspection results, the bridge may be closed."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Whether departure is delayed depends on how the negotiations develop.",
+            "Departure will be delayed regardless of what happens in the talks.",
+            "The negotiations cannot begin until after departure."
+          ],
+          "choices_raw": [
+            "Whether departure is delayed depends on how the negotiations develop.",
+            "Departure will be delayed regardless of what happens in the talks.",
+            "The negotiations cannot begin until after departure."
+          ],
+          "answer": "Whether departure is delayed depends on how the negotiations develop.",
+          "answer_raw": "Whether departure is delayed depends on how the negotiations develop.",
+          "target_jp": "交渉の進展いかんでは、出発を延期することもある。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A grant may be renewed, but the decision depends on the evaluation results. Which expression makes that contingency explicit?",
+          "choices": [
+            "たりとも",
+            "いかんでは",
+            "にひきかえ"
+          ],
+          "choices_raw": [
+            "たりとも",
+            "いかんでは",
+            "にひきかえ"
+          ],
+          "answer": "いかんでは",
+          "answer_raw": "いかんでは"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "周囲の心配をよそに、彼は一人で旅に出た。",
+          "romaji": "Shūi no shinpai o yoso ni, kare wa hitori de tabi ni deta.",
+          "en": "He set out alone, undeterred by the worries of those around him."
+        },
+        {
+          "jp": "反対の声をよそに、工事は予定どおり始まった。",
+          "romaji": "Hantai no koe o yoso ni, kōji wa yotei dōri hajimatta.",
+          "en": "Disregarding the objections, construction began as scheduled."
+        }
+      ],
+      "explanation": "X をよそに shows that the subject acts without regard for an expectation, worry or surrounding situation.",
+      "id": "grammar:n1:7",
+      "level": "N1",
+      "pattern": "をよそに",
+      "title": "Disregarding what others think",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: He set out alone, undeterred by the worries of those around him.",
+          "choices": [
+            "に応えて",
+            "をよそに",
+            "を踏まえて"
+          ],
+          "choices_raw": [
+            "に応えて",
+            "をよそに",
+            "を踏まえて"
+          ],
+          "answer": "をよそに",
+          "answer_raw": "をよそに",
+          "question_jp": "周囲の心配（　）、彼は一人で旅に出た。",
+          "sentence_en": "He set out alone, undeterred by the worries of those around him."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The work started on schedule despite voices of opposition.",
+            "The opposition succeeded in postponing the work.",
+            "The objections were the reason the construction was requested."
+          ],
+          "choices_raw": [
+            "The work started on schedule despite voices of opposition.",
+            "The opposition succeeded in postponing the work.",
+            "The objections were the reason the construction was requested."
+          ],
+          "answer": "The work started on schedule despite voices of opposition.",
+          "answer_raw": "The work started on schedule despite voices of opposition.",
+          "target_jp": "反対の声をよそに、工事は予定どおり始まった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A traveler ignored the family's objections and left anyway. Which expression introduces the objections being disregarded?",
+          "choices": [
+            "までもない",
+            "たりとも",
+            "をよそに"
+          ],
+          "choices_raw": [
+            "までもない",
+            "たりとも",
+            "をよそに"
+          ],
+          "answer": "をよそに",
+          "answer_raw": "をよそに"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "これは手作業ならではの温かみです。",
+          "romaji": "Kore wa tesagyō narade wa no atatakami desu.",
+          "en": "This warmth is characteristic of work done by hand."
+        },
+        {
+          "jp": "地元の人ならではの視点で、町を案内してくれた。",
+          "romaji": "Jimoto no hito narade wa no shiten de, machi o annai shite kureta.",
+          "en": "They showed me the town from a perspective unique to a local resident."
+        }
+      ],
+      "explanation": "X ならではの Y highlights a distinctive quality or strength that Y owes to X. It commonly conveys appreciation.",
+      "id": "grammar:n1:8",
+      "level": "N1",
+      "pattern": "ならではの",
+      "title": "A quality characteristic of a particular source",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: This warmth is characteristic of work done by hand.",
+          "choices": [
+            "に反する",
+            "ならではの",
+            "を問わない"
+          ],
+          "choices_raw": [
+            "に反する",
+            "ならではの",
+            "を問わない"
+          ],
+          "answer": "ならではの",
+          "answer_raw": "ならではの",
+          "question_jp": "これは手作業（　）温かみです。",
+          "sentence_en": "This warmth is characteristic of work done by hand."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Being a local gives the guide a distinctive way of seeing the town.",
+            "Anyone who has never visited has the same local perspective.",
+            "The guide describes a perspective that local residents cannot have."
+          ],
+          "choices_raw": [
+            "Being a local gives the guide a distinctive way of seeing the town.",
+            "Anyone who has never visited has the same local perspective.",
+            "The guide describes a perspective that local residents cannot have."
+          ],
+          "answer": "Being a local gives the guide a distinctive way of seeing the town.",
+          "answer_raw": "Being a local gives the guide a distinctive way of seeing the town.",
+          "target_jp": "地元の人ならではの視点で、町を案内してくれた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You praise a flavor that only this region's method of curing fish can produce. Which phrase highlights its distinctive character?",
+          "choices": [
+            "ならではの",
+            "と相まって",
+            "に即して"
+          ],
+          "choices_raw": [
+            "ならではの",
+            "と相まって",
+            "に即して"
+          ],
+          "answer": "ならではの",
+          "answer_raw": "ならではの"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "札幌公演を皮切りに、楽団は各地を巡る。",
+          "romaji": "Sapporo kōen o kawakiri ni, gakudan wa kakuchi o meguru.",
+          "en": "Starting with its Sapporo concert, the orchestra will tour other places."
+        },
+        {
+          "jp": "最初の店舗を皮切りに、同じ仕組みが全国へ広がった。",
+          "romaji": "Saisho no tenpo o kawakiri ni, onaji shikumi ga zenkoku e hirogatta.",
+          "en": "Beginning with the first shop, the same system spread nationwide."
+        }
+      ],
+      "explanation": "X を皮切りに presents the first event in a sequence of related events. Unlike a mere beginning, it anticipates what follows.",
+      "id": "grammar:n1:9",
+      "level": "N1",
+      "pattern": "を皮切りに",
+      "title": "The start of a series",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Starting with its Sapporo concert, the orchestra will tour other places.",
+          "choices": [
+            "を最後に",
+            "に限って",
+            "を皮切りに"
+          ],
+          "choices_raw": [
+            "を最後に",
+            "に限って",
+            "を皮切りに"
+          ],
+          "answer": "を皮切りに",
+          "answer_raw": "を皮切りに",
+          "question_jp": "札幌公演（　）、楽団は各地を巡る。",
+          "sentence_en": "Starting with its Sapporo concert, the orchestra will tour other places."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The first shop was excluded when the system spread.",
+            "The first shop was the starting point of a nationwide rollout.",
+            "The system stopped spreading as soon as it reached the first shop."
+          ],
+          "choices_raw": [
+            "The first shop was excluded when the system spread.",
+            "The first shop was the starting point of a nationwide rollout.",
+            "The system stopped spreading as soon as it reached the first shop."
+          ],
+          "answer": "The first shop was the starting point of a nationwide rollout.",
+          "answer_raw": "The first shop was the starting point of a nationwide rollout.",
+          "target_jp": "最初の店舗を皮切りに、同じ仕組みが全国へ広がった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "The debut at a small theater will be followed by performances in six cities. Which expression marks the first show?",
+          "choices": [
+            "と相まって",
+            "を皮切りに",
+            "に至るまで"
+          ],
+          "choices_raw": [
+            "と相まって",
+            "を皮切りに",
+            "に至るまで"
+          ],
+          "answer": "を皮切りに",
+          "answer_raw": "を皮切りに"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "昨年の不作にひきかえ、今年は豊作だった。",
+          "romaji": "Sakunen no fusaku ni hikikae, kotoshi wa hōsaku datta.",
+          "en": "In stark contrast to last year's poor harvest, this year's crop was abundant."
+        },
+        {
+          "jp": "穏やかな兄にひきかえ、弟は気性が激しい。",
+          "romaji": "Odayaka na ani ni hikikae, otōto wa kishō ga hageshii.",
+          "en": "In contrast to his mild older brother, the younger brother has a fiery temper."
+        }
+      ],
+      "explanation": "X にひきかえ Y emphasizes a sharp difference between two comparable things and commonly expresses an evaluation.",
+      "id": "grammar:n1:10",
+      "level": "N1",
+      "pattern": "にひきかえ",
+      "title": "A striking contrast",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: In stark contrast to last year's poor harvest, this year's crop was abundant.",
+          "choices": [
+            "にひきかえ",
+            "に伴い",
+            "に備え"
+          ],
+          "choices_raw": [
+            "にひきかえ",
+            "に伴い",
+            "に備え"
+          ],
+          "answer": "にひきかえ",
+          "answer_raw": "にひきかえ",
+          "question_jp": "昨年の不作（　）、今年は豊作だった。",
+          "sentence_en": "In stark contrast to last year's poor harvest, this year's crop was abundant."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The younger brother is calm in exactly the same way as his brother.",
+            "The younger brother's fiery temperament contrasts with his brother's calm manner.",
+            "The older brother's anger causes his brother to calm down."
+          ],
+          "choices_raw": [
+            "The younger brother is calm in exactly the same way as his brother.",
+            "The younger brother's fiery temperament contrasts with his brother's calm manner.",
+            "The older brother's anger causes his brother to calm down."
+          ],
+          "answer": "The younger brother's fiery temperament contrasts with his brother's calm manner.",
+          "answer_raw": "The younger brother's fiery temperament contrasts with his brother's calm manner.",
+          "target_jp": "穏やかな兄にひきかえ、弟は気性が激しい。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "Two adjacent valleys have unexpectedly different climates. Which expression frames the first valley as a contrasting case?",
+          "choices": [
+            "にひきかえ",
+            "たりとも",
+            "を禁じ得ない"
+          ],
+          "choices_raw": [
+            "にひきかえ",
+            "たりとも",
+            "を禁じ得ない"
+          ],
+          "answer": "にひきかえ",
+          "answer_raw": "にひきかえ"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "その一言は聞く人の心を動かさずにはおかない。",
+          "romaji": "Sono hitokoto wa kiku hito no kokoro o ugokasazu ni wa okanai.",
+          "en": "Those words are bound to move those who hear them."
+        },
+        {
+          "jp": "この変更は現場に混乱を招かずにはおかない。",
+          "romaji": "Kono henkō wa genba ni konran o manekazu ni wa okanai.",
+          "en": "This change is certain to cause confusion on site."
+        }
+      ],
+      "explanation": "The negative stem plus ずにはおかない presents an effect as compelling or inevitable. With する, use せずにはおかない.",
+      "id": "grammar:n1:11",
+      "level": "N1",
+      "pattern": "ずにはおかない",
+      "title": "An inevitable effect on others",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Those words are bound to move those who hear them.",
+          "choices": [
+            "ないかもしれない",
+            "ないはずだ",
+            "ずにはおかない"
+          ],
+          "choices_raw": [
+            "ないかもしれない",
+            "ないはずだ",
+            "ずにはおかない"
+          ],
+          "answer": "ずにはおかない",
+          "answer_raw": "ずにはおかない",
+          "question_jp": "その一言は聞く人の心を動かさ（　）。",
+          "sentence_en": "Those words are bound to move those who hear them."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The change is bound to bring confusion to the workplace.",
+            "The change is certain to prevent confusion.",
+            "The change can occur only after the confusion has already ended."
+          ],
+          "choices_raw": [
+            "The change is bound to bring confusion to the workplace.",
+            "The change is certain to prevent confusion.",
+            "The change can occur only after the confusion has already ended."
+          ],
+          "answer": "The change is bound to bring confusion to the workplace.",
+          "answer_raw": "The change is bound to bring confusion to the workplace.",
+          "target_jp": "この変更は現場に混乱を招かずにはおかない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A documentary is certain to move its viewers deeply. Which ending emphasizes the compelling effect on them?",
+          "choices": [
+            "ずにはおかない",
+            "いかんでは",
+            "までもない"
+          ],
+          "choices_raw": [
+            "ずにはおかない",
+            "いかんでは",
+            "までもない"
+          ],
+          "answer": "ずにはおかない",
+          "answer_raw": "ずにはおかない"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "それは地図で調べるまでもない。すぐ隣だ。",
+          "romaji": "Sore wa chizu de shiraberu made mo nai. Sugu tonari da.",
+          "en": "There is no need to look it up on a map. It is right next door."
+        },
+        {
+          "jp": "結論が明らかなら、もう一度採決するまでもない。",
+          "romaji": "Ketsuron ga akiraka nara, mō ichido saiketsu suru made mo nai.",
+          "en": "If the conclusion is clear, there is no need for another vote."
+        }
+      ],
+      "explanation": "Dictionary-form verb plus までもない says a step is unnecessary, often because the answer is obvious or a simpler action suffices.",
+      "id": "grammar:n1:12",
+      "level": "N1",
+      "pattern": "までもない",
+      "title": "There is no need to go that far",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: There is no need to look it up on a map. It is right next door.",
+          "choices": [
+            "ほかはない",
+            "つもりだ",
+            "までもない"
+          ],
+          "choices_raw": [
+            "ほかはない",
+            "つもりだ",
+            "までもない"
+          ],
+          "answer": "までもない",
+          "answer_raw": "までもない",
+          "question_jp": "それは地図で調べる（　）。すぐ隣だ。",
+          "sentence_en": "There is no need to look it up on a map. It is right next door."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "If the conclusion is obvious, a further vote is unnecessary.",
+            "An obvious result makes a second vote mandatory.",
+            "No conclusion can ever be reached by voting."
+          ],
+          "choices_raw": [
+            "If the conclusion is obvious, a further vote is unnecessary.",
+            "An obvious result makes a second vote mandatory.",
+            "No conclusion can ever be reached by voting."
+          ],
+          "answer": "If the conclusion is obvious, a further vote is unnecessary.",
+          "answer_raw": "If the conclusion is obvious, a further vote is unnecessary.",
+          "target_jp": "結論が明らかなら、もう一度採決するまでもない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A date is already printed on the invitation, so there is no need to phone the host. Which expression indicates the call is unnecessary?",
+          "choices": [
+            "を経て",
+            "いかんでは",
+            "までもない"
+          ],
+          "choices_raw": [
+            "を経て",
+            "いかんでは",
+            "までもない"
+          ],
+          "answer": "までもない",
+          "answer_raw": "までもない"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "先に連絡してくれれば、迎えに行けたものを。",
+          "romaji": "Saki ni renraku shite kurereba, mukae ni iketa mono o.",
+          "en": "If only you had contacted me first, I could have picked you up."
+        },
+        {
+          "jp": "もう一日待てば、安く買えたものを。",
+          "romaji": "Mō ichinichi mateba, yasuku kaeta mono o.",
+          "en": "If only you had waited one more day, you could have bought it cheaply."
+        }
+      ],
+      "explanation": "Sentence-final ものを often leaves a disappointed criticism implicit: a different action would or could have led to a better result.",
+      "id": "grammar:n1:13",
+      "level": "N1",
+      "pattern": "ものを",
+      "title": "Regret about an unrealized alternative",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: If only you had contacted me first, I could have picked you up.",
+          "choices": [
+            "とみられる",
+            "ことにしよう",
+            "ものを"
+          ],
+          "choices_raw": [
+            "とみられる",
+            "ことにしよう",
+            "ものを"
+          ],
+          "answer": "ものを",
+          "answer_raw": "ものを",
+          "question_jp": "先に連絡してくれれば、迎えに行けた（　）。",
+          "sentence_en": "If only you had contacted me first, I could have picked you up."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The speaker is pleased that the purchase was put off until a sale.",
+            "The speaker gives a firm prediction about tomorrow's purchase.",
+            "The speaker regrets that waiting a day would have made a cheaper purchase possible."
+          ],
+          "choices_raw": [
+            "The speaker is pleased that the purchase was put off until a sale.",
+            "The speaker gives a firm prediction about tomorrow's purchase.",
+            "The speaker regrets that waiting a day would have made a cheaper purchase possible."
+          ],
+          "answer": "The speaker regrets that waiting a day would have made a cheaper purchase possible.",
+          "answer_raw": "The speaker regrets that waiting a day would have made a cheaper purchase possible.",
+          "target_jp": "もう一日待てば、安く買えたものを。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "If a friend had asked, you would gladly have lent a spare umbrella. Which sentence ending leaves that regret implicit?",
+          "choices": [
+            "ものを",
+            "を余儀なくされる",
+            "ずにはおかない"
+          ],
+          "choices_raw": [
+            "ものを",
+            "を余儀なくされる",
+            "ずにはおかない"
+          ],
+          "answer": "ものを",
+          "answer_raw": "ものを"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "隣の会話を聞くともなく聞いていた。",
+          "romaji": "Tonari no kaiwa o kiku tomo naku kiite ita.",
+          "en": "I found myself listening to the nearby conversation without meaning to."
+        },
+        {
+          "jp": "窓の外を見るともなく見ていると、鳥が飛んできた。",
+          "romaji": "Mado no soto o miru tomo naku mite iru to, tori ga tonde kita.",
+          "en": "As I gazed idly out the window, a bird flew into view."
+        }
+      ],
+      "explanation": "Repeating a perception verb around ともなく describes an unintentional or absentminded act. This lesson uses 聞くともなく聞く and 見るともなく見る.",
+      "id": "grammar:n1:14",
+      "level": "N1",
+      "pattern": "ともなく",
+      "title": "Without a conscious intention",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: I found myself listening to the nearby conversation without meaning to.",
+          "choices": [
+            "に限って",
+            "ともなく",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "に限って",
+            "ともなく",
+            "に先立って"
+          ],
+          "answer": "ともなく",
+          "answer_raw": "ともなく",
+          "question_jp": "隣の会話を聞く（　）聞いていた。",
+          "sentence_en": "I found myself listening to the nearby conversation without meaning to."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The speaker was deliberately searching for a particular bird.",
+            "The speaker was intentionally avoiding looking out the window.",
+            "The speaker was absentmindedly looking outside when the bird appeared."
+          ],
+          "choices_raw": [
+            "The speaker was deliberately searching for a particular bird.",
+            "The speaker was intentionally avoiding looking out the window.",
+            "The speaker was absentmindedly looking outside when the bird appeared."
+          ],
+          "answer": "The speaker was absentmindedly looking outside when the bird appeared.",
+          "answer_raw": "The speaker was absentmindedly looking outside when the bird appeared.",
+          "target_jp": "窓の外を見るともなく見ていると、鳥が飛んできた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "As you idle in a waiting room, you pick up snippets of the radio without actively listening. Which expression fits the repeated perception verb?",
+          "choices": [
+            "ともなく",
+            "を経て",
+            "を余儀なくされる"
+          ],
+          "choices_raw": [
+            "ともなく",
+            "を経て",
+            "を余儀なくされる"
+          ],
+          "answer": "ともなく",
+          "answer_raw": "ともなく"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "朝の光と相まって、霧が幻想的な景色を作り出した。",
+          "romaji": "Asa no hikari to aimatte, kiri ga gensōteki na keshiki o tsukuridashita.",
+          "en": "Together with the morning light, the mist created a magical scene."
+        },
+        {
+          "jp": "演奏者の熱意が会場の響きと相まって、忘れられない夜になった。",
+          "romaji": "Ensōsha no netsui ga kaijō no hibiki to aimatte, wasurerarenai yoru ni natta.",
+          "en": "The musicians’ enthusiasm combined with the acoustics of the hall to make it an unforgettable evening."
+        }
+      ],
+      "explanation": "X と相まって shows that one factor combines with another to produce a stronger or distinctive overall effect.",
+      "id": "grammar:n1:15",
+      "level": "N1",
+      "pattern": "と相まって",
+      "title": "Two factors reinforcing one another",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Together with the morning light, the mist created a magical scene.",
+          "choices": [
+            "と相まって",
+            "を除いて",
+            "をよそに"
+          ],
+          "choices_raw": [
+            "と相まって",
+            "を除いて",
+            "をよそに"
+          ],
+          "answer": "と相まって",
+          "answer_raw": "と相まって",
+          "question_jp": "朝の光（　）、霧が幻想的な景色を作り出した。",
+          "sentence_en": "Together with the morning light, the mist created a magical scene."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The performers' enthusiasm and the hall's acoustics worked together to enhance the evening.",
+            "The performers succeeded despite the hall's poor acoustics.",
+            "The hall's acoustics had no bearing on the performance."
+          ],
+          "choices_raw": [
+            "The performers' enthusiasm and the hall's acoustics worked together to enhance the evening.",
+            "The performers succeeded despite the hall's poor acoustics.",
+            "The hall's acoustics had no bearing on the performance."
+          ],
+          "answer": "The performers' enthusiasm and the hall's acoustics worked together to enhance the evening.",
+          "answer_raw": "The performers' enthusiasm and the hall's acoustics worked together to enhance the evening.",
+          "target_jp": "演奏者の熱意が会場の響きと相まって、忘れられない夜になった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "The room’s acoustics and a choir’s harmonies enhanced each other. Which expression highlights that their effects combined?",
+          "choices": [
+            "と相まって",
+            "を禁じ得ない",
+            "ならではの"
+          ],
+          "choices_raw": [
+            "と相まって",
+            "を禁じ得ない",
+            "ならではの"
+          ],
+          "answer": "と相まって",
+          "answer_raw": "と相まって"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "突然の閉館を知り、驚きを禁じ得ない。",
+          "romaji": "Totsuzen no heikan o shiri, odoroki o kinjienai.",
+          "en": "I cannot help feeling surprised at the news of the sudden closure."
+        },
+        {
+          "jp": "資料の扱いを見て、疑問を禁じ得なかった。",
+          "romaji": "Shiryō no atsukai o mite, gimon o kinjienakatta.",
+          "en": "Seeing how the records were handled, I could not suppress my doubts."
+        }
+      ],
+      "explanation": "After an emotion noun, を禁じ得ない expresses a spontaneous feeling one cannot suppress; it is formal and often used in writing.",
+      "id": "grammar:n1:16",
+      "level": "N1",
+      "pattern": "を禁じ得ない",
+      "title": "An emotion one cannot suppress",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: I cannot help feeling surprised at the news of the sudden closure.",
+          "choices": [
+            "を装っている",
+            "を隠し通した",
+            "を禁じ得ない"
+          ],
+          "choices_raw": [
+            "を装っている",
+            "を隠し通した",
+            "を禁じ得ない"
+          ],
+          "answer": "を禁じ得ない",
+          "answer_raw": "を禁じ得ない",
+          "question_jp": "突然の閉館を知り、驚き（　）。",
+          "sentence_en": "I cannot help feeling surprised at the news of the sudden closure."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The way the records were handled gave rise to doubts the speaker could not suppress.",
+            "The speaker consciously pretended to have doubts.",
+            "The speaker remained completely free of doubt."
+          ],
+          "choices_raw": [
+            "The way the records were handled gave rise to doubts the speaker could not suppress.",
+            "The speaker consciously pretended to have doubts.",
+            "The speaker remained completely free of doubt."
+          ],
+          "answer": "The way the records were handled gave rise to doubts the speaker could not suppress.",
+          "answer_raw": "The way the records were handled gave rise to doubts the speaker could not suppress.",
+          "target_jp": "資料の扱いを見て、疑問を禁じ得なかった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You are writing a formal response and cannot suppress your concern about a decision. Which expression follows the noun naming the feeling?",
+          "choices": [
+            "を皮切りに",
+            "を禁じ得ない",
+            "たりとも"
+          ],
+          "choices_raw": [
+            "を皮切りに",
+            "を禁じ得ない",
+            "たりとも"
+          ],
+          "answer": "を禁じ得ない",
+          "answer_raw": "を禁じ得ない"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "これは注目するに足る変化だ。",
+          "romaji": "Kore wa chūmoku suru ni taru henka da.",
+          "en": "This is a change worthy of attention."
+        },
+        {
+          "jp": "結論を支えるには、信頼に足る証拠が必要だ。",
+          "romaji": "Ketsuron o sasaeru ni wa, shinrai ni taru shōko ga hitsuyō da.",
+          "en": "Evidence worthy of trust is needed to support the conclusion."
+        }
+      ],
+      "explanation": "After a dictionary-form verb, に足る means something merits the judgment conveyed by that verb. 信頼に足る is also a common noun-based expression.",
+      "id": "grammar:n1:17",
+      "level": "N1",
+      "pattern": "に足る",
+      "title": "Deserving of a judgment",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: This is a change worthy of attention.",
+          "choices": [
+            "に先立つ",
+            "を禁じる",
+            "に足る"
+          ],
+          "choices_raw": [
+            "に先立つ",
+            "を禁じる",
+            "に足る"
+          ],
+          "answer": "に足る",
+          "answer_raw": "に足る",
+          "question_jp": "これは注目する（　）変化だ。",
+          "sentence_en": "This is a change worthy of attention."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Any evidence will do, no matter how unreliable.",
+            "The conclusion must be reached before evidence is considered.",
+            "The evidence must be worthy of trust to support the conclusion."
+          ],
+          "choices_raw": [
+            "Any evidence will do, no matter how unreliable.",
+            "The conclusion must be reached before evidence is considered.",
+            "The evidence must be worthy of trust to support the conclusion."
+          ],
+          "answer": "The evidence must be worthy of trust to support the conclusion.",
+          "answer_raw": "The evidence must be worthy of trust to support the conclusion.",
+          "target_jp": "結論を支えるには、信頼に足る証拠が必要だ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A medical journal needs observations that merit serious consideration. Which phrase conveys that the observations deserve it?",
+          "choices": [
+            "を皮切りに",
+            "に足る",
+            "を余儀なくされる"
+          ],
+          "choices_raw": [
+            "を皮切りに",
+            "に足る",
+            "を余儀なくされる"
+          ],
+          "answer": "に足る",
+          "answer_raw": "に足る"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "畑で転んで、服が泥まみれになった。",
+          "romaji": "Hatake de koronde, fuku ga doromamire ni natta.",
+          "en": "I fell in the field and my clothes got covered in mud."
+        },
+        {
+          "jp": "作業を終えた二人は汗まみれだった。",
+          "romaji": "Sagyō o oeta futari wa asemamire datta.",
+          "en": "The two were drenched in sweat after finishing the work."
+        }
+      ],
+      "explanation": "Attach まみれ to nouns such as 泥 or 汗 to describe an unpleasant substance covering a surface. It is not a general substitute for いっぱい.",
+      "id": "grammar:n1:18",
+      "level": "N1",
+      "pattern": "まみれ",
+      "title": "Covered in an unwanted substance",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: I fell in the field and my clothes got covered in mud.",
+          "choices": [
+            "じみた",
+            "がちな",
+            "まみれ"
+          ],
+          "choices_raw": [
+            "じみた",
+            "がちな",
+            "まみれ"
+          ],
+          "answer": "まみれ",
+          "answer_raw": "まみれ",
+          "question_jp": "畑で転んで、服が泥（　）になった。",
+          "sentence_en": "I fell in the field and my clothes got covered in mud."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "They were working at fixed intervals to avoid sweating.",
+            "They finished without sweating at all.",
+            "After the work, both people were covered in sweat."
+          ],
+          "choices_raw": [
+            "They were working at fixed intervals to avoid sweating.",
+            "They finished without sweating at all.",
+            "After the work, both people were covered in sweat."
+          ],
+          "answer": "After the work, both people were covered in sweat.",
+          "answer_raw": "After the work, both people were covered in sweat.",
+          "target_jp": "作業を終えた二人は汗まみれだった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "After fixing a tractor, the mechanic's hands are covered in oil. Which suffix conveys that physical coating?",
+          "choices": [
+            "ずにはおかない",
+            "まみれ",
+            "ものを"
+          ],
+          "choices_raw": [
+            "ずにはおかない",
+            "まみれ",
+            "ものを"
+          ],
+          "answer": "まみれ",
+          "answer_raw": "まみれ"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "救助隊は一秒たりとも無駄にできない。",
+          "romaji": "Kyūjotai wa ichibyō tari tomo muda ni dekinai.",
+          "en": "The rescue team cannot afford to waste even a single second."
+        },
+        {
+          "jp": "一人たりとも取り残してはならない。",
+          "romaji": "Hitori tari tomo torinokoshite wa naranai.",
+          "en": "Not even one person may be left behind."
+        }
+      ],
+      "explanation": "After a minimal unit, たりとも emphasizes that not even that amount is allowed, lost or overlooked; a negative or restrictive predicate follows.",
+      "id": "grammar:n1:19",
+      "level": "N1",
+      "pattern": "たりとも",
+      "title": "Not even the smallest quantity",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The rescue team cannot afford to waste even a single second.",
+          "choices": [
+            "おきに",
+            "たりとも",
+            "あたり"
+          ],
+          "choices_raw": [
+            "おきに",
+            "たりとも",
+            "あたり"
+          ],
+          "answer": "たりとも",
+          "answer_raw": "たりとも",
+          "question_jp": "救助隊は一秒（　）無駄にできない。",
+          "sentence_en": "The rescue team cannot afford to waste even a single second."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The instruction forbids leaving even a single person behind.",
+            "The instruction permits one person to be left behind.",
+            "One person has been chosen to stay behind voluntarily."
+          ],
+          "choices_raw": [
+            "The instruction forbids leaving even a single person behind.",
+            "The instruction permits one person to be left behind.",
+            "One person has been chosen to stay behind voluntarily."
+          ],
+          "answer": "The instruction forbids leaving even a single person behind.",
+          "answer_raw": "The instruction forbids leaving even a single person behind.",
+          "target_jp": "一人たりとも取り残してはならない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "An editor insists that not even a single character may be omitted. Which expression follows the minimal unit?",
+          "choices": [
+            "に足る",
+            "たりとも",
+            "ならではの"
+          ],
+          "choices_raw": [
+            "に足る",
+            "たりとも",
+            "ならではの"
+          ],
+          "answer": "たりとも",
+          "answer_raw": "たりとも"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "数回の審査を経て、計画が承認された。",
+          "romaji": "Sūkai no shinsa o hete, keikaku ga shōnin sareta.",
+          "en": "The plan was approved after several rounds of review."
+        },
+        {
+          "jp": "長い交渉を経て、両国は協定を結んだ。",
+          "romaji": "Nagai kōshō o hete, ryōkoku wa kyōtei o musunda.",
+          "en": "After lengthy negotiations, the two countries concluded an agreement."
+        }
+      ],
+      "explanation": "Time, procedures or experiences plus を経て mark the intermediate stages traversed before the result, especially in formal narrative.",
+      "id": "grammar:n1:20",
+      "level": "N1",
+      "pattern": "を経て",
+      "title": "Passing through stages before an outcome",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The plan was approved after several rounds of review.",
+          "choices": [
+            "を待たずに",
+            "を経て",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "を待たずに",
+            "を経て",
+            "に先立って"
+          ],
+          "answer": "を経て",
+          "answer_raw": "を経て",
+          "question_jp": "数回の審査（　）、計画が承認された。",
+          "sentence_en": "The plan was approved after several rounds of review."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The agreement was concluded before negotiations started.",
+            "A long period of negotiation preceded the agreement.",
+            "The agreement makes negotiations unnecessary because no talks took place."
+          ],
+          "choices_raw": [
+            "The agreement was concluded before negotiations started.",
+            "A long period of negotiation preceded the agreement.",
+            "The agreement makes negotiations unnecessary because no talks took place."
+          ],
+          "answer": "A long period of negotiation preceded the agreement.",
+          "answer_raw": "A long period of negotiation preceded the agreement.",
+          "target_jp": "長い交渉を経て、両国は協定を結んだ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "After passing through consultation and revision, a proposal is adopted. Which expression introduces those intermediate stages?",
+          "choices": [
+            "を皮切りに",
+            "を経て",
+            "いかんでは"
+          ],
+          "choices_raw": [
+            "を皮切りに",
+            "を経て",
+            "いかんでは"
+          ],
+          "answer": "を経て",
+          "answer_raw": "を経て"
+        }
+      ]
+    }
+  ]
+}

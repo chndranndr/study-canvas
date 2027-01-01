@@ -36,6 +36,14 @@ VERBS = {
 }
 LEGACY = "本 水 猫 犬 車 山 川 学校 先生 学生 友達 今日 明日 昨日 時間 食べる 飲む 行く 来る 見る".split()
 
+# Correcting a displayed reading must not orphan an existing learner's Room
+# records. These opaque IDs identify the five cards, not accepted answers.
+N5_PUBLISHED_IDS = {
+    "四つ": "vocab:n5:四つ|よつ", "六つ": "vocab:n5:六つ|むつ",
+    "八つ": "vocab:n5:八つ|やつ", "伯父": "vocab:n5:伯父|おじさん",
+    "～人": "vocab:n5:～人|～じん",
+}
+
 
 def read(name, level):
     path = DATA / "raw" / f"{name}_{level}.json"
@@ -114,7 +122,12 @@ def vocabulary(level):
                 require(all(re.fullmatch("[ぁ-ゖァ-ヶー]+", v) for v in lex["variants"].get(word, [])), word)
                 require(kind not in {"counter", "expression", "affix"} and
                         re.fullmatch("[ぁ-ゖァ-ヶー]+", kana), word)
-            row = dict(id=f"vocab-{LEGACY.index(word)+1}" if level == "n5" and word in LEGACY else raw["id"],
+            card_id = raw["id"]
+            if level == "n5":
+                card_id = N5_PUBLISHED_IDS.get(word, card_id)
+                if word in LEGACY:
+                    card_id = f"vocab-{LEGACY.index(word)+1}"
+            row = dict(id=card_id,
                        level=level.upper(), word=word, reading=kana, meaning_en=raw["meaning"],
                        pos=pos, inflectionClass=kind, usableInTemplates=eligible,
                        semanticTags=tags.get(word, []), kanaVariants=lex.get("variants", {}).get(word, []))

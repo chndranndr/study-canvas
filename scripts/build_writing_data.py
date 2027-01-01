@@ -14,7 +14,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 ASSETS = ROOT / "android" / "app" / "src" / "main" / "assets" / "content"
-KANJIVG_URL = "https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/{code:05x}.svg"
+# All 80 bundled kanji and 148 kana/small-kana path sequences match r20260714.
+KANJIVG_REV = "d95a97627fd9fe5b2c8d06ca81e38149609c0c1e"
+KANJIVG_URL = f"https://raw.githubusercontent.com/KanjiVG/kanjivg/{KANJIVG_REV}/kanji/{{code:05x}}.svg"
+STROKE_CREDIT = {
+    "stroke_source": "KanjiVG (CC BY-SA 3.0)",
+    "stroke_author": "Ulrich Apel / KanjiVG",
+    "stroke_project": "https://kanjivg.tagaini.net/",
+    "stroke_license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "stroke_revision": KANJIVG_REV,
+}
 
 HIRAGANA_GOJUON = [
     ("a-row", "あ行 (A)", [("あ", "a"), ("い", "i"), ("う", "u"), ("え", "e"), ("お", "o")]),
@@ -292,7 +301,7 @@ def build_kana(stroke_map: dict[str, list[str]]) -> dict:
 
     return {
         "meta": {
-            "stroke_source": "KanjiVG (CC BY-SA 3.0)",
+            **STROKE_CREDIT,
             "viewbox_size": 109,
         },
         "hiragana": hiragana,
@@ -343,7 +352,7 @@ def build_kanji_n5(stroke_map: dict[str, list[str]]) -> dict:
     return {
         "level": "N5",
         "meta": {
-            "stroke_source": "KanjiVG (CC BY-SA 3.0)",
+            **STROKE_CREDIT,
             "viewbox_size": 109,
             "entry_count": len(entries),
         },

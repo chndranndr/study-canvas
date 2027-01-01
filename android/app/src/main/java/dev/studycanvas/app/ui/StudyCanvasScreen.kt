@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
 import dev.studycanvas.app.ink.InkTool
 import androidx.compose.foundation.background
@@ -68,6 +67,7 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.key
@@ -99,7 +99,7 @@ import dev.studycanvas.app.canvas.CanvasElementKind
 import dev.studycanvas.app.canvas.CanvasElementLayout
 import dev.studycanvas.app.canvas.LocalCanvasRepository
 import dev.studycanvas.app.canvas.ViewportState
-import dev.studycanvas.app.canvas.phaseOneFallbackLesson
+import dev.studycanvas.app.canvas.LessonCanvas
 import dev.studycanvas.app.data.AppDatabase
 import dev.studycanvas.app.data.DEFAULT_LEARNER_ID
 import dev.studycanvas.app.data.LearningEvidenceSnapshot
@@ -107,7 +107,19 @@ import dev.studycanvas.app.data.LessonProgressEvidence
 import dev.studycanvas.app.data.RecentLessonEvidence
 import dev.studycanvas.app.data.aggregateLearningEvidence
 import dev.studycanvas.app.grammar.GrammarEntry
-import dev.studycanvas.app.grammar.LocalGrammarContentRepository
+import dev.studycanvas.app.grammar.LevelPack
+import dev.studycanvas.app.grammar.StudyLevels
+import dev.studycanvas.app.grammar.matchesVocabulary
+import dev.studycanvas.app.grammar.matchesWritingGroup
+import dev.studycanvas.app.grammar.matchesChoice
+import dev.studycanvas.app.checker.DeterministicAnswerChecker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import dev.studycanvas.app.data.ExerciseAttemptEntity
+import dev.studycanvas.app.writing.VocabularyReadingPolicy
+import dev.studycanvas.app.writing.ReadingTask
+import dev.studycanvas.app.writing.VocabularyEntry
+import androidx.compose.runtime.saveable.rememberSaveable
 import dev.studycanvas.app.ink.HandwritingSurface
 import dev.studycanvas.app.tutor.ApiKeyStorage
 import dev.studycanvas.app.tutor.selectGenerator
@@ -117,7 +129,6 @@ import dev.studycanvas.app.generator.TemplateSentenceEngine
 import androidx.compose.material3.Switch
 import dev.studycanvas.app.tutor.formatGenerationError
 import dev.studycanvas.app.writing.JsonKanaWritingRepository
-import dev.studycanvas.app.writing.JsonKanjiWritingRepository
 import dev.studycanvas.app.writing.KanaType
 import dev.studycanvas.app.writing.WritingGroup
 import java.util.Locale
@@ -148,7 +159,7 @@ data class AppNavigationState(
 
 private sealed interface EvidenceState {
     data object Loading : EvidenceState
-    data class Ready(val snapshot: LearningEvidenceSnapshot) : EvidenceState
+    data class Ready(val snapshot: LearningEvidenceSnapshot, val writing: LearningEvidenceSnapshot) : EvidenceState
     data object Unavailable : EvidenceState
 }
 
@@ -157,14 +168,45 @@ private const val ExpandedWidthDp = 960
 @Composable
 fun StudyCanvasApp() {
     val context = LocalContext.current
-    val grammarRepository = remember(context) { LocalGrammarContentRepository.fromAssets(context) }
+    val prefs = remember(context) { context.getSharedPreferences("study_library", android.content.Context.MODE_PRIVATE) }
+    var level by rememberSaveable { mutableStateOf(StudyLevels.defaultIfUnknown(prefs.getString("level", null))) }
+    val selectLevel: (String) -> Unit = { next ->
+        if (next in StudyLevels.all && next != level) {
+            level = next
+            prefs.edit().putString("level", next).apply()
+        }
+    }
+    var navigation by remember { mutableStateOf(AppNavigationState()) }
+    var libraryTab by rememberSaveable { mutableStateOf(LibraryTab.GRAMMAR) }
+    var packResult by remember(level) { mutableStateOf<Result<LevelPack>?>(null) }
+    var retry by remember(level) { mutableStateOf(0) }
+    LaunchedEffect(level, retry) {
+        packResult = try {
+            Result.success(withContext(Dispatchers.IO) { LevelPack.load(context, level) })
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) {
+            Log.e("StudyCanvas", "Could not load bundled $level curriculum", e)
+            Result.failure(e)
+        }
+    }
+    val pack = packResult?.getOrNull()
+    if (pack == null) {
+        PageScaffold(Modifier.fillMaxSize().safeDrawingPadding()) {
+            if (packResult == null) Text("Opening $level…") else {
+                Text("The $level pack could not be opened.")
+                TextButton(onClick = { packResult = null; retry++ }) { Text("Retry") }
+                if (level != "N5") TextButton(onClick = { selectLevel("N5") }) { Text("Return to N5") }
+            }
+        }
+        return
+    }
+    val grammarRepository = pack.grammar
     val kanaRepository = remember(context) { JsonKanaWritingRepository.fromAssets(context) }
-    val kanjiRepository = remember(context) { JsonKanjiWritingRepository.fromAssets(context) }
     val allLessons = remember(grammarRepository) { grammarRepository.getLessons() }
     val categories = remember(grammarRepository) { grammarRepository.getCategories() }
     val hiraganaGroups = remember(kanaRepository) { kanaRepository.getWritingGroups(KanaType.HIRAGANA) }
     val katakanaGroups = remember(kanaRepository) { kanaRepository.getWritingGroups(KanaType.KATAKANA) }
-    val kanjiGroups = remember(kanjiRepository) { kanjiRepository.getWritingGroups("N5") }
+    val kanjiGroups = pack.kanjiGroups
     val writingGroupsById = remember(hiraganaGroups, katakanaGroups, kanjiGroups) {
         (hiraganaGroups + katakanaGroups + kanjiGroups).associateBy(WritingGroup::id)
     }
@@ -180,25 +222,27 @@ fun StudyCanvasApp() {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val isExpanded = LocalConfiguration.current.screenWidthDp >= ExpandedWidthDp
 
-    var navigation by remember { mutableStateOf(AppNavigationState()) }
-    var evidenceState by remember { mutableStateOf<EvidenceState>(EvidenceState.Loading) }
+    var evidenceState by remember(level) { mutableStateOf<EvidenceState>(EvidenceState.Loading) }
     var apiKey by remember { mutableStateOf(ApiKeyStorage.getApiKey(context)) }
     var modelName by remember { mutableStateOf(ApiKeyStorage.getModel(context)) }
     var showKeyDialog by remember { mutableStateOf(false) }
     val layoutSaveScope = rememberCoroutineScope()
     var rememberedViewports by remember { mutableStateOf<Map<String, ViewportState>>(emptyMap()) }
 
-    LaunchedEffect(db, allLessons.size, navigation.section) {
+    LaunchedEffect(db, level, navigation.section) {
         evidenceState = runCatching {
             canvasRepository.reconcileCanonicalLessonElements()
-            aggregateLearningEvidence(
-                rows = db.attemptEvidenceDao().getAttemptEvidence(DEFAULT_LEARNER_ID),
+            val rows = db.attemptEvidenceDao().getAttemptEvidence(DEFAULT_LEARNER_ID)
+            val grammarEvidence = aggregateLearningEvidence(
+                rows = rows,
                 totalCanonicalLessons = allLessons.size,
                 canonicalLessonIds = canonicalLessonIds,
                 zoneId = ZoneId.systemDefault(),
             )
+            val writingEvidence = aggregateLearningEvidence(rows, writingGroupsById.size, writingGroupsById.keys, ZoneId.systemDefault())
+            EvidenceState.Ready(grammarEvidence, writingEvidence)
         }.fold(
-            onSuccess = { EvidenceState.Ready(it) },
+            onSuccess = { it },
             onFailure = { EvidenceState.Unavailable },
         )
     }
@@ -230,6 +274,7 @@ fun StudyCanvasApp() {
         when (val page = (currentSection as AppSection.Study).page) {
             is StudyPage.Canvas -> {
                 StudyCanvasScreen(
+                    pack = pack,
                     initialLessonId = page.lessonId,
                     apiKey = apiKey,
                     modelName = modelName,
@@ -293,6 +338,10 @@ fun StudyCanvasApp() {
                     )
                     AppRoute(
                         navigation = navigation,
+                        pack = pack,
+                        onSelectLevel = selectLevel,
+                        libraryTab = libraryTab,
+                        onLibraryTab = { libraryTab = it },
                         allLessons = allLessons,
                         categories = categories,
                         hiraganaGroups = hiraganaGroups,
@@ -343,6 +392,10 @@ fun StudyCanvasApp() {
                         }
                         AppRoute(
                             navigation = navigation,
+                            pack = pack,
+                            onSelectLevel = selectLevel,
+                            libraryTab = libraryTab,
+                            onLibraryTab = { libraryTab = it },
                             allLessons = allLessons,
                             categories = categories,
                             hiraganaGroups = hiraganaGroups,
@@ -387,6 +440,10 @@ fun StudyCanvasApp() {
 @Composable
 private fun AppRoute(
     navigation: AppNavigationState,
+    pack: LevelPack,
+    onSelectLevel: (String) -> Unit,
+    libraryTab: LibraryTab,
+    onLibraryTab: (LibraryTab) -> Unit,
     allLessons: List<GrammarEntry>,
     categories: List<String>,
     hiraganaGroups: List<WritingGroup>,
@@ -402,6 +459,7 @@ private fun AppRoute(
 ) {
     when (val section = navigation.section) {
         AppSection.Home -> HomeScreen(
+            level = pack.level,
             lessons = allLessons,
             evidenceState = evidenceState,
             onContinue = { lessonId -> onNavigate(AppSection.Study(StudyPage.Canvas(lessonId))) },
@@ -410,6 +468,10 @@ private fun AppRoute(
         )
         is AppSection.Study -> when (val page = section.page) {
             StudyPage.Library -> StudyLibraryScreen(
+                pack = pack,
+                onSelectLevel = onSelectLevel,
+                activeTab = libraryTab,
+                onSelectTab = onLibraryTab,
                 lessons = allLessons,
                 categories = categories,
                 hiraganaGroups = hiraganaGroups,
@@ -421,6 +483,7 @@ private fun AppRoute(
                 modifier = modifier,
             )
             is StudyPage.Canvas -> StudyCanvasScreen(
+                pack = pack,
                 initialLessonId = page.lessonId,
                 apiKey = apiKey,
                 modelName = modelName,
@@ -443,6 +506,7 @@ private fun AppRoute(
             }
         }
         AppSection.Progress -> ProgressScreen(
+            level = pack.level,
             lessons = allLessons,
             evidenceState = evidenceState,
             onOpenLibrary = { onNavigate(AppSection.Study(StudyPage.Library)) },
@@ -619,6 +683,7 @@ private fun CompactNavigation(
 
 @Composable
 private fun HomeScreen(
+    level: String,
     lessons: List<GrammarEntry>,
     evidenceState: EvidenceState,
     onContinue: (String) -> Unit,
@@ -633,7 +698,7 @@ private fun HomeScreen(
             eyebrow = "The opening page",
             title = "One stroke at a time.",
             description = "Japanese practice arranged like an atelier. One useful sentence, one patient repetition, one mark you can keep.",
-            mark = "canonical N5",
+            mark = "Focus: $level",
         )
         FantasyPanel(
             modifier = Modifier.fillMaxWidth(),
@@ -684,7 +749,7 @@ private fun HomeScreen(
             EvidenceState.Loading -> EmptyPanel("Reading your local ledger.")
             EvidenceState.Unavailable -> EmptyPanel("Local practice evidence is unavailable right now.")
             is EvidenceState.Ready -> if (evidenceState.snapshot.attemptedExerciseCount == 0) {
-                EmptyPanel("No practice recorded yet. Your first checked answer will appear here.")
+                EmptyPanel("No grammar practice recorded yet. Your first checked quiz or sentence will appear here.")
             } else {
                 EvidenceMetrics(evidenceState.snapshot)
             }
@@ -723,12 +788,17 @@ private fun EvidenceMetrics(snapshot: LearningEvidenceSnapshot) {
 private enum class LibraryTab(val label: String) {
     HIRAGANA("Hiragana"),
     KATAKANA("Katakana"),
-    KANJI("Kanji N5"),
-    GRAMMAR("Grammar N5"),
+    KANJI("Kanji"),
+    GRAMMAR("Grammar"),
+    VOCABULARY("Vocabulary"),
 }
 
 @Composable
 private fun StudyLibraryScreen(
+    pack: LevelPack,
+    onSelectLevel: (String) -> Unit,
+    activeTab: LibraryTab,
+    onSelectTab: (LibraryTab) -> Unit,
     lessons: List<GrammarEntry>,
     categories: List<String>,
     hiraganaGroups: List<WritingGroup>,
@@ -739,15 +809,18 @@ private fun StudyLibraryScreen(
     onSelectWritingGroup: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var activeTab by remember { mutableStateOf(LibraryTab.HIRAGANA) }
-    var selectedCategory by remember { mutableStateOf<String?>(null) }
+    var showLevels by remember { mutableStateOf(false) }
+    var selectedCategory by remember(pack.level) { mutableStateOf<String?>(null) }
     val snapshot = (evidenceState as? EvidenceState.Ready)?.snapshot
 
+    var search by rememberSaveable(pack.level, activeTab) { mutableStateOf("") }
+    var showSearch by rememberSaveable(pack.level, activeTab) { mutableStateOf(false) }
+    val shortWindow = LocalConfiguration.current.screenHeightDp < 580
     val activeWritingGroups = when (activeTab) {
         LibraryTab.HIRAGANA -> hiraganaGroups
         LibraryTab.KATAKANA -> katakanaGroups
         LibraryTab.KANJI -> kanjiGroups
-        LibraryTab.GRAMMAR -> emptyList()
+        LibraryTab.GRAMMAR, LibraryTab.VOCABULARY -> emptyList()
     }
     val activeCategories = when (activeTab) {
         LibraryTab.GRAMMAR -> categories
@@ -757,42 +830,79 @@ private fun StudyLibraryScreen(
     val headerSubtitle = when (activeTab) {
         LibraryTab.HIRAGANA -> "Gojūon, Dakuten, Handakuten, Yōon, dan pasangan mirip — lengkap dengan panduan urutan goresan KanjiVG."
         LibraryTab.KATAKANA -> "Gojūon, Dakuten, Handakuten, Yōon, serta latihan arah goresan untuk シ/ツ/ソ/ン."
-        LibraryTab.KANJI -> "80 Kanji N5 kurasi lengkap dengan urutan goresan KanjiVG, onyomi/kunyomi, dan latihan stylus."
-        LibraryTab.GRAMMAR -> "All 72 canonical N5 lessons remain available from the bundled curriculum. Open any folio to practice its native lesson material."
+        LibraryTab.KANJI -> "Stroke-order practice for the kanji included in this level."
+        LibraryTab.GRAMMAR -> "Open a lesson for examples and offline quizzes. This is a study selection, not an exhaustive JLPT syllabus."
+        LibraryTab.VOCABULARY -> "Try recalling each word, then reveal its reading and meaning."
     }
     val headerMark = when (activeTab) {
         LibraryTab.HIRAGANA -> "${hiraganaGroups.size} sets"
         LibraryTab.KATAKANA -> "${katakanaGroups.size} sets"
         LibraryTab.KANJI -> "${kanjiGroups.sumOf { it.characters.size }} kanji"
         LibraryTab.GRAMMAR -> "${lessons.size} lessons"
+        LibraryTab.VOCABULARY -> "${pack.vocabulary.size} words"
     }
 
     PageScaffold(modifier, scrollable = false) {
-        PageHeader(
+        if (shortWindow) {
+            Text("${activeTab.label} · $headerMark", style = FantasyTheme.typography.labelMedium)
+        } else PageHeader(
             eyebrow = "Study · ${activeTab.label.lowercase()}",
             title = when (activeTab) {
                 LibraryTab.GRAMMAR -> "Choose a grammar folio."
+                LibraryTab.VOCABULARY -> "Review vocabulary."
                 else -> "Practice ${activeTab.label} writing."
             },
             description = headerSubtitle,
             mark = headerMark,
         )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(LibraryTab.entries) { tab ->
-                FilterChip(
-                    selected = activeTab == tab,
-                    onClick = {
-                        activeTab = tab
-                        selectedCategory = null
-                    },
-                    label = { Text(tab.label) },
-                    shape = FantasyTheme.shapes.control,
-                    modifier = Modifier.height(FantasyTheme.dimensions.target),
-                )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box {
+                OutlinedButton(onClick = { showLevels = true }) { Text("JLPT ${pack.level} ▾") }
+                DropdownMenu(expanded = showLevels, onDismissRequest = { showLevels = false }) {
+                    StudyLevels.all.forEach { candidate ->
+                        DropdownMenuItem(text = { Text(candidate) }, onClick = {
+                            showLevels = false
+                            onSelectLevel(candidate)
+                            selectedCategory = null
+                            // Kana is shared across levels; show this level's lessons after changing focus.
+                            if (activeTab in listOf(LibraryTab.HIRAGANA, LibraryTab.KATAKANA)) onSelectTab(LibraryTab.GRAMMAR)
+                        })
+                    }
+                }
+            }
+            LazyRow(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(listOf(LibraryTab.GRAMMAR, LibraryTab.VOCABULARY, LibraryTab.KANJI, LibraryTab.HIRAGANA, LibraryTab.KATAKANA)) { tab ->
+                    FilterChip(
+                        selected = activeTab == tab,
+                        onClick = {
+                            onSelectTab(tab)
+                            selectedCategory = null
+                        },
+                        label = { Text(tab.label) },
+                        shape = FantasyTheme.shapes.control,
+                        modifier = Modifier.height(FantasyTheme.dimensions.target),
+                    )
+                }
+            }
+            if (activeTab in listOf(LibraryTab.GRAMMAR, LibraryTab.KANJI, LibraryTab.VOCABULARY)) {
+                TextButton(onClick = {
+                    showSearch = !showSearch
+                    if (!showSearch) search = ""
+                }) { Text(if (showSearch) "Close search" else "Search") }
             }
         }
+        if (showSearch) {
+            OutlinedTextField(
+                value = search, onValueChange = { search = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                label = { Text(when (activeTab) {
+                    LibraryTab.KANJI -> "Find a character, reading or meaning"
+                    LibraryTab.VOCABULARY -> "Find a word, reading or meaning"
+                    else -> "Find a lesson or pattern"
+                }) },
+            )
+        }
         Spacer(Modifier.height(8.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if ((!shortWindow || !showSearch) && activeCategories.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FilterChip(
                     selected = selectedCategory == null,
@@ -813,10 +923,16 @@ private fun StudyLibraryScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
-        if (activeTab == LibraryTab.GRAMMAR) {
-            val filteredLessons = if (selectedCategory == null) lessons else lessons.filter { it.category == selectedCategory }
-            if (lessons.isEmpty()) {
-                EmptyPanel("No canonical lessons are available.")
+        if (activeTab == LibraryTab.VOCABULARY) {
+            val matches = remember(pack, search) { pack.vocabulary.filter { word -> matchesVocabulary(word, search) } }
+            VocabularyReview(matches, pack.level, search, Modifier.weight(1f))
+        } else if (activeTab == LibraryTab.GRAMMAR) {
+            val filteredLessons = remember(lessons, selectedCategory, search) {
+                lessons.filter { lesson -> (selectedCategory == null || lesson.category == selectedCategory) &&
+                    listOf(lesson.title, lesson.pattern, lesson.category).any { it.contains(search.trim(), ignoreCase = true) } }
+            }
+            if (filteredLessons.isEmpty()) {
+                EmptyPanel(if (lessons.isEmpty()) "No grammar bundled for ${pack.level}." else "No matching lessons.")
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(minSize = 260.dp),
@@ -837,13 +953,12 @@ private fun StudyLibraryScreen(
                 }
             }
         } else {
-            val filteredGroups = if (selectedCategory == null) {
-                activeWritingGroups
-            } else {
-                activeWritingGroups.filter { it.categoryLabel == selectedCategory }
+            val filteredGroups = remember(activeWritingGroups, selectedCategory, search) {
+                activeWritingGroups.filter { group -> (selectedCategory == null || group.categoryLabel == selectedCategory) &&
+                    matchesWritingGroup(group, search) }
             }
             if (filteredGroups.isEmpty()) {
-                EmptyPanel("No writing sets available.")
+                EmptyPanel(if (activeWritingGroups.isEmpty()) "No writing sets bundled for ${pack.level} yet." else "No matching writing sets.")
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(minSize = 260.dp),
@@ -857,12 +972,72 @@ private fun StudyLibraryScreen(
                     items(filteredGroups, key = { it.id }) { group ->
                         WritingGroupLibraryItem(
                             group = group,
-                            progress = snapshot?.lessonProgress?.get(group.id),
+                            progress = (evidenceState as? EvidenceState.Ready)?.writing?.lessonProgress?.get(group.id),
                             onClick = { onSelectWritingGroup(group.id) },
                         )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun VocabularyReview(words: List<VocabularyEntry>, level: String, search: String, modifier: Modifier = Modifier) {
+    if (words.isEmpty()) {
+        EmptyPanel(if (search.isBlank()) "No vocabulary bundled for $level yet." else "No matching words.")
+        return
+    }
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("study_library", android.content.Context.MODE_PRIVATE) }
+    var index by rememberSaveable(level, search) {
+        val bookmark = prefs.getString("vocab_$level", null)
+        mutableStateOf(if (search.isBlank() && bookmark != null) words.indexOfFirst { it.id == bookmark }.coerceAtLeast(0) else 0)
+    }
+    fun go(i: Int) {
+        index = i
+        if (search.isBlank()) prefs.edit().putString("vocab_$level", words[i].id).apply()
+    }
+    val safeIndex = index.coerceIn(words.indices)
+    val word = words[safeIndex]
+    var revealed by rememberSaveable(level, word.id) { mutableStateOf(false) }
+    var reading by rememberSaveable(level, word.id) { mutableStateOf("") }
+    var checked by rememberSaveable(level, word.id) { mutableStateOf<Boolean?>(null) }
+    val checker = remember { DeterministicAnswerChecker() }
+    var policy by remember(context) { mutableStateOf<VocabularyReadingPolicy?>(null) }
+    LaunchedEffect(context) {
+        try { policy = withContext(Dispatchers.IO) { VocabularyReadingPolicy.fromBundled(context) } }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { Log.w("StudyCanvas", "Vocabulary index unavailable; using ungraded recall", e) }
+    }
+    val task = policy?.task(word)
+    Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        FantasyPanel(modifier = Modifier.fillMaxWidth()) {
+            Text("$level · Word ${safeIndex + 1} of ${words.size}", style = FantasyTheme.typography.labelMedium)
+            Text(word.word, style = FantasyTheme.typography.headlineMedium)
+            when (task) {
+                is ReadingTask.Check -> {
+                    Text("Meaning: ${task.sense}", style = FantasyTheme.typography.bodyLarge)
+                    OutlinedTextField(value = reading, onValueChange = { reading = it; checked = null },
+                        label = { Text("Kana reading for this meaning") }, singleLine = true)
+                    TextButton(enabled = reading.isNotBlank(), onClick = {
+                        checked = checker.check(listOf(reading), task.readings).correct
+                    }) { Text("Check reading") }
+                    checked?.let { Text(if (it) "Correct reading." else "Not a listed reading for this meaning. Try again or reveal.") }
+                }
+                is ReadingTask.Recall -> Text(if (task.kanaSpelling) "Recall the meaning, then reveal (ungraded)."
+                    else "This spelling has several readings or meanings. Recall one, then reveal this entry (ungraded).")
+                null -> Text("Recall a reading and meaning, then reveal (ungraded).")
+            }
+            if (revealed) {
+                Text(((task as? ReadingTask.Check)?.readings ?: (listOf(word.reading) + word.kanaVariants).distinct()).joinToString(" · "), style = FantasyTheme.typography.titleMedium)
+                Text(word.meaningEn, style = FantasyTheme.typography.bodyLarge)
+            }
+            TextButton(onClick = { revealed = !revealed }) { Text(if (revealed) "Hide answer" else "Show reading and meaning") }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(enabled = safeIndex > 0, onClick = { go(safeIndex - 1) }) { Text("Previous") }
+            OutlinedButton(enabled = safeIndex + 1 < words.size, onClick = { go(safeIndex + 1) }) { Text("Next word") }
         }
     }
 }
@@ -947,7 +1122,7 @@ private fun LessonLibraryItem(
                 verticalAlignment = Alignment.Top,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Lesson ${lesson.id}", style = FantasyTheme.typography.labelSmall, color = FantasyTheme.colors.wine)
+                    Text("${lesson.level} · Lesson ${lesson.id.substringAfterLast(':')}", style = FantasyTheme.typography.labelSmall, color = FantasyTheme.colors.wine)
                     Text(
                         lesson.title,
                         modifier = Modifier.padding(top = 6.dp),
@@ -981,6 +1156,7 @@ private fun LessonLibraryItem(
 
 @Composable
 private fun ProgressScreen(
+    level: String,
     lessons: List<GrammarEntry>,
     evidenceState: EvidenceState,
     onOpenLibrary: () -> Unit,
@@ -991,16 +1167,22 @@ private fun ProgressScreen(
             eyebrow = "Progress · the ledger",
             title = "Your constellation is forming.",
             description = "Progress is derived from the latest recorded attempt for each exercise. Nothing is counted before it exists in local Room evidence.",
-            mark = "${lessons.size} canonical lessons",
+            mark = "$level · ${lessons.size} lessons",
         )
         when (evidenceState) {
             EvidenceState.Loading -> EmptyPanel("Reading your local ledger.")
             EvidenceState.Unavailable -> EmptyPanel("Local practice evidence is unavailable right now.")
             is EvidenceState.Ready -> {
                 val snapshot = evidenceState.snapshot
+                val writing = evidenceState.writing
+                if (writing.attemptedExerciseCount > 0) {
+                    Text("Writing · $level kanji and shared kana", style = FantasyTheme.typography.labelMedium)
+                    Text("${writing.completedExerciseCount} of ${writing.attemptedExerciseCount} checked activities correct · ${writing.attemptedLessonCount} sets practised")
+                    Spacer(Modifier.height(8.dp))
+                }
                 if (snapshot.attemptedExerciseCount == 0) {
                     EmptyPanel(
-                        message = "No progress recorded yet. Open a lesson and check a handwritten answer to begin.",
+                        message = "No grammar practice recorded yet. Open a lesson and answer a quiz to begin.",
                         actionLabel = "Open library",
                         onAction = onOpenLibrary,
                     )
@@ -1015,7 +1197,7 @@ private fun ProgressScreen(
                             verticalAlignment = Alignment.Bottom,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Canonical N5 path", style = FantasyTheme.typography.labelSmall, color = FantasyTheme.colors.wine)
+                                Text("$level lessons", style = FantasyTheme.typography.labelSmall, color = FantasyTheme.colors.wine)
                                 Text(
                                     "${snapshot.attemptedLessonCount} of ${snapshot.totalCanonicalLessons} lessons practiced",
                                     modifier = Modifier.padding(top = 8.dp),
@@ -1085,7 +1267,7 @@ private fun SettingsScreen(
         PageHeader(
             eyebrow = "Settings",
             title = "Practice generation",
-            description = "New lessons start with ten offline exercises. Choose how to regenerate them from the canvas menu.",
+            description = "N5 supports generating ten sentence exercises. Higher levels use their bundled curated quizzes offline.",
             mark = "N5",
         )
         FantasyPanel(modifier = Modifier.fillMaxWidth()) {
@@ -1130,12 +1312,14 @@ private fun SettingsScreen(
         FantasyPanel(modifier = Modifier.fillMaxWidth()) {
             Text("Local-first", style = FantasyTheme.typography.titleLarge, color = FantasyTheme.colors.wine)
             Text(
-                "Lesson material, handwriting, attempts, and generated snapshots remain on this tablet. Answers are always checked locally.",
+                "Practice stays on this device. If you opt into Gemini, the selected N5 lesson is sent for generation. Answers are always checked locally.",
                 modifier = Modifier.padding(top = 8.dp),
                 style = FantasyTheme.typography.bodyMedium,
                 color = FantasyTheme.colors.inkSoft,
             )
         }
+        KanjiSourceCredits()
+        VocabularySourceCredits()
     }
 }
 
@@ -1294,6 +1478,7 @@ private suspend fun PointerInputScope.detectTouchTransformGestures(
 
 @Composable
 fun StudyCanvasScreen(
+    pack: LevelPack,
     initialLessonId: String,
     apiKey: String,
     modelName: String,
@@ -1305,7 +1490,7 @@ fun StudyCanvasScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val grammarRepository = remember(context) { LocalGrammarContentRepository.fromAssets(context) }
+    val grammarRepository = pack.grammar
     val allLessons = remember(grammarRepository) { grammarRepository.getLessons() }
     val categories = remember(grammarRepository) { listOf("All") + grammarRepository.getCategories() }
     var selectedCategory by remember { mutableStateOf("All") }
@@ -1330,7 +1515,8 @@ fun StudyCanvasScreen(
     suspend fun offlineGenerator() = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         localGenerator.value
     }
-    var lesson by remember { mutableStateOf(phaseOneFallbackLesson()) }
+    var lessonState by remember(selectedLessonId) { mutableStateOf<LessonCanvas?>(null) }
+    var loadAttempt by remember(selectedLessonId) { mutableIntStateOf(0) }
     var viewport by remember(initialLessonId) { mutableStateOf(initialViewport ?: ViewportState()) }
     var lessonViewports by remember(initialLessonId) {
         mutableStateOf<Map<String, ViewportState>>(
@@ -1339,8 +1525,7 @@ fun StudyCanvasScreen(
     }
     var selectedElementId by remember { mutableStateOf<String?>(null) }
     var draggingElementId by remember { mutableStateOf<String?>(null) }
-    var syncState by remember { mutableStateOf(SyncState.LOADING) }
-    val book = remember(lesson.id) { Notebook() }
+    var syncState by remember(selectedLessonId) { mutableStateOf(SyncState.LOADING) }
     fun homeViewport() = ViewportState(
         scale = (configuration.screenWidthDp / 1920f).coerceIn(0.5f, 1.1f),
         translationPx = Offset(0f, 62f * density),
@@ -1351,14 +1536,14 @@ fun StudyCanvasScreen(
         onViewportChanged?.invoke(lessonId, next)
     }
 
-    LaunchedEffect(selectedLessonId) {
+    LaunchedEffect(selectedLessonId, loadAttempt) {
         selectedElementId = null
         draggingElementId = null
         syncState = SyncState.LOADING
         try {
             val existing = repository.loadLesson(selectedLessonId)
             val loaded = if (existing.elements.none { it.kind == CanvasElementKind.EXERCISE } &&
-                allLessons.any { it.id == selectedLessonId && it.examples.isNotEmpty() }
+                pack.level == "N5" && allLessons.any { it.id == selectedLessonId && it.examples.isNotEmpty() }
             ) {
                 repository.generateAndSaveLesson(selectedLessonId, offlineGenerator())
                     .getOrElse { error ->
@@ -1367,7 +1552,8 @@ fun StudyCanvasScreen(
                         existing
                     }
             } else existing
-            lesson = loaded
+            require(loaded.id == selectedLessonId) { "Unexpected lesson loaded" }
+            lessonState = loaded
             syncState = SyncState.SAVED
             val savedViewport = lessonViewports[selectedLessonId]
             if (savedViewport != null) {
@@ -1377,28 +1563,42 @@ fun StudyCanvasScreen(
             }
         } catch (error: kotlinx.coroutines.CancellationException) {
             throw error
-        } catch (_: Throwable) {
+        } catch (e: Exception) {
+            Log.e("StudyCanvas", "Could not open selected lesson", e)
+            lessonState = null
             syncState = SyncState.OFFLINE
         }
     }
 
+    val lesson = lessonState
+    if (lesson == null || lesson.id != selectedLessonId) {
+        Column(modifier.safeDrawingPadding().padding(20.dp)) {
+            Text(if (syncState == SyncState.OFFLINE) "Could not open this lesson." else "Opening lesson…")
+            if (syncState == SyncState.OFFLINE) TextButton(onClick = { syncState = SyncState.LOADING; loadAttempt++ }) { Text("Retry") }
+            TextButton(onClick = onBackToLibrary) { Text("Back to library") }
+        }
+        return
+    }
+    val book = remember(lesson.id) { Notebook() }
     fun moveElement(elementId: String, deltaPx: Offset) {
+        val current = lessonState?.takeIf { it.id == selectedLessonId } ?: return
         val deltaWorld = viewport.screenDeltaToWorld(deltaPx, density)
-        lesson = lesson.copy(
-            elements = lesson.elements.map { element ->
+        lessonState = current.copy(
+            elements = current.elements.map { element ->
                 if (element.id == elementId && element.movable) element.copy(position = element.position + deltaWorld) else element
             },
         )
     }
 
     fun persistElement(elementId: String) {
-        val element = lesson.elements.firstOrNull { it.id == elementId } ?: return
+        val current = lessonState?.takeIf { it.id == selectedLessonId } ?: return
+        val element = current.elements.firstOrNull { it.id == elementId } ?: return
         if (!element.movable) return
         syncState = SyncState.SAVING
         persistenceScope.launch {
             runCatching {
                 repository.saveLayout(
-                    lessonId = lesson.id,
+                    lessonId = current.id,
                     layouts = listOf(CanvasElementLayout(element.id, element.position)),
                 )
             }.onSuccess {
@@ -1480,6 +1680,7 @@ fun StudyCanvasScreen(
             book = book,
             currentLessonId = selectedLessonId,
             currentLessonTitle = lesson.title,
+            level = pack.level,
             allLessons = allLessons,
             categories = categories,
             selectedCategory = selectedCategory,
@@ -1515,7 +1716,7 @@ fun StudyCanvasScreen(
                     repository.generateAndSaveLesson(generatingLessonId, lessonGenerator)
                         .onSuccess {
                             if (selectedLessonId == generatingLessonId) {
-                                lesson = it
+                                lessonState = it
                                 selectedElementId = null
                                 draggingElementId = null
                                 syncState = SyncState.SAVED
@@ -1578,7 +1779,7 @@ private fun CanvasElementView(
     } else Modifier
     when (element.kind) {
         CanvasElementKind.LESSON_TEXT -> LessonMaterialCard(element, selected, onSelect, baseModifier.then(dragModifier))
-        CanvasElementKind.CURATED_QUIZ -> CuratedQuizCard(element, selected, onSelect, baseModifier)
+        CanvasElementKind.CURATED_QUIZ -> CuratedQuizCard(element, selected, onSelect, persistenceScope, baseModifier)
         CanvasElementKind.EXERCISE -> ExerciseCard(lessonId, book, element, selected, viewportScale, persistenceScope, onSelect, baseModifier)
     }
 }
@@ -1659,12 +1860,29 @@ private fun CuratedQuizCard(
     element: CanvasElement,
     selected: Boolean,
     onSelect: () -> Unit,
+    persistenceScope: CoroutineScope,
     modifier: Modifier = Modifier,
 ) {
     val content = element.content as CanvasElementContent.CuratedQuiz
     val quiz = content.quiz
     var selectedChoice by remember(quiz.id, element.id) { mutableStateOf<String?>(null) }
     var isCorrect by remember(quiz.id, element.id) { mutableStateOf<Boolean?>(null) }
+    val context = LocalContext.current
+    val database = remember(context) { AppDatabase.getInstance(context) }
+    var saving by remember(element.id) { mutableStateOf(false) }
+    var ready by remember(element.id) { mutableStateOf(false) }
+    LaunchedEffect(element.id) {
+        try {
+            database.attemptEvidenceDao().getLatestAttempt(DEFAULT_LEARNER_ID, content.lessonId, element.id)?.let {
+                if (it.recognizedText in quiz.choices) {
+                    selectedChoice = it.recognizedText
+                    isCorrect = quiz.matchesChoice(it.recognizedText)
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { Log.w("StudyCanvas", "Could not restore quiz answer", e) }
+        finally { ready = true }
+    }
     Box(modifier.width(element.size.width.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -1684,8 +1902,8 @@ private fun CuratedQuizCard(
             quiz.targetJp?.let {
                 Spacer(Modifier.height(6.dp))
                 Text(it, style = FantasyTheme.typography.titleMedium, color = FantasyTheme.colors.wine)
-                quiz.sentenceEn?.let { sentence -> Text(sentence, style = FantasyTheme.typography.bodySmall, color = FantasyTheme.colors.inkSoft) }
             }
+            quiz.sentenceEn?.let { sentence -> Text(sentence, style = FantasyTheme.typography.bodySmall, color = FantasyTheme.colors.inkSoft) }
             quiz.hintEn?.let {
                 Spacer(Modifier.height(4.dp))
                 Text("Hint: $it", style = FantasyTheme.typography.bodySmall, color = FantasyTheme.colors.inkSoft)
@@ -1697,14 +1915,26 @@ private fun CuratedQuizCard(
                     FilterChip(
                         selected = isThisSelected,
                         onClick = {
-                            selectedChoice = choice
-                            val strippedChoice = dev.studycanvas.app.grammar.FuriganaUtils.stripFurigana(choice).trim()
-                            val strippedAnswer = dev.studycanvas.app.grammar.FuriganaUtils.stripFurigana(quiz.answer).trim()
-                            isCorrect = choice.trim() == quiz.answerRaw.trim() ||
-                                strippedChoice == quiz.answerRaw.trim() ||
-                                choice.trim() == quiz.answer.trim() ||
-                                strippedChoice == strippedAnswer
+                            if (!saving && ready) {
+                                saving = true
+                                val correct = quiz.matchesChoice(choice)
+                                persistenceScope.launch {
+                                    try {
+                                        database.attemptDao().insertAttempt(ExerciseAttemptEntity(
+                                            id = java.util.UUID.randomUUID().toString(), lessonId = content.lessonId,
+                                            exerciseElementId = element.id, recognizedText = choice, correct = correct,
+                                            matchedAcceptedAnswer = if (correct) quiz.answer else null,
+                                        ))
+                                        selectedChoice = choice
+                                        isCorrect = correct
+                                    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                                    catch (e: Exception) {
+                                        Toast.makeText(context, "Could not save quiz answer. Try again.", Toast.LENGTH_SHORT).show()
+                                    } finally { saving = false }
+                                }
+                            }
                         },
+                        enabled = ready && !saving,
                         label = { Text(choice, color = if (isThisSelected) FantasyTheme.colors.wine else FantasyTheme.colors.ink) },
                         shape = FantasyTheme.shapes.control,
                         modifier = Modifier.heightIn(min = FantasyTheme.dimensions.target),
@@ -1728,6 +1958,7 @@ private fun CanvasStatusOverlay(
     book: Notebook,
     currentLessonId: String,
     currentLessonTitle: String,
+    level: String,
     allLessons: List<GrammarEntry>,
     categories: List<String>,
     selectedCategory: String,
@@ -1758,7 +1989,7 @@ private fun CanvasStatusOverlay(
                 IconButton(onClick = onBackToLibrary) { GlyphIcon(Glyph.Back, "Library") }
                 Row(Modifier.weight(1f).clickable(onClick = onToggleLessonPicker).padding(vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text("N5   /   $currentLessonTitle", fontSize = 19.sp, maxLines = 1,
+                    Text("$level   /   $currentLessonTitle", fontSize = 19.sp, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     GlyphIcon(Glyph.Down, "Lessons")
                 }
@@ -1776,7 +2007,7 @@ private fun CanvasStatusOverlay(
                             text = { Text("Jump to quiz") },
                             onClick = { menu = false; onJumpToQuiz() },
                         )
-                        DropdownMenuItem(text = { Text(if (useGemini) "Generate 10 with Gemini" else "Generate 10 offline") }, enabled = syncState == SyncState.SAVED || syncState == SyncState.OFFLINE,
+                        if (level == "N5") DropdownMenuItem(text = { Text(if (useGemini) "Generate 10 with Gemini" else "Generate 10 offline") }, enabled = syncState == SyncState.SAVED || syncState == SyncState.OFFLINE,
                             onClick = { menu = false; onRegenerate() })
                         DropdownMenuItem(text = { Text(if (apiKey.isBlank()) "AI settings" else modelName) },
                             onClick = { menu = false; onOpenKeyDialog() })
@@ -1805,7 +2036,7 @@ private fun CanvasStatusOverlay(
                         FilterChip(
                             selected = entry.id == currentLessonId,
                             onClick = { onSelectLesson(entry.id) },
-                            label = { Text("${entry.id}. ${entry.title}") },
+                            label = { Text("${entry.level} · ${entry.title}") },
                             shape = FantasyTheme.shapes.control,
                             modifier = Modifier.height(FantasyTheme.dimensions.target),
                         )

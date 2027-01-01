@@ -1,0 +1,11 @@
+STUDY CANVAS · KANJI WRITING SOURCES
+
+Diagrams. The ordered stroke paths come from KanjiVG, © Ulrich Apel and contributors: https://kanjivg.tagaini.net/ — CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). We extracted the primary SVG path coordinates in stroke order into JSON; no alternative glyphs were substituted. The path data remain under CC BY-SA 3.0.
+
+Readings, English meanings and stroke-count comparisons. The N4–N1 writing packs use data from the KANJIDIC project of James William Breen and the Electronic Dictionary Research and Development Group (EDRDG): https://www.edrdg.org/wiki/index.php/KANJIDIC_Project. Dictionary data and adapted fields are licensed CC BY-SA 4.0: https://www.edrdg.org/edrdg/licence.html and https://creativecommons.org/licenses/by-sa/4.0/. We display on-readings in katakana, retain dictionary markings in kun-readings, and join multiple meanings. A dot separates the okurigana from the part written with the kanji, e.g. 書 → か.く (書く); a hyphen indicates a bound reading. Not every kanji has both types of reading.
+
+Course levels. The approximate N4–N1 assignments use Jonathan Waller's free JLPT study lists (Tanos), Creative Commons Attribution: https://www.tanos.co.uk/jlpt/ and https://www.tanos.co.uk/jlpt/sharing/. These are study groupings, not official test specifications.
+
+Conversion. Non-WaniKani dictionary and level fields were selected from David Gouveia's kanji-data JSON conversion, © 2019 David Gouveia (MIT for software): https://github.com/davidluzgouveia/kanji-data. Entries are reordered by dictionary frequency for study. The JSON conversion is not a translation validator. Neither the contributors nor JLPT administrators endorse this application.
+
+The third-party components listed here remain available under their respective licences, without the repository's separate MITNC restrictions. Copies of the CC BY-SA 3.0, CC BY-SA 4.0 and MIT legal texts are bundled alongside this notice.

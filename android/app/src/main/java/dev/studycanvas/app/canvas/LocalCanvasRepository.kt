@@ -121,6 +121,7 @@ class LocalCanvasRepository(
                 val grammar = grammarRepository?.getLesson(grammarId)
                     ?: throw IllegalArgumentException("Grammar entry '$grammarId' not found")
 
+                require(grammar.level == "N5") { "${grammar.level} uses the bundled curated quizzes instead of N5 templates" }
                 val previous = generatedLessonDao?.getGeneratedLesson(grammarId)
                 val ordinal = if (previous?.generatorVersion == CURRENT_GENERATOR_VERSION) {
                     JSONArray(previous.exercisesJson).getJSONObject(0).getLong("generationOrdinal") + 1L

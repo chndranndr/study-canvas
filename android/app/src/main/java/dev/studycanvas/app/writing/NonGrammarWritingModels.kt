@@ -46,6 +46,7 @@ data class VocabularyEntry(
     val reading: String,
     val meaningEn: String,
     val level: String = "N5",
+    val kanaVariants: List<String> = emptyList(),
 )
 
 data class KanjiEntry(
