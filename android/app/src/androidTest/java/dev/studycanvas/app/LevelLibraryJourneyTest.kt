@@ -17,16 +17,29 @@ class LevelLibraryJourneyTest {
         ui.waitUntil(20_000) { ui.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty() }
     }
 
-    private fun library() {
-        awaitText("Study")
-        ui.onNodeWithText("Study").performClick()
+    // The closed drawer is still present in the semantics tree. Click the unique
+    // visible and enabled control, not whichever matching node comes first.
+    private fun visibleNodes(matcher: SemanticsMatcher): List<SemanticsNodeInteraction> =
+        ui.onAllNodes(matcher).fetchSemanticsNodes().map { node ->
+            ui.onNode(matcher and SemanticsMatcher("node ${node.id}") { it.id == node.id })
+        }.filter { it.isDisplayed() }
+
+    private fun visible(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        ui.waitUntil(20_000) { visibleNodes(matcher).size == 1 }
+        return visibleNodes(matcher).single().assertIsDisplayed()
     }
 
+    private fun clickText(value: String) =
+        visible(hasText(value) and hasClickAction() and isEnabled()).performClick()
+
+    private fun clickDescription(value: String) =
+        visible(hasContentDescription(value) and hasClickAction() and isEnabled()).performClick()
+
+    private fun library() { clickText("Study") }
+
     private fun select(level: String) {
-        val selector = hasText("JLPT ", substring = true) and hasClickAction()
-        ui.waitUntil(20_000) { ui.onAllNodes(selector).fetchSemanticsNodes().isNotEmpty() }
-        ui.onNode(selector).performClick()
-        ui.onNodeWithText(level).performClick()
+        visible(hasText("JLPT ", substring = true) and hasClickAction() and isEnabled()).performClick()
+        clickText(level)
         awaitText("JLPT $level ▾")
     }
 
@@ -40,27 +53,29 @@ class LevelLibraryJourneyTest {
         }
         val entry = LevelPack.load(ui.activity, "N1").grammar.getLessons().first()
         val quiz = entry.quiz.first()
-        ui.onNodeWithText(entry.title).performClick()
+        clickText(entry.title)
         awaitText("N1   /   ${entry.title}")
-        ui.onNodeWithContentDescription("More").performClick()
+        clickDescription("More")
         ui.onNodeWithText("Generate 10 offline").assertDoesNotExist()
-        ui.onNodeWithText("Jump to quiz").performClick()
+        clickText("Jump to quiz")
         val answer = hasText(quiz.answer) and hasClickAction() and isEnabled()
-        ui.waitUntil(20_000) { ui.onAllNodes(answer).fetchSemanticsNodes().isNotEmpty() }
-        ui.onAllNodes(answer)[0].performClick()
+        visible(answer).performClick()
         awaitText("Correct. ${quiz.answerRaw}")
-        ui.onNodeWithContentDescription("Library").performClick()
+        clickDescription("Library")
         select("N5")
         val n5 = LevelPack.load(ui.activity, "N5").grammar.getLesson("1")!!
         awaitText(n5.title)
         select("N1")
-        ui.onNodeWithText("Progress").performClick()
+        clickText("Progress")
         awaitText("N1 lessons")
         ui.activityRule.scenario.recreate()
         awaitText("Focus: N1")
         library()
         awaitText("JLPT N1 ▾")
-        ui.onNodeWithText(entry.title).performClick()
+        clickText(entry.title)
+        awaitText("N1   /   ${entry.title}")
+        clickDescription("More")
+        clickText("Jump to quiz")
         awaitText("Correct. ${quiz.answerRaw}")
     }
 }
