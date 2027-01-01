@@ -2,6 +2,10 @@
   "level": "N5",
   "meta": {
     "stroke_source": "KanjiVG (CC BY-SA 3.0)",
+    "stroke_author": "Ulrich Apel / KanjiVG",
+    "stroke_project": "https://kanjivg.tagaini.net/",
+    "stroke_license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "stroke_revision": "d95a97627fd9fe5b2c8d06ca81e38149609c0c1e",
     "viewbox_size": 109,
     "entry_count": 80
   },
@@ -100,7 +104,7 @@
       "id": "kanji-7",
       "kanji": "四",
       "onyomi": "シ",
-      "kunyomi": "よん よっつ",
+      "kunyomi": "よ よん よっつ",
       "meaning_en": "four",
       "stroke_count": 5,
       "group_id": "numbers",
@@ -452,8 +456,8 @@
     {
       "id": "kanji-28",
       "kanji": "気",
-      "onyomi": "キ",
-      "kunyomi": "き",
+      "onyomi": "キ ケ",
+      "kunyomi": "",
       "meaning_en": "spirit; feeling; air",
       "stroke_count": 6,
       "group_id": "nouns",

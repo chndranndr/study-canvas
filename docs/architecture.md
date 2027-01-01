@@ -2,7 +2,7 @@
 
 Study Canvas is a **local-first Android tablet app**. The product does not require a custom application backend for the MVP.
 
-> Curated JSON owns curriculum facts, reviewed lesson content, and lexicon/template data. Sentence-production practice (10 English-prompted handwriting exercises per lesson) is produced through `GrammarLessonGenerator` — using local deterministic lexicon-and-template generation by default ([deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md)), with Gemini AI kept as an optional opt-in mode. ML Kit recognizes handwriting on device after its initial model download. The local answer checker grades recognized candidates deterministically.
+> Curated JSON owns curriculum facts, reviewed lesson content, and lexicon/template data. N5 sentence-production practice (10 English-prompted handwriting exercises per lesson) is produced through `GrammarLessonGenerator` — using local deterministic lexicon-and-template generation by default ([deterministic-sentence-generator-plan.md](deterministic-sentence-generator-plan.md)), with Gemini AI kept as an optional opt-in mode. ML Kit recognizes handwriting on device after its initial model download. The local answer checker grades recognized candidates deterministically.
 ```text
 Android tablet
 Kotlin + Jetpack Compose
@@ -19,7 +19,7 @@ Kotlin + Jetpack Compose
   |   `-- ML Kit Digital Ink recognition
   |
   |-- deterministic learning domain
-  |   |-- GrammarContentRepository (bundled grammar JSON: N5 foundation, N4-N1 ready)
+  |   |-- GrammarContentRepository (bundled level-specific grammar JSON)
   |   |-- Kana/Vocabulary/Kanji writing & Lexicon repositories
   |   |-- JapaneseConjugator + TemplateSentenceEngine (local deterministic synthesis)
   |   |-- DeterministicAnswerChecker (local NFKC & exact matching)
@@ -71,6 +71,8 @@ If cross-device sync, multi-user accounts, or shared content become real require
 
 ### 3. Deterministic code owns checking, curriculum, and default sentence synthesis
 
+N4–N1 packs contain separate, authored grammar examples and offline quizzes, level-specific vocabulary, and licensed stroke-order guides. They do not use N5 sentence templates. The selected level is loaded lazily, and progress is filtered by its canonical lesson IDs. See [curriculum coverage](curriculum-readiness.md).
+
 Build the reviewed pack with `python scripts/curriculum_pipeline.py`. The pipeline maps raw N5 IDs to the original numeric lesson IDs and preserves the original twenty vocabulary IDs. The app reads only the bundled copies. The Python compiler validates the four raw inputs against closed N5 schemas before writing or comparing either mirror. See the [N5 audit](n5-template-audit.md) for slot constraints and regression evidence. `python scripts/curriculum_pipeline.py --verify` validates the inputs and compares the emitted bytes to both mirrors.
 
 `LexiconRepository` indexes eligible words by semantic group. `TemplateSentenceEngine` orders compatible bindings deterministically, excludes canonical examples, then takes ten bindings at the persisted generation ordinal. The same validator checks new batches and restored snapshots. Only valid batches replace the current snapshot. The optional Gemini switch controls explicit regeneration. First opening a lesson always uses local generation if there is no saved batch.
@@ -80,7 +82,7 @@ The bundled JSON datasets (mirrored between `data/*.json` and `android/app/src/m
 
 On-device deterministic code owns:
 
-- canonical grammar entries (72 N5 lessons in Milestone 1, preserving IDs `"1"`..`"72"`, with phased expansion toward N4–N1);
+- canonical grammar entries (72 N5 lessons preserving IDs `"1"`..`"72"`; higher-level curated lessons use namespaced IDs and deterministic keyed quizzes);
 - enriched vocabulary morphology, semantic tags, valency frames, and dual-surface (`Kanji` + `Kana`) conjugation;
 - default 10-exercise sentence-production synthesis (`DeterministicGrammarLessonGenerator`);
 - curated quiz validation against `answer_raw`;

@@ -177,7 +177,7 @@ interface LessonDao {
 
     @Query("SELECT * FROM lesson_elements WHERE lessonId = :lessonId ORDER BY zIndex ASC")
     suspend fun getElementsForLesson(lessonId: String): List<LessonElementEntity>
-    @Query("SELECT DISTINCT lessonId FROM lesson_elements WHERE kind = 'exercise'")
+    @Query("SELECT DISTINCT lessonId FROM lesson_elements WHERE kind IN ('exercise','curated_quiz')")
     suspend fun getLessonIdsWithExerciseElements(): List<String>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -240,9 +240,9 @@ interface AttemptEvidenceDao {
             "WHERE attempts.learnerId = :learnerId " +
             "AND EXISTS (" +
             "SELECT 1 FROM lesson_elements AS elements " +
-            "WHERE elements.id = attempts.exerciseElementId " +
-            "AND elements.lessonId = attempts.lessonId " +
-            "AND elements.kind = 'exercise'" +
+            "WHERE elements.lessonId = attempts.lessonId AND (" +
+            "(elements.kind IN ('exercise','curated_quiz') AND elements.id = attempts.exerciseElementId) OR " +
+            "(elements.kind = 'writing' AND elements.id = attempts.lessonId || '/' || attempts.exerciseElementId))" +
             ") " +
             "ORDER BY attempts.createdAt DESC, attempts.id DESC",
     )
@@ -255,9 +255,9 @@ interface AttemptEvidenceDao {
             "AND attempts.exerciseElementId = :exerciseElementId " +
             "AND EXISTS (" +
             "SELECT 1 FROM lesson_elements AS elements " +
-            "WHERE elements.id = attempts.exerciseElementId " +
-            "AND elements.lessonId = attempts.lessonId " +
-            "AND elements.kind = 'exercise'" +
+            "WHERE elements.lessonId = attempts.lessonId AND (" +
+            "(elements.kind IN ('exercise','curated_quiz') AND elements.id = attempts.exerciseElementId) OR " +
+            "(elements.kind = 'writing' AND elements.id = attempts.lessonId || '/' || attempts.exerciseElementId))" +
             ") " +
             "ORDER BY attempts.createdAt DESC, attempts.id DESC LIMIT 1",
     )
@@ -314,6 +314,7 @@ interface GeneratedLessonDao {
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
+    abstract fun writingGroupDao(): WritingGroupDao
     abstract fun lessonDao(): LessonDao
     abstract fun inkDao(): InkDao
     abstract fun learnerDao(): LearnerDao

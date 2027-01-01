@@ -1,0 +1,1736 @@
+{
+  "meta": {
+    "jlpt_level": "N3",
+    "lesson_count": 20,
+    "enriched": true,
+    "reviewed": false,
+    "created": "2027-01-01",
+    "notes": [
+      "Starter grammar module, not an official or exhaustive JLPT syllabus. Level assignment is approximate.",
+      "Original explanations, examples, romanization and keyed exercises for Study Canvas. No borrowed exam questions or redistributed NihonCode lessons.",
+      "Automated structural checks and editorial self-review are not certification by a Japanese teacher."
+    ]
+  },
+  "lessons": [
+    {
+      "id": "grammar:n3:uchi-ni",
+      "level": "N3",
+      "title": "Act while a window is open",
+      "pattern": "〜うちに",
+      "category": "Time",
+      "explanation": "Use うちに after a state, ongoing action, or negative verb for a period before things change. It can also mark an unnoticed change during that period.",
+      "examples": [
+        {
+          "jp": "温かいうちにスープを飲んでください。",
+          "romaji": "Atatakai uchi ni sūpu o nonde kudasai.",
+          "en": "Please drink the soup while it's still warm."
+        },
+        {
+          "jp": "忘れないうちに住所を書いておいた。",
+          "romaji": "Wasurenai uchi ni jūsho o kaite oita.",
+          "en": "I wrote the address down before I forgot it."
+        },
+        {
+          "jp": "何度も会ううちに、自然に話せるようになった。",
+          "romaji": "Nando mo au uchi ni, shizen ni hanaseru yō ni natta.",
+          "en": "As we met repeatedly, we gradually became able to talk naturally."
+        },
+        {
+          "jp": "明るいうちに山を下りよう。",
+          "romaji": "Akarui uchi ni yama o oriyō.",
+          "en": "Let's descend the mountain while it's still light."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Make a note before the memory fades.",
+          "question_jp": "忘れない（　）、メモしておこう。",
+          "sentence_en": "Make a note before the memory fades.",
+          "choices": [
+            "うちに",
+            "かわりを",
+            "ためで"
+          ],
+          "choices_raw": [
+            "うちに",
+            "かわりを",
+            "ためで"
+          ],
+          "answer": "うちに",
+          "answer_raw": "うちに"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence tells someone to go before the store closes?",
+          "choices": [
+            "店が閉まってから行こう。",
+            "店が閉まらないうちに行こう。",
+            "店が閉まるたびに行こう。"
+          ],
+          "choices_raw": [
+            "店が閉まってから行こう。",
+            "店が閉まらないうちに行こう。",
+            "店が閉まるたびに行こう。"
+          ],
+          "answer": "店が閉まらないうちに行こう。",
+          "answer_raw": "店が閉まらないうちに行こう。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "話しているうちに、緊張がとけた。",
+          "choices": [
+            "As the conversation went on, the nervousness gradually disappeared.",
+            "The speaker deliberately stopped speaking to avoid nervousness.",
+            "The speaker was no longer nervous before the conversation began."
+          ],
+          "choices_raw": [
+            "As the conversation went on, the nervousness gradually disappeared.",
+            "The speaker deliberately stopped speaking to avoid nervousness.",
+            "The speaker was no longer nervous before the conversation began."
+          ],
+          "answer": "As the conversation went on, the nervousness gradually disappeared.",
+          "answer_raw": "As the conversation went on, the nervousness gradually disappeared."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:aida-ni",
+      "level": "N3",
+      "title": "Locate an event inside an interval",
+      "pattern": "〜間に",
+      "category": "Time",
+      "explanation": "Use 間に when a bounded event occurs within a longer period. In contrast, 間 without に often describes something continuing throughout that period.",
+      "examples": [
+        {
+          "jp": "私が留守の間に荷物が届いた。",
+          "romaji": "Watashi ga rusu no aida ni nimotsu ga todoita.",
+          "en": "A package arrived while I was away."
+        },
+        {
+          "jp": "弟が寝ている間に昼ご飯を作った。",
+          "romaji": "Otōto ga nete iru aida ni hirugohan o tsukutta.",
+          "en": "I made lunch while my little brother was asleep."
+        },
+        {
+          "jp": "昼休みの間に手紙を出した。",
+          "romaji": "Hiruyasumi no aida ni tegami o dashita.",
+          "en": "I mailed the letter during the lunch break."
+        },
+        {
+          "jp": "東京にいる間に、一度この店に寄りたい。",
+          "romaji": "Tōkyō ni iru aida ni, ichido kono mise ni yoritai.",
+          "en": "I'd like to visit this shop once while I'm in Tokyo."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "The doorbell rang once while I was taking a bath.",
+          "question_jp": "お風呂に入っている（　）、一度ベルが鳴った。",
+          "sentence_en": "The doorbell rang once while I was taking a bath.",
+          "choices": [
+            "ところを",
+            "間に",
+            "かわりで"
+          ],
+          "choices_raw": [
+            "ところを",
+            "間に",
+            "かわりで"
+          ],
+          "answer": "間に",
+          "answer_raw": "間に"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Choose the sentence about a delivery arriving at one point during a meeting.",
+          "choices": [
+            "会議をしている間に、書類が届いた。",
+            "会議の間ずっと書類を待っていた。",
+            "会議が終わってから書類が届いた。"
+          ],
+          "choices_raw": [
+            "会議をしている間に、書類が届いた。",
+            "会議の間ずっと書類を待っていた。",
+            "会議が終わってから書類が届いた。"
+          ],
+          "answer": "会議をしている間に、書類が届いた。",
+          "answer_raw": "会議をしている間に、書類が届いた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "私は出張の間に、一度だけ兄に会った。",
+          "choices": [
+            "I met my brother once at some point during my business trip.",
+            "I saw my brother only after returning from the trip.",
+            "I spent the entire business trip with my brother."
+          ],
+          "choices_raw": [
+            "I met my brother once at some point during my business trip.",
+            "I saw my brother only after returning from the trip.",
+            "I spent the entire business trip with my brother."
+          ],
+          "answer": "I met my brother once at some point during my business trip.",
+          "answer_raw": "I met my brother once at some point during my business trip."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:tabi-ni",
+      "level": "N3",
+      "title": "Each time something happens",
+      "pattern": "〜たびに",
+      "category": "Frequency",
+      "explanation": "Attach たびに to a dictionary-form verb or noun + の to pair each occurrence with a recurring result. Do not use the た-form immediately before たびに.",
+      "examples": [
+        {
+          "jp": "この写真を見るたびに、祖父を思い出します。",
+          "romaji": "Kono shashin o miru tabi ni, sofu o omoidashimasu.",
+          "en": "Whenever I see this photo, I remember my grandfather."
+        },
+        {
+          "jp": "出張のたびに、新しい店を一軒探す。",
+          "romaji": "Shutchō no tabi ni, atarashii mise o ikken sagasu.",
+          "en": "On every business trip I look for one new shop."
+        },
+        {
+          "jp": "会うたびに、子どもたちは背が伸びている。",
+          "romaji": "Au tabi ni, kodomotachi wa se ga nobite iru.",
+          "en": "Each time I see the children, they have grown taller."
+        },
+        {
+          "jp": "引っ越すたびに、本を少し減らしてきた。",
+          "romaji": "Hikkosu tabi ni, hon o sukoshi herashite kita.",
+          "en": "Every time I've moved, I've reduced the number of books I own a little."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Every time I read it, I notice something new.",
+          "question_jp": "（　）たびに、新しい発見がある。",
+          "sentence_en": "Every time I read it, I notice something new.",
+          "choices": [
+            "読んだ",
+            "読んで",
+            "読む"
+          ],
+          "choices_raw": [
+            "読んだ",
+            "読んで",
+            "読む"
+          ],
+          "answer": "読む",
+          "answer_raw": "読む"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence says the same sound recurs every time the door opens?",
+          "choices": [
+            "ドアが開いたところでベルを止めた。",
+            "ドアが開くたびにベルが鳴る。",
+            "ベルが鳴ってもドアは開かない。"
+          ],
+          "choices_raw": [
+            "ドアが開いたところでベルを止めた。",
+            "ドアが開くたびにベルが鳴る。",
+            "ベルが鳴ってもドアは開かない。"
+          ],
+          "answer": "ドアが開くたびにベルが鳴る。",
+          "answer_raw": "ドアが開くたびにベルが鳴る。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "故郷に帰るたびに、町の変化に驚く。",
+          "choices": [
+            "I was surprised just once, during my first visit.",
+            "I go home only when I find out that the town has changed.",
+            "On each visit home, the changes in the town surprise me."
+          ],
+          "choices_raw": [
+            "I was surprised just once, during my first visit.",
+            "I go home only when I find out that the town has changed.",
+            "On each visit home, the changes in the town surprise me."
+          ],
+          "answer": "On each visit home, the changes in the town surprise me.",
+          "answer_raw": "On each visit home, the changes in the town surprise me."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:okage-de",
+      "level": "N3",
+      "title": "Credit a helpful cause",
+      "pattern": "〜おかげで",
+      "category": "Cause",
+      "explanation": "Use おかげで after a plain clause, noun + の, or な-adjective + な when crediting a cause for a favorable result. Tone distinguishes sincere gratitude from irony.",
+      "examples": [
+        {
+          "jp": "先輩が教えてくれたおかげで、迷わずに着けました。",
+          "romaji": "Senpai ga oshiete kureta okage de, mayowazu ni tsukemashita.",
+          "en": "Thanks to my senior's directions, I arrived without getting lost."
+        },
+        {
+          "jp": "涼しい風のおかげで、よく眠れた。",
+          "romaji": "Suzushii kaze no okage de, yoku nemureta.",
+          "en": "Thanks to the cool breeze, I slept well."
+        },
+        {
+          "jp": "説明が丁寧なおかげで、初めてでも分かりやすい。",
+          "romaji": "Setsumei ga teinei na okage de, hajimete demo wakariyasui.",
+          "en": "Thanks to the careful explanation, even beginners find it easy to understand."
+        },
+        {
+          "jp": "早く予約したおかげで、窓側の席が取れた。",
+          "romaji": "Hayaku yoyaku shita okage de, madogawa no seki ga toreta.",
+          "en": "Thanks to booking early, I got a window seat."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Thank a friend for helping you finish on time.",
+          "question_jp": "友達が手伝ってくれた（　）、間に合いました。",
+          "sentence_en": "Thank a friend for helping you finish on time.",
+          "choices": [
+            "わりには",
+            "おかげで",
+            "せいで"
+          ],
+          "choices_raw": [
+            "わりには",
+            "おかげで",
+            "せいで"
+          ],
+          "answer": "おかげで",
+          "answer_raw": "おかげで"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer expresses gratitude rather than blame?",
+          "choices": [
+            "ご助言のせいで、仕事が増えました。",
+            "ご助言に対して、質問があります。",
+            "ご助言のおかげで、問題が解決しました。"
+          ],
+          "choices_raw": [
+            "ご助言のせいで、仕事が増えました。",
+            "ご助言に対して、質問があります。",
+            "ご助言のおかげで、問題が解決しました。"
+          ],
+          "answer": "ご助言のおかげで、問題が解決しました。",
+          "answer_raw": "ご助言のおかげで、問題が解決しました。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "川の水がきれいになったのは、住民が長く活動したおかげだ。",
+          "choices": [
+            "The speaker credits the residents' continuing work for the cleaner water.",
+            "The speaker blames the residents for polluting the river.",
+            "The speaker says work began only after the water became clean."
+          ],
+          "choices_raw": [
+            "The speaker credits the residents' continuing work for the cleaner water.",
+            "The speaker blames the residents for polluting the river.",
+            "The speaker says work began only after the water became clean."
+          ],
+          "answer": "The speaker credits the residents' continuing work for the cleaner water.",
+          "answer_raw": "The speaker credits the residents' continuing work for the cleaner water."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:sei-de",
+      "level": "N3",
+      "title": "Attribute an unwanted result",
+      "pattern": "〜せいで",
+      "category": "Cause",
+      "explanation": "Use せいで for a cause the speaker views negatively. It can sound accusatory when used about another person; せいか softens the attribution when the cause is uncertain.",
+      "examples": [
+        {
+          "jp": "大雪のせいで、バスが動かなかった。",
+          "romaji": "Ōyuki no sei de, basu ga ugokanakatta.",
+          "en": "Because of the heavy snow, the buses weren't running."
+        },
+        {
+          "jp": "地図が古いせいで、道を間違えた。",
+          "romaji": "Chizu ga furui sei de, michi o machigaeta.",
+          "en": "I took the wrong road because the map was old."
+        },
+        {
+          "jp": "寝不足のせいか、頭が重い。",
+          "romaji": "Nebusoku no sei ka, atama ga omoi.",
+          "en": "My head feels heavy, perhaps because I didn't sleep enough."
+        },
+        {
+          "jp": "私が窓を閉め忘れたせいで、床がぬれてしまった。",
+          "romaji": "Watashi ga mado o shimewasureta sei de, yuka ga nurete shimatta.",
+          "en": "The floor got wet because I forgot to close the window."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "I think the heat might be why I lost my appetite, but I am not sure.",
+          "question_jp": "暑さの（　）、食欲がない。",
+          "sentence_en": "I think the heat might be why I lost my appetite, but I am not sure.",
+          "choices": [
+            "せいか",
+            "おかげさまで",
+            "ためだけ"
+          ],
+          "choices_raw": [
+            "せいか",
+            "おかげさまで",
+            "ためだけ"
+          ],
+          "answer": "せいか",
+          "answer_raw": "せいか"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence attributes being late to an appointment to a train delay, evaluating the delay negatively?",
+          "choices": [
+            "電車の遅れのせいで、約束に遅れた。",
+            "電車が遅れても、約束には間に合った。",
+            "電車の遅れに備えて、早く出た。"
+          ],
+          "choices_raw": [
+            "電車の遅れのせいで、約束に遅れた。",
+            "電車が遅れても、約束には間に合った。",
+            "電車の遅れに備えて、早く出た。"
+          ],
+          "answer": "電車の遅れのせいで、約束に遅れた。",
+          "answer_raw": "電車の遅れのせいで、約束に遅れた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "疲れのせいか、いつもより字を読み間違えた。",
+          "choices": [
+            "The speaker suspects fatigue, but does not assert it as certain.",
+            "The speaker has ruled fatigue out as a cause.",
+            "The speaker was pleased to misread more characters."
+          ],
+          "choices_raw": [
+            "The speaker suspects fatigue, but does not assert it as certain.",
+            "The speaker has ruled fatigue out as a cause.",
+            "The speaker was pleased to misread more characters."
+          ],
+          "answer": "The speaker suspects fatigue, but does not assert it as certain.",
+          "answer_raw": "The speaker suspects fatigue, but does not assert it as certain."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:wake-dewa-nai",
+      "level": "N3",
+      "title": "Reject an overly broad inference",
+      "pattern": "〜わけではない",
+      "category": "Judgment",
+      "explanation": "Use わけではない to deny a conclusion or limit a generalization. It often means “that doesn't mean …,” rather than the simple opposite of the whole statement.",
+      "examples": [
+        {
+          "jp": "甘い物が全部嫌いなわけではない。",
+          "romaji": "Amai mono ga zenbu kirai na wake de wa nai.",
+          "en": "It isn't that I dislike all sweets."
+        },
+        {
+          "jp": "毎日料理するわけではありません。",
+          "romaji": "Mainichi ryōri suru wake de wa arimasen.",
+          "en": "I don't necessarily cook every day."
+        },
+        {
+          "jp": "値段の高い物が必ずしも丈夫なわけではない。",
+          "romaji": "Nedan no takai mono ga kanarazushimo jōbu na wake de wa nai.",
+          "en": "Expensive things are not necessarily sturdy."
+        },
+        {
+          "jp": "何も知らなかったわけではないが、詳しくは聞いていなかった。",
+          "romaji": "Nani mo shiranakatta wake de wa nai ga, kuwashiku wa kiite inakatta.",
+          "en": "It wasn't that I knew nothing, but I hadn't heard the details."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Deny that every seat is taken; some are free.",
+          "question_jp": "全部の席が埋まっている（　）。",
+          "sentence_en": "Deny that every seat is taken; some are free.",
+          "choices": [
+            "に違いない",
+            "わけにはいかない",
+            "わけではない"
+          ],
+          "choices_raw": [
+            "に違いない",
+            "わけにはいかない",
+            "わけではない"
+          ],
+          "answer": "わけではない",
+          "answer_raw": "わけではない"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence says enjoying drawing does not mean being good at it?",
+          "choices": [
+            "絵が好きだから、上手に違いない。",
+            "絵が好きなのは、上手だからだ。",
+            "絵は好きだが、上手なわけではない。"
+          ],
+          "choices_raw": [
+            "絵が好きだから、上手に違いない。",
+            "絵が好きなのは、上手だからだ。",
+            "絵は好きだが、上手なわけではない。"
+          ],
+          "answer": "絵は好きだが、上手なわけではない。",
+          "answer_raw": "絵は好きだが、上手なわけではない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "誘われれば必ず引き受けるわけではありません。",
+          "choices": [
+            "I have never been invited to do anything.",
+            "I refuse absolutely every invitation.",
+            "Being asked does not guarantee that I will accept."
+          ],
+          "choices_raw": [
+            "I have never been invited to do anything.",
+            "I refuse absolutely every invitation.",
+            "Being asked does not guarantee that I will accept."
+          ],
+          "answer": "Being asked does not guarantee that I will accept.",
+          "answer_raw": "Being asked does not guarantee that I will accept."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:wake-niwa-ikanai",
+      "level": "N3",
+      "title": "Rule out an action for social reasons",
+      "pattern": "〜わけにはいかない",
+      "category": "Obligation",
+      "explanation": "Dictionary form + わけにはいかない means circumstances or obligations prevent an action, not that one lacks the physical ability. With ない, it means one cannot reasonably avoid doing it.",
+      "examples": [
+        {
+          "jp": "子どもが待っているから、ここで休むわけにはいかない。",
+          "romaji": "Kodomo ga matte iru kara, koko de yasumu wake ni wa ikanai.",
+          "en": "My child is waiting, so I can't just stop for a rest here."
+        },
+        {
+          "jp": "約束したので、行かないわけにはいきません。",
+          "romaji": "Yakusoku shita node, ikanai wake ni wa ikimasen.",
+          "en": "I made a promise, so I can't back out of going."
+        },
+        {
+          "jp": "借りた本を勝手に貸すわけにはいかない。",
+          "romaji": "Karita hon o katte ni kasu wake ni wa ikanai.",
+          "en": "I can't just lend someone else a book I borrowed."
+        },
+        {
+          "jp": "担当者として、その声を無視するわけにはいかなかった。",
+          "romaji": "Tantōsha to shite, sono koe o mushi suru wake ni wa ikanakatta.",
+          "en": "As the person responsible, I could not ignore that concern."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "I gave my word, so not helping is not an option.",
+          "question_jp": "約束したから、手伝わない（　）。",
+          "sentence_en": "I gave my word, so not helping is not an option.",
+          "choices": [
+            "わけにはいかない",
+            "に限る",
+            "ばかりだ"
+          ],
+          "choices_raw": [
+            "わけにはいかない",
+            "に限る",
+            "ばかりだ"
+          ],
+          "answer": "わけにはいかない",
+          "answer_raw": "わけにはいかない"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer is about responsibility, not physical inability?",
+          "choices": [
+            "当番なので、途中で帰るわけにはいかない。",
+            "足が痛くて、立つことができない。",
+            "鍵がないので、ドアを開けられない。"
+          ],
+          "choices_raw": [
+            "当番なので、途中で帰るわけにはいかない。",
+            "足が痛くて、立つことができない。",
+            "鍵がないので、ドアを開けられない。"
+          ],
+          "answer": "当番なので、途中で帰るわけにはいかない。",
+          "answer_raw": "当番なので、途中で帰るわけにはいかない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "大勢が準備してくれたから、出席しないわけにはいかない。",
+          "choices": [
+            "I am physically unable to attend.",
+            "I feel obliged to attend because so many people prepared for it.",
+            "I have decided not to attend because too many people are going."
+          ],
+          "choices_raw": [
+            "I am physically unable to attend.",
+            "I feel obliged to attend because so many people prepared for it.",
+            "I have decided not to attend because too many people are going."
+          ],
+          "answer": "I feel obliged to attend because so many people prepared for it.",
+          "answer_raw": "I feel obliged to attend because so many people prepared for it."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:beki-da",
+      "level": "N3",
+      "title": "Say what ought to be done",
+      "pattern": "〜べきだ",
+      "category": "Obligation",
+      "explanation": "Use the dictionary form + べきだ for a strong judgment about what is right. With する, するべき and すべき are both used. It can be stronger than casual advice.",
+      "examples": [
+        {
+          "jp": "間違えたら、まず謝るべきだ。",
+          "romaji": "Machigaetara, mazu ayamaru beki da.",
+          "en": "If you make a mistake, you ought to apologize first."
+        },
+        {
+          "jp": "大切な変更は全員に知らせるべきです。",
+          "romaji": "Taisetsu na henkō wa zen'in ni shiraseru beki desu.",
+          "en": "Everyone should be informed of important changes."
+        },
+        {
+          "jp": "見た目だけで人を決めつけるべきではない。",
+          "romaji": "Mitame dake de hito o kimetsukeru beki de wa nai.",
+          "en": "You shouldn't judge people on appearance alone."
+        },
+        {
+          "jp": "先に条件を確認すべきだった。",
+          "romaji": "Saki ni jōken o kakunin su beki datta.",
+          "en": "I should have checked the conditions first."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Give a judgment about an obligation, not a probability.",
+          "question_jp": "個人情報は大切に扱う（　）。",
+          "sentence_en": "Give a judgment about an obligation, not a probability.",
+          "choices": [
+            "かもしれない",
+            "らしい",
+            "べきだ"
+          ],
+          "choices_raw": [
+            "かもしれない",
+            "らしい",
+            "べきだ"
+          ],
+          "answer": "べきだ",
+          "answer_raw": "べきだ"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "How would you say the author ought to acknowledge the mistake?",
+          "choices": [
+            "筆者は間違いを認めるらしい。",
+            "筆者は間違いを認めかけた。",
+            "筆者は間違いを認めるべきだ。"
+          ],
+          "choices_raw": [
+            "筆者は間違いを認めるらしい。",
+            "筆者は間違いを認めかけた。",
+            "筆者は間違いを認めるべきだ。"
+          ],
+          "answer": "筆者は間違いを認めるべきだ。",
+          "answer_raw": "筆者は間違いを認めるべきだ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "それは皆の前で言うべきではなかった。",
+          "choices": [
+            "It was not appropriate to say that in front of everyone.",
+            "Nobody was able to hear what was said.",
+            "The speaker predicts that it will never be said."
+          ],
+          "choices_raw": [
+            "It was not appropriate to say that in front of everyone.",
+            "Nobody was able to hear what was said.",
+            "The speaker predicts that it will never be said."
+          ],
+          "answer": "It was not appropriate to say that in front of everyone.",
+          "answer_raw": "It was not appropriate to say that in front of everyone."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:koto-wa-nai",
+      "level": "N3",
+      "title": "Reassure someone that an action is unnecessary",
+      "pattern": "〜ことはない",
+      "category": "Advice",
+      "explanation": "Dictionary form + ことはない can mean “there is no need to.” Read the context carefully: other uses of ことがない or たことがない concern frequency or experience instead.",
+      "examples": [
+        {
+          "jp": "まだ時間があるから、走ることはないよ。",
+          "romaji": "Mada jikan ga aru kara, hashiru koto wa nai yo.",
+          "en": "There's still time; you don't need to run."
+        },
+        {
+          "jp": "全部を一人で背負うことはありません。",
+          "romaji": "Zenbu o hitori de seou koto wa arimasen.",
+          "en": "You don't need to take it all on by yourself."
+        },
+        {
+          "jp": "一度の失敗で夢を諦めることはない。",
+          "romaji": "Ichido no shippai de yume o akirameru koto wa nai.",
+          "en": "There's no need to give up your dream over one failure."
+        },
+        {
+          "jp": "返事を今すぐ決めることはないですよ。",
+          "romaji": "Henji o ima sugu kimeru koto wa nai desu yo.",
+          "en": "You don't have to decide on your answer right now."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Reassure someone: there is no need to worry so much.",
+          "question_jp": "そんなに（　）ことはないですよ。",
+          "sentence_en": "Reassure someone: there is no need to worry so much.",
+          "choices": [
+            "心配して",
+            "心配し",
+            "心配する"
+          ],
+          "choices_raw": [
+            "心配して",
+            "心配し",
+            "心配する"
+          ],
+          "answer": "心配する",
+          "answer_raw": "心配する"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "How would you reassure a friend that an expensive gift is unnecessary?",
+          "choices": [
+            "高い物を買うことはないよ。",
+            "高い物を買ったことはないよ。",
+            "高い物を買うことになったよ。"
+          ],
+          "choices_raw": [
+            "高い物を買うことはないよ。",
+            "高い物を買ったことはないよ。",
+            "高い物を買うことになったよ。"
+          ],
+          "answer": "高い物を買うことはないよ。",
+          "answer_raw": "高い物を買うことはないよ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "急ぐことはない。次のバスでも間に合うよ。",
+          "choices": [
+            "The speaker has never hurried to catch a bus.",
+            "There is no need to rush; the next bus is early enough.",
+            "It is forbidden to catch the next bus."
+          ],
+          "choices_raw": [
+            "The speaker has never hurried to catch a bus.",
+            "There is no need to rush; the next bus is early enough.",
+            "It is forbidden to catch the next bus."
+          ],
+          "answer": "There is no need to rush; the next bus is early enough.",
+          "answer_raw": "There is no need to rush; the next bus is early enough."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:ni-chigainai",
+      "level": "N3",
+      "title": "Make a confident inference",
+      "pattern": "〜に違いない",
+      "category": "Judgment",
+      "explanation": "Use に違いない after a plain verb or い-adjective, or directly after a noun or な-adjective stem, for a strong inference. It expresses the speaker's confidence, not firsthand proof.",
+      "examples": [
+        {
+          "jp": "服がびしょぬれだ。途中で雨に降られたに違いない。",
+          "romaji": "Fuku ga bishonure da. Tochū de ame ni furareta ni chigainai.",
+          "en": "Their clothes are soaked. They must have been caught in the rain."
+        },
+        {
+          "jp": "あんなに練習したのだから、負けて悔しかったに違いない。",
+          "romaji": "Anna ni renshū shita no dakara, makete kuyashikatta ni chigainai.",
+          "en": "After practicing that much, they must have been frustrated to lose."
+        },
+        {
+          "jp": "この文字は祖母の字に違いない。",
+          "romaji": "Kono moji wa sobo no ji ni chigainai.",
+          "en": "This must be my grandmother's handwriting."
+        },
+        {
+          "jp": "これほど人が並ぶなら、人気の店に違いありません。",
+          "romaji": "Kore hodo hito ga narabu nara, ninki no mise ni chigai arimasen.",
+          "en": "With a line this long, it must be a popular shop."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Choose the strong inference: it must be a professional's work.",
+          "question_jp": "これはプロの仕事（　）。",
+          "sentence_en": "Choose the strong inference: it must be a professional's work.",
+          "choices": [
+            "のつもりだ",
+            "のたびだ",
+            "に違いない"
+          ],
+          "choices_raw": [
+            "のつもりだ",
+            "のたびだ",
+            "に違いない"
+          ],
+          "answer": "に違いない",
+          "answer_raw": "に違いない"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer makes the strongest positive inference about who wrote the card?",
+          "choices": [
+            "誰がこのカードを書いたか分からない。",
+            "このカードを書いたのは姉かもしれない。",
+            "このカードを書いたのは姉に違いない。"
+          ],
+          "choices_raw": [
+            "誰がこのカードを書いたか分からない。",
+            "このカードを書いたのは姉かもしれない。",
+            "このカードを書いたのは姉に違いない。"
+          ],
+          "answer": "このカードを書いたのは姉に違いない。",
+          "answer_raw": "このカードを書いたのは姉に違いない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "玄関に小さな靴がある。子どもが来ているに違いない。",
+          "choices": [
+            "The speaker is ordering a child to visit.",
+            "The speaker infers from the shoes that a child is visiting.",
+            "The speaker personally saw a child arrive."
+          ],
+          "choices_raw": [
+            "The speaker is ordering a child to visit.",
+            "The speaker infers from the shoes that a child is visiting.",
+            "The speaker personally saw a child arrive."
+          ],
+          "answer": "The speaker infers from the shoes that a child is visiting.",
+          "answer_raw": "The speaker infers from the shoes that a child is visiting."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:you-to-suru",
+      "level": "N3",
+      "title": "An attempt or an imminent action",
+      "pattern": "〜ようとする",
+      "category": "Actions",
+      "explanation": "Use the volitional form + とする for trying or about to do something. The context determines whether the action was carried out.",
+      "examples": [
+        {
+          "jp": "鍵を開けようとしたが、手が滑った。",
+          "romaji": "Kagi o akeyō to shita ga, te ga subetta.",
+          "en": "I tried to unlock the door, but my hand slipped."
+        },
+        {
+          "jp": "電車に乗ろうとしたとき、電話が鳴った。",
+          "romaji": "Densha ni norō to shita toki, denwa ga natta.",
+          "en": "The phone rang just as I was about to board the train."
+        },
+        {
+          "jp": "子どもは自分で靴を結ぼうとしている。",
+          "romaji": "Kodomo wa jibun de kutsu o musubō to shite iru.",
+          "en": "The child is trying to tie their shoes unaided."
+        },
+        {
+          "jp": "日が沈もうとしていた。",
+          "romaji": "Hi ga shizumō to shite ita.",
+          "en": "The sun was about to set."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Just as I tried to stand up, my bag fell.",
+          "question_jp": "（　）としたとき、かばんが落ちた。",
+          "sentence_en": "Just as I tried to stand up, my bag fell.",
+          "choices": [
+            "立ち",
+            "立とう",
+            "立って"
+          ],
+          "choices_raw": [
+            "立ち",
+            "立とう",
+            "立って"
+          ],
+          "answer": "立とう",
+          "answer_raw": "立とう"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence says an action was interrupted at the moment it was about to begin?",
+          "choices": [
+            "出かけてから、電話をかけた。",
+            "電話を切るたびに、出かけた。",
+            "出かけようとしたら、電話が鳴った。"
+          ],
+          "choices_raw": [
+            "出かけてから、電話をかけた。",
+            "電話を切るたびに、出かけた。",
+            "出かけようとしたら、電話が鳴った。"
+          ],
+          "answer": "出かけようとしたら、電話が鳴った。",
+          "answer_raw": "出かけようとしたら、電話が鳴った。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "彼は何か言おうとしたが、結局黙っていた。",
+          "choices": [
+            "He tried to say something but ended up silent.",
+            "He said everything he had meant to say.",
+            "He asked someone else to keep quiet."
+          ],
+          "choices_raw": [
+            "He tried to say something but ended up silent.",
+            "He said everything he had meant to say.",
+            "He asked someone else to keep quiet."
+          ],
+          "answer": "He tried to say something but ended up silent.",
+          "answer_raw": "He tried to say something but ended up silent."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:tokoro-datta",
+      "level": "N3",
+      "title": "Describe a near miss",
+      "pattern": "〜ところだった",
+      "category": "Time",
+      "explanation": "Use a dictionary-form verb + ところだった, often with もう少しで, for an event that nearly happened but did not. Notice the difference from たところだ, which can mark a recently completed action.",
+      "examples": [
+        {
+          "jp": "もう少しで熱い鍋に触るところだった。",
+          "romaji": "Mō sukoshi de atsui nabe ni sawaru tokoro datta.",
+          "en": "I nearly touched the hot pan."
+        },
+        {
+          "jp": "危うく違う電車に乗るところでした。",
+          "romaji": "Ayauku chigau densha ni noru tokoro deshita.",
+          "en": "I nearly boarded the wrong train."
+        },
+        {
+          "jp": "あと一歩で穴に落ちるところだった。",
+          "romaji": "Ato ippo de ana ni ochiru tokoro datta.",
+          "en": "One more step and I would have fallen into the hole."
+        },
+        {
+          "jp": "声をかけてもらわなければ、切符を忘れるところでした。",
+          "romaji": "Koe o kakete morawanakereba, kippu o wasureru tokoro deshita.",
+          "en": "If I hadn't been reminded, I would have forgotten my ticket."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "I almost missed the last train, but caught it.",
+          "question_jp": "危うく終電を（　）ところだった。",
+          "sentence_en": "I almost missed the last train, but caught it.",
+          "choices": [
+            "逃す",
+            "逃した",
+            "逃して"
+          ],
+          "choices_raw": [
+            "逃す",
+            "逃した",
+            "逃して"
+          ],
+          "answer": "逃す",
+          "answer_raw": "逃す"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer says the cup was almost dropped but wasn't?",
+          "choices": [
+            "カップを落としたばかりだ。",
+            "カップを落としてしまった。",
+            "もう少しでカップを落とすところだった。"
+          ],
+          "choices_raw": [
+            "カップを落としたばかりだ。",
+            "カップを落としてしまった。",
+            "もう少しでカップを落とすところだった。"
+          ],
+          "answer": "もう少しでカップを落とすところだった。",
+          "answer_raw": "もう少しでカップを落とすところだった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "あと一分遅ければ、受付に間に合わないところだった。",
+          "choices": [
+            "I have a minute left before I must decide whether to go.",
+            "I made the reception deadline by a very small margin.",
+            "I arrived too late and the reception desk was closed."
+          ],
+          "choices_raw": [
+            "I have a minute left before I must decide whether to go.",
+            "I made the reception deadline by a very small margin.",
+            "I arrived too late and the reception desk was closed."
+          ],
+          "answer": "I made the reception deadline by a very small margin.",
+          "answer_raw": "I made the reception deadline by a very small margin."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:ta-tokoro",
+      "level": "N3",
+      "title": "Report what an action revealed",
+      "pattern": "〜たところ",
+      "category": "Discovery",
+      "explanation": "Use verb た-form + ところ、… when reporting a result discovered on taking an action. This use connects the investigation and what was found; it is not the place noun ところ.",
+      "examples": [
+        {
+          "jp": "店に電話したところ、まだ席が空いていた。",
+          "romaji": "Mise ni denwa shita tokoro, mada seki ga aite ita.",
+          "en": "When I called the restaurant, I found that seats were still available."
+        },
+        {
+          "jp": "箱を開けたところ、中に古い手紙があった。",
+          "romaji": "Hako o aketa tokoro, naka ni furui tegami ga atta.",
+          "en": "When I opened the box, I found an old letter inside."
+        },
+        {
+          "jp": "会場を確認したところ、入口が二つあった。",
+          "romaji": "Kaijō o kakunin shita tokoro, iriguchi ga futatsu atta.",
+          "en": "On checking the venue, I found it had two entrances."
+        },
+        {
+          "jp": "係の人に尋ねたところ、予約は不要とのことでした。",
+          "romaji": "Kakari no hito ni tazuneta tokoro, yoyaku wa fuyō to no koto deshita.",
+          "en": "I asked the attendant and was told no reservation was needed."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Report a result you found after checking the list.",
+          "question_jp": "名簿を（　）ところ、私の名前がなかった。",
+          "sentence_en": "Report a result you found after checking the list.",
+          "choices": [
+            "調べて",
+            "調べよう",
+            "調べた"
+          ],
+          "choices_raw": [
+            "調べて",
+            "調べよう",
+            "調べた"
+          ],
+          "answer": "調べた",
+          "answer_raw": "調べた"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer reports what an inquiry established?",
+          "choices": [
+            "受付に聞くつもりだが、会場はまだ分からない。",
+            "受付に聞いたところ、会場が変わっていた。",
+            "会場が変わったので、今から受付に聞く。"
+          ],
+          "choices_raw": [
+            "受付に聞くつもりだが、会場はまだ分からない。",
+            "受付に聞いたところ、会場が変わっていた。",
+            "会場が変わったので、今から受付に聞く。"
+          ],
+          "answer": "受付に聞いたところ、会場が変わっていた。",
+          "answer_raw": "受付に聞いたところ、会場が変わっていた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "袋を量ったところ、制限より二キロ重かった。",
+          "choices": [
+            "We weighed the bag and found it exceeded the limit by two kilos.",
+            "We were just about to weigh the bag, so the weight was unknown.",
+            "We weighed the bag because it was two kilos below the limit."
+          ],
+          "choices_raw": [
+            "We weighed the bag and found it exceeded the limit by two kilos.",
+            "We were just about to weigh the bag, so the weight was unknown.",
+            "We weighed the bag because it was two kilos below the limit."
+          ],
+          "answer": "We weighed the bag and found it exceeded the limit by two kilos.",
+          "answer_raw": "We weighed the bag and found it exceeded the limit by two kilos."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:te-irai",
+      "level": "N3",
+      "title": "A continuing state since an event",
+      "pattern": "〜て以来",
+      "category": "Time",
+      "explanation": "Use て-form + 以来 for an event followed by an ongoing state or repeated behavior. The focus is the period from that event onward, rather than a single subsequent occurrence.",
+      "examples": [
+        {
+          "jp": "引っ越して以来、毎朝この川沿いを歩いている。",
+          "romaji": "Hikkoshite irai, maiasa kono kawazoi o aruite iru.",
+          "en": "Since I moved, I've walked along this river every morning."
+        },
+        {
+          "jp": "大学を卒業して以来、彼には会っていない。",
+          "romaji": "Daigaku o sotsugyō shite irai, kare ni wa atte inai.",
+          "en": "I haven't seen him since graduating from university."
+        },
+        {
+          "jp": "病気をして以来、睡眠を大切にしている。",
+          "romaji": "Byōki o shite irai, suimin o taisetsu ni shite iru.",
+          "en": "Since I was ill, I've made sleep a priority."
+        },
+        {
+          "jp": "日本に来て以来、ずっと寮で暮らしています。",
+          "romaji": "Nihon ni kite irai, zutto ryō de kurashite imasu.",
+          "en": "I've lived in a dorm ever since coming to Japan."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "I have used a bicycle every day since I changed jobs.",
+          "question_jp": "転職して（　）、毎日自転車を使っている。",
+          "sentence_en": "I have used a bicycle every day since I changed jobs.",
+          "choices": [
+            "最中に",
+            "以来",
+            "たびに"
+          ],
+          "choices_raw": [
+            "最中に",
+            "以来",
+            "たびに"
+          ],
+          "answer": "以来",
+          "answer_raw": "以来"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer describes an ongoing change since leaving the city?",
+          "choices": [
+            "星を見てから、初めて町を出た。",
+            "町を離れるたびに、星を一度数えた。",
+            "町を離れて以来、よく星を見るようになった。"
+          ],
+          "choices_raw": [
+            "星を見てから、初めて町を出た。",
+            "町を離れるたびに、星を一度数えた。",
+            "町を離れて以来、よく星を見るようになった。"
+          ],
+          "answer": "町を離れて以来、よく星を見るようになった。",
+          "answer_raw": "町を離れて以来、よく星を見るようになった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "その店が閉まって以来、近所で焼きたてのパンが買えない。",
+          "choices": [
+            "The shop closed after the neighborhood stopped buying bread.",
+            "Freshly baked bread has been unavailable nearby since that shop closed.",
+            "Fresh bread will be available as soon as the shop closes."
+          ],
+          "choices_raw": [
+            "The shop closed after the neighborhood stopped buying bread.",
+            "Freshly baked bread has been unavailable nearby since that shop closed.",
+            "Fresh bread will be available as soon as the shop closes."
+          ],
+          "answer": "Freshly baked bread has been unavailable nearby since that shop closed.",
+          "answer_raw": "Freshly baked bread has been unavailable nearby since that shop closed."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:ni-yotte",
+      "level": "N3",
+      "title": "Variation depending on a factor",
+      "pattern": "〜によって",
+      "category": "Scope",
+      "explanation": "Noun + によって can identify a factor along which something varies. Here it means “depending on,” not the agent of a passive action or a means of doing something.",
+      "examples": [
+        {
+          "jp": "受付の時間は曜日によって違います。",
+          "romaji": "Uketsuke no jikan wa yōbi ni yotte chigaimasu.",
+          "en": "Reception hours differ depending on the day of the week."
+        },
+        {
+          "jp": "人によって、覚えやすい方法は違う。",
+          "romaji": "Hito ni yotte, oboeyasui hōhō wa chigau.",
+          "en": "The easiest way to remember things varies from person to person."
+        },
+        {
+          "jp": "地域によって料理の味付けが変わる。",
+          "romaji": "Chiiki ni yotte ryōri no ajitsuke ga kawaru.",
+          "en": "Seasoning varies from region to region."
+        },
+        {
+          "jp": "季節によって鳥の種類が違います。",
+          "romaji": "Kisetsu ni yotte tori no shurui ga chigaimasu.",
+          "en": "Different kinds of birds appear depending on the season."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Say the price varies depending on the size selected.",
+          "question_jp": "値段はサイズ（　）変わります。",
+          "sentence_en": "Say the price varies depending on the size selected.",
+          "choices": [
+            "に対してだけ",
+            "によって",
+            "にとって"
+          ],
+          "choices_raw": [
+            "に対してだけ",
+            "によって",
+            "にとって"
+          ],
+          "answer": "によって",
+          "answer_raw": "によって"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence contrasts service availability across regions?",
+          "choices": [
+            "地域にとって、そのサービスは便利だ。",
+            "地域によって、利用できるサービスが違う。",
+            "地域のために、そのサービスを作った。"
+          ],
+          "choices_raw": [
+            "地域にとって、そのサービスは便利だ。",
+            "地域によって、利用できるサービスが違う。",
+            "地域のために、そのサービスを作った。"
+          ],
+          "answer": "地域によって、利用できるサービスが違う。",
+          "answer_raw": "地域によって、利用できるサービスが違う。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "材料によって、焼く時間を変えてください。",
+          "choices": [
+            "Use the same baking time regardless of the ingredients.",
+            "Change the ingredients depending on how long you have already baked them.",
+            "Adjust the baking time depending on the ingredients."
+          ],
+          "choices_raw": [
+            "Use the same baking time regardless of the ingredients.",
+            "Change the ingredients depending on how long you have already baked them.",
+            "Adjust the baking time depending on the ingredients."
+          ],
+          "answer": "Adjust the baking time depending on the ingredients.",
+          "answer_raw": "Adjust the baking time depending on the ingredients."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:ni-totte",
+      "level": "N3",
+      "title": "From someone's standpoint",
+      "pattern": "〜にとって",
+      "category": "Perspective",
+      "explanation": "Noun + にとって marks whose perspective or interests a judgment concerns. It is different from に対して, which can mark the target of an action or attitude.",
+      "examples": [
+        {
+          "jp": "この地図は旅行者にとって便利です。",
+          "romaji": "Kono chizu wa ryokōsha ni totte benri desu.",
+          "en": "This map is useful for travelers."
+        },
+        {
+          "jp": "私にとって、日記を書くことは考えを整理する良い方法だ。",
+          "romaji": "Watashi ni totte, nikki o kaku koto wa kangae o seiri suru yoi hōhō da.",
+          "en": "For me, keeping a diary is a good way to organize my thoughts."
+        },
+        {
+          "jp": "子どもにとっては、その坂はかなり急だった。",
+          "romaji": "Kodomo ni totte wa, sono saka wa kanari kyū datta.",
+          "en": "From the child's perspective, that slope was quite steep."
+        },
+        {
+          "jp": "町にとって、この橋は大切な通り道です。",
+          "romaji": "Machi ni totte, kono hashi wa taisetsu na tōrimichi desu.",
+          "en": "For the town, this bridge is an important route."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "From a beginner's perspective, these instructions are difficult.",
+          "question_jp": "初心者（　）、この説明は難しい。",
+          "sentence_en": "From a beginner's perspective, these instructions are difficult.",
+          "choices": [
+            "にとって",
+            "に向かって",
+            "を通じて"
+          ],
+          "choices_raw": [
+            "にとって",
+            "に向かって",
+            "を通じて"
+          ],
+          "answer": "にとって",
+          "answer_raw": "にとって"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence evaluates a book from a learner's point of view?",
+          "choices": [
+            "学習者にとって役立つ本だ。",
+            "学習者から本を受け取った。",
+            "学習者に対して本を配った。"
+          ],
+          "choices_raw": [
+            "学習者にとって役立つ本だ。",
+            "学習者から本を受け取った。",
+            "学習者に対して本を配った。"
+          ],
+          "answer": "学習者にとって役立つ本だ。",
+          "answer_raw": "学習者にとって役立つ本だ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "私にとっては短い説明でも、初めて聞く人には長いかもしれない。",
+          "choices": [
+            "The same explanation can seem short to me and long to a newcomer.",
+            "The speaker asked newcomers to shorten the explanation.",
+            "Every newcomer finds the explanation shorter than I do."
+          ],
+          "choices_raw": [
+            "The same explanation can seem short to me and long to a newcomer.",
+            "The speaker asked newcomers to shorten the explanation.",
+            "Every newcomer finds the explanation shorter than I do."
+          ],
+          "answer": "The same explanation can seem short to me and long to a newcomer.",
+          "answer_raw": "The same explanation can seem short to me and long to a newcomer."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:ni-taishite",
+      "level": "N3",
+      "title": "The target of an attitude or response",
+      "pattern": "〜に対して",
+      "category": "Perspective",
+      "explanation": "Use noun + に対して to point out the person or thing an attitude, action, or response is directed toward. に対する modifies a following noun.",
+      "examples": [
+        {
+          "jp": "店長は新しい店員に対しても丁寧に話す。",
+          "romaji": "Tenchō wa atarashii ten'in ni taishite mo teinei ni hanasu.",
+          "en": "The manager speaks politely even to new staff."
+        },
+        {
+          "jp": "その提案に対して、三つの質問が出た。",
+          "romaji": "Sono teian ni taishite, mittsu no shitsumon ga deta.",
+          "en": "Three questions were raised in response to that proposal."
+        },
+        {
+          "jp": "仕事に対する考え方が少し変わった。",
+          "romaji": "Shigoto ni taisuru kangaekata ga sukoshi kawatta.",
+          "en": "My attitude toward work has changed a little."
+        },
+        {
+          "jp": "委員会は住民の意見に対して文書で答えた。",
+          "romaji": "Iinkai wa jūmin no iken ni taishite bunsho de kotaeta.",
+          "en": "The committee replied in writing to the residents' comments."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Choose the form that modifies the noun: interest in other cultures.",
+          "question_jp": "他の文化（　）関心が高まっている。",
+          "sentence_en": "Choose the form that modifies the noun: interest in other cultures.",
+          "choices": [
+            "に対して",
+            "に対しながら",
+            "に対する"
+          ],
+          "choices_raw": [
+            "に対して",
+            "に対しながら",
+            "に対する"
+          ],
+          "answer": "に対する",
+          "answer_raw": "に対する"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which sentence says the thanks are directed at the volunteers?",
+          "choices": [
+            "担当者にとって感謝は大切だ。",
+            "担当者はボランティアに対して感謝を伝えた。",
+            "担当者はボランティアとして参加した。"
+          ],
+          "choices_raw": [
+            "担当者にとって感謝は大切だ。",
+            "担当者はボランティアに対して感謝を伝えた。",
+            "担当者はボランティアとして参加した。"
+          ],
+          "answer": "担当者はボランティアに対して感謝を伝えた。",
+          "answer_raw": "担当者はボランティアに対して感謝を伝えた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "市はその要望に対して、翌日回答を出した。",
+          "choices": [
+            "The city made the request on behalf of those who replied.",
+            "The city issued a reply in response to the request the following day.",
+            "The city gave everyone a day to submit a request."
+          ],
+          "choices_raw": [
+            "The city made the request on behalf of those who replied.",
+            "The city issued a reply in response to the request the following day.",
+            "The city gave everyone a day to submit a request."
+          ],
+          "answer": "The city issued a reply in response to the request the following day.",
+          "answer_raw": "The city issued a reply in response to the request the following day."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:kawari-ni",
+      "level": "N3",
+      "title": "A substitute or a trade-off",
+      "pattern": "〜代わりに",
+      "category": "Exchange",
+      "explanation": "Use noun + の代わりに for one person or thing replacing another. After a plain clause it can also balance a benefit against a cost or describe something in return.",
+      "examples": [
+        {
+          "jp": "兄の代わりに、私が荷物を受け取った。",
+          "romaji": "Ani no kawari ni, watashi ga nimotsu o uketotta.",
+          "en": "I received the parcel in my brother's place."
+        },
+        {
+          "jp": "砂糖の代わりに、はちみつを入れました。",
+          "romaji": "Satō no kawari ni, hachimitsu o iremashita.",
+          "en": "I added honey instead of sugar."
+        },
+        {
+          "jp": "この部屋は安い代わりに、駅から遠い。",
+          "romaji": "Kono heya wa yasui kawari ni, eki kara tōi.",
+          "en": "This room is cheap, but the trade-off is that it's far from the station."
+        },
+        {
+          "jp": "料理をしてもらう代わりに、私は皿を洗う。",
+          "romaji": "Ryōri o shite morau kawari ni, watashi wa sara o arau.",
+          "en": "In return for having someone cook for me, I wash the dishes."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Use tofu instead of meat.",
+          "question_jp": "肉（　）、豆腐を使う。",
+          "sentence_en": "Use tofu instead of meat.",
+          "choices": [
+            "以来",
+            "の代わりに",
+            "からして"
+          ],
+          "choices_raw": [
+            "以来",
+            "の代わりに",
+            "からして"
+          ],
+          "answer": "の代わりに",
+          "answer_raw": "の代わりに"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer describes taking a shift in someone else's place?",
+          "choices": [
+            "同僚のために、今夜は店を休みにする。",
+            "同僚の代わりに、今夜は私が店に出る。",
+            "同僚と一緒に、今夜は私も店に出る。"
+          ],
+          "choices_raw": [
+            "同僚のために、今夜は店を休みにする。",
+            "同僚の代わりに、今夜は私が店に出る。",
+            "同僚と一緒に、今夜は私も店に出る。"
+          ],
+          "answer": "同僚の代わりに、今夜は私が店に出る。",
+          "answer_raw": "同僚の代わりに、今夜は私が店に出る。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "駅は遠い代わりに、家の周りはとても静かだ。",
+          "choices": [
+            "The quiet neighborhood offsets the drawback of the distant station.",
+            "Because the station is near, the neighborhood is noisy.",
+            "The distance to the station causes the house itself to move."
+          ],
+          "choices_raw": [
+            "The quiet neighborhood offsets the drawback of the distant station.",
+            "Because the station is near, the neighborhood is noisy.",
+            "The distance to the station causes the house itself to move."
+          ],
+          "answer": "The quiet neighborhood offsets the drawback of the distant station.",
+          "answer_raw": "The quiet neighborhood offsets the drawback of the distant station."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:toshite",
+      "level": "N3",
+      "title": "In the capacity of",
+      "pattern": "〜として",
+      "category": "Roles",
+      "explanation": "Noun + として indicates a role, capacity, or function. It identifies what someone acts as or what a thing is used as.",
+      "examples": [
+        {
+          "jp": "彼女は通訳として会議に参加した。",
+          "romaji": "Kanojo wa tsūyaku to shite kaigi ni sanka shita.",
+          "en": "She took part in the meeting as an interpreter."
+        },
+        {
+          "jp": "この部屋は倉庫として使っています。",
+          "romaji": "Kono heya wa sōko to shite tsukatte imasu.",
+          "en": "We use this room as a storeroom."
+        },
+        {
+          "jp": "親として、子どもの考えを聞きたい。",
+          "romaji": "Oya to shite, kodomo no kangae o kikitai.",
+          "en": "As a parent, I want to hear what my child thinks."
+        },
+        {
+          "jp": "その経験は教師としての私を変えた。",
+          "romaji": "Sono keiken wa kyōshi to shite no watashi o kaeta.",
+          "en": "That experience changed me as a teacher."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "She is attending in her capacity as a representative.",
+          "question_jp": "彼女は代表（　）出席します。",
+          "sentence_en": "She is attending in her capacity as a representative.",
+          "choices": [
+            "に向けて",
+            "として",
+            "によって"
+          ],
+          "choices_raw": [
+            "に向けて",
+            "として",
+            "によって"
+          ],
+          "answer": "として",
+          "answer_raw": "として"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer presents the speaker's role, rather than the recipient of aid?",
+          "choices": [
+            "案内役のために資料を用意した。",
+            "案内役に対してお礼を言った。",
+            "案内役として旅行者に付き添った。"
+          ],
+          "choices_raw": [
+            "案内役のために資料を用意した。",
+            "案内役に対してお礼を言った。",
+            "案内役として旅行者に付き添った。"
+          ],
+          "answer": "案内役として旅行者に付き添った。",
+          "answer_raw": "案内役として旅行者に付き添った。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "倉庫だった建物は、今は劇場として使われている。",
+          "choices": [
+            "The warehouse and the theater stand in separate buildings.",
+            "The former warehouse now serves as a theater.",
+            "A theater is now being used as a warehouse."
+          ],
+          "choices_raw": [
+            "The warehouse and the theater stand in separate buildings.",
+            "The former warehouse now serves as a theater.",
+            "A theater is now being used as a warehouse."
+          ],
+          "answer": "The former warehouse now serves as a theater.",
+          "answer_raw": "The former warehouse now serves as a theater."
+        }
+      ]
+    },
+    {
+      "id": "grammar:n3:bakari-denaku",
+      "level": "N3",
+      "title": "Not only one thing but another",
+      "pattern": "〜ばかりでなく",
+      "category": "Addition",
+      "explanation": "Use ばかりでなく to add a second point, often marked by も. It adds information rather than expressing the “nothing but” sense of ばかり on its own.",
+      "examples": [
+        {
+          "jp": "この料理はおいしいばかりでなく、作り方も簡単です。",
+          "romaji": "Kono ryōri wa oishii bakari de naku, tsukurikata mo kantan desu.",
+          "en": "This dish is not only tasty but also easy to make."
+        },
+        {
+          "jp": "彼は歌うばかりでなく、自分で曲も作る。",
+          "romaji": "Kare wa utau bakari de naku, jibun de kyoku mo tsukuru.",
+          "en": "He not only sings but also writes his own songs."
+        },
+        {
+          "jp": "地元の人ばかりでなく、旅行者もこの公園を利用する。",
+          "romaji": "Jimoto no hito bakari de naku, ryokōsha mo kono kōen o riyō suru.",
+          "en": "Not only locals but also travelers use this park."
+        },
+        {
+          "jp": "その知らせは家族ばかりでなく、友人たちも喜ばせた。",
+          "romaji": "Sono shirase wa kazoku bakari de naku, yūjintachi mo yorokobaseta.",
+          "en": "The news delighted not only the family but also their friends."
+        }
+      ],
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Not only the price but also the design matters.",
+          "question_jp": "値段（　）、デザインも大切だ。",
+          "sentence_en": "Not only the price but also the design matters.",
+          "choices": [
+            "ばかりでなく",
+            "ばかりなので",
+            "だけのために"
+          ],
+          "choices_raw": [
+            "ばかりでなく",
+            "ばかりなので",
+            "だけのために"
+          ],
+          "answer": "ばかりでなく",
+          "answer_raw": "ばかりでなく"
+        },
+        {
+          "id": 2,
+          "type": "mc_target_usage",
+          "question_en": "Which answer explicitly adds an advantage rather than limiting the effect?",
+          "choices": [
+            "費用は変わらず、時間だけ節約できる。",
+            "時間しか節約できない。",
+            "時間ばかりでなく、費用も節約できる。"
+          ],
+          "choices_raw": [
+            "費用は変わらず、時間だけ節約できる。",
+            "時間しか節約できない。",
+            "時間ばかりでなく、費用も節約できる。"
+          ],
+          "answer": "時間ばかりでなく、費用も節約できる。",
+          "answer_raw": "時間ばかりでなく、費用も節約できる。"
+        },
+        {
+          "id": 3,
+          "type": "mc_meaning",
+          "question_en": "What does the sentence mean in context?",
+          "target_jp": "講師は答えばかりでなく、考え方も説明した。",
+          "choices": [
+            "The lecturer explained the answer but left out the reasoning.",
+            "The lecturer explained the reasoning instead of the answer.",
+            "The lecturer explained both the answer and the reasoning."
+          ],
+          "choices_raw": [
+            "The lecturer explained the answer but left out the reasoning.",
+            "The lecturer explained the reasoning instead of the answer.",
+            "The lecturer explained both the answer and the reasoning."
+          ],
+          "answer": "The lecturer explained both the answer and the reasoning.",
+          "answer_raw": "The lecturer explained both the answer and the reasoning."
+        }
+      ]
+    }
+  ]
+}

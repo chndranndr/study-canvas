@@ -37,6 +37,7 @@ class GrammarJsonDataSource {
             GrammarDatasetMeta(jlptLevel = "N5", lessonCount = 0)
         }
 
+        if (enforceBundledInvariants) require(meta.jlptLevel in StudyLevels.all) { "Unsupported JLPT level: ${meta.jlptLevel}" }
         val lessonsArray = root.optJSONArray("lessons")
             ?: throw IllegalArgumentException("Missing 'lessons' array in grammar dataset")
 
@@ -55,7 +56,11 @@ class GrammarJsonDataSource {
             val level = lessonObj.optString("level").trim()
             require(level.isNotBlank()) { "Lesson '$id' has a blank or missing level" }
             if (enforceBundledInvariants) {
-                require(level == "N5") { "Lesson '$id' level expected 'N5', got '$level'" }
+                require(level == meta.jlptLevel) { "Lesson '$id' level expected '${meta.jlptLevel}', got '$level'" }
+                if (level != "N5") {
+                    val prefix = "grammar:${level.lowercase()}:"
+                    require(id.startsWith(prefix) && id.length > prefix.length) { "Level-scoped lesson ID required: $id" }
+                }
             }
 
             val category = lessonObj.optString("category").trim()
@@ -69,7 +74,7 @@ class GrammarJsonDataSource {
 
             val examplesArray = lessonObj.optJSONArray("examples")
                 ?: throw IllegalArgumentException("Lesson '$id' is missing 'examples' array")
-            if (enforceBundledInvariants) {
+            if (enforceBundledInvariants && level == "N5") {
                 require(examplesArray.length() == 4) {
                     "Lesson '$id' expected exactly 4 examples, found ${examplesArray.length()}"
                 }
@@ -91,16 +96,19 @@ class GrammarJsonDataSource {
 
             val quizArray = lessonObj.optJSONArray("quiz")
                 ?: throw IllegalArgumentException("Lesson '$id' is missing 'quiz' array")
-            if (enforceBundledInvariants) {
+            if (enforceBundledInvariants && level == "N5") {
                 require(quizArray.length() == 3) {
                     "Lesson '$id' expected exactly 3 quizzes, found ${quizArray.length()}"
                 }
             }
 
+            if (enforceBundledInvariants) require(quizArray.length() > 0) { "No curated quizzes in $id" }
+            val quizIds = mutableSetOf<Int>()
             val quizzes = mutableListOf<GrammarQuiz>()
             for (k in 0 until quizArray.length()) {
                 val qObj = quizArray.getJSONObject(k)
                 val quizId = qObj.getInt("id")
+                require(quizIds.add(quizId)) { "Duplicate quiz $id/$quizId" }
                 val type = qObj.optString("type").trim()
                 require(type.isNotBlank()) { "Lesson '$id' quiz $quizId has blank type" }
 
@@ -130,6 +138,12 @@ class GrammarJsonDataSource {
                     "Lesson '$id' quiz $quizId answer_raw '$answerRaw' not found in choices_raw: $choicesRaw"
                 }
 
+                if (enforceBundledInvariants) {
+                    require(choices.size >= 2 && choices.size == choicesRaw.size &&
+                        choices.none { it.isBlank() } && choicesRaw.none { it.isBlank() } &&
+                        choices.distinct().size == choices.size && choicesRaw.distinct().size == choices.size &&
+                        choices.indexOf(answer) == choicesRaw.indexOf(answerRaw)) { "Invalid option mapping for $id/$quizId" }
+                }
                 quizzes.add(
                     GrammarQuiz(
                         id = quizId,

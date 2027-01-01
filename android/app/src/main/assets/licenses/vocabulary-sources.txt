@@ -1,0 +1,27 @@
+N4–N1 vocabulary sources
+
+Study Canvas uses JMdict Japanese–English dictionary data to provide a reading
+and one applicable English sense for selected study-list entries. Dictionary
+copyright: James William Breen and the Electronic Dictionary Research and
+Development Group (EDRDG). JMdict is used under CC BY-SA 4.0.
+https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+https://www.edrdg.org/edrdg/licence.html
+https://creativecommons.org/licenses/by-sa/4.0/
+An offline copy of the license accompanies this file as CC-BY-SA-4.0.txt.
+
+Approximate JLPT study level assignments: Jonathan Waller, Tanos (free lists
+under Creative Commons Attribution; version not specified by the source).
+https://www.tanos.co.uk/jlpt/
+https://www.tanos.co.uk/jlpt/sharing/
+PDF-to-CSV conversion: Bluskyo/JLPT_Vocabulary
+https://github.com/Bluskyo/JLPT_Vocabulary/tree/4358f932937ad0232194a36e9f4f875094910c6b
+JMdict JSON conversion: scriptin/jmdict-simplified (3.6.2+20261228215504)
+https://github.com/scriptin/jmdict-simplified
+
+Changes: spelling/reading pairs were filtered against applicable English
+JMdict senses; unverified/ambiguous joins and duplicates were omitted. Entries
+carry a JMdict ID and sense number; only an excerpt of one sense is shown.
+Study Canvas's adapted vocabulary_n1.json through vocabulary_n4.json are
+distributed under Creative Commons Attribution-ShareAlike 4.0 International;
+the software's separate license does not add restrictions to these files.
+No affiliation with, endorsement by, or claim to an official JLPT syllabus.

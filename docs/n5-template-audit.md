@@ -106,3 +106,46 @@ The last column shows one actual output per lesson. Counts include all bindings,
 | 70 | 40 | 0 | 40 | 160 | My mother can play the guitar. 母はギターができます。 |
 | 71 | 32 | 0 | 32 | 256 | My younger brother can read English. 弟は英語を読むことができます。 |
 | 72 | 32 | 0 | 32 | 512 | My friend can write hiragana. 友達は平仮名が書けます。 |
+
+## N5 curriculum recheck (2027-01-01)
+
+The static lesson cards are separate from the generated template exercises above.
+The N5 pack has **72 lessons, 288 examples, 216 quiz keys, 738 vocabulary cards
+and 80 kanji**. These are counts in this app, not exhaustive official JLPT lists.
+
+- The UI presents choices in their authored order. Previously the first option
+  answered **210 of 216** questions correctly. Existing display/plain-text pairs
+  were sorted together using SHA-256 of the UTF-8 string
+  `<raw lesson id>|<quiz id>|<plain choice>` (ascending digest), without changing
+  the key. Now the correct position counts are **52 / 57 / 51 / 56**.
+- 41 questions also received substantive edits: explicit tense/polarity, topic
+  vs. subject or object, and invitation register where another answer would
+  have been valid. ぐらい ceased to be a false option for an approximate clock
+  time; it remains a valid approximate-duration answer. Eight example sentences
+  or translations were revised, including 一週間(いっしゅうかん).
+- 33 vocabulary cards received corrections. Everyday 四つ, 六つ and 八つ have
+  small っ; 伯父 is おじ, not おじさん. 人 when **counting** people is にん;
+  the nationality suffix is じん. The five cards whose primary readings
+  changed keep their original opaque IDs, so existing writing progress survives.
+  See Japan Foundation's [counter chart](https://www.erin.jpf.go.jp/materials/key-phrases/download/erin_lesson08_key-phrases_explanation_id.pdf)
+  and [Irodori vocabulary](https://www.irodori.jpf.go.jp/assets/data/wordlist_Y.pdf).
+- 気 no longer teaches き as a kun reading. For the common on readings キ/ケ see
+  [Kanjipedia's dictionary entry](https://www.kanjipedia.jp/kanji/0001184900).
+  Readings on the cards are selected for learners, not exhaustive.
+- Restored the missing N5 kanji metadata input to the writing-data builder
+  from Study Canvas’s shipped metadata, with the reading corrections. All
+  **459 ordered paths** across the 80 kanji independently matched the SVG path
+  sequences in [KanjiVG r20260714](https://github.com/KanjiVG/kanjivg/tree/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e).
+  So did the 433 paths across the 148 individual kana/small-kana glyphs. The
+  builder now pins that revision. Path data adapted to JSON from KanjiVG by
+  Ulrich Apel are [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/);
+  attribution and links travel in both writing assets.
+- The raw sources predate this pass. No external textbook exercises were
+  imported. The previous source labels in raw grammar metadata are retained
+  as historical records, not evidence of an independent review of this revision.
+  Automated schema, paired alternatives, kana and stroke checks are not a
+  native-speaker certification or a mock-exam score.
+
+Run `python -m unittest discover -s scripts -p 'test_curriculum_pipeline.py'`
+and `python scripts/curriculum_pipeline.py --level n5 --verify` for the
+offline structural, ID, pinned path ordering and correction regression checks.

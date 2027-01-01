@@ -1,0 +1,428 @@
+{
+  "groups": [
+    {
+      "id": "numbers",
+      "name": "Numbers",
+      "entries": [
+        {
+          "kanji": "一",
+          "reading": "ひとつ / イチ",
+          "meaning": "one"
+        },
+        {
+          "kanji": "円",
+          "reading": "エン",
+          "meaning": "yen; circle"
+        },
+        {
+          "kanji": "九",
+          "reading": "ここのつ / キュウ ク",
+          "meaning": "nine"
+        },
+        {
+          "kanji": "月",
+          "reading": "つき / ゲツ ガツ",
+          "meaning": "month; moon"
+        },
+        {
+          "kanji": "五",
+          "reading": "いつつ / ゴ",
+          "meaning": "five"
+        },
+        {
+          "kanji": "三",
+          "reading": "みっつ / サン",
+          "meaning": "three"
+        },
+        {
+          "kanji": "四",
+          "reading": "よ よん よっつ / シ",
+          "meaning": "four"
+        },
+        {
+          "kanji": "時",
+          "reading": "とき / ジ",
+          "meaning": "time; hour"
+        },
+        {
+          "kanji": "七",
+          "reading": "なな ななつ / シチ",
+          "meaning": "seven"
+        },
+        {
+          "kanji": "十",
+          "reading": "とお / ジュウ",
+          "meaning": "ten"
+        },
+        {
+          "kanji": "人",
+          "reading": "ひと / ジン ニン",
+          "meaning": "person; people"
+        },
+        {
+          "kanji": "千",
+          "reading": "セン",
+          "meaning": "thousand"
+        },
+        {
+          "kanji": "二",
+          "reading": "ふたつ / ニ",
+          "meaning": "two"
+        },
+        {
+          "kanji": "日",
+          "reading": "ひ か / ニチ ジツ",
+          "meaning": "day; sun"
+        },
+        {
+          "kanji": "年",
+          "reading": "とし / ネン",
+          "meaning": "year"
+        },
+        {
+          "kanji": "八",
+          "reading": "やっつ / ハチ",
+          "meaning": "eight"
+        },
+        {
+          "kanji": "半",
+          "reading": "ハン",
+          "meaning": "half"
+        },
+        {
+          "kanji": "百",
+          "reading": "ヒャク",
+          "meaning": "hundred"
+        },
+        {
+          "kanji": "分",
+          "reading": "わかる / ブン フン プン",
+          "meaning": "part; minute; understand"
+        },
+        {
+          "kanji": "本",
+          "reading": "もと / ホン",
+          "meaning": "book; origin; counter for long objects"
+        },
+        {
+          "kanji": "万",
+          "reading": "マン",
+          "meaning": "ten thousand"
+        },
+        {
+          "kanji": "六",
+          "reading": "むっつ / ロク",
+          "meaning": "six"
+        }
+      ]
+    },
+    {
+      "id": "nouns",
+      "name": "Nouns",
+      "entries": [
+        {
+          "kanji": "雨",
+          "reading": "あめ / ウ",
+          "meaning": "rain"
+        },
+        {
+          "kanji": "何",
+          "reading": "なに なん / カ",
+          "meaning": "what"
+        },
+        {
+          "kanji": "火",
+          "reading": "ひ / カ",
+          "meaning": "fire"
+        },
+        {
+          "kanji": "外",
+          "reading": "そと ほか / ガイ",
+          "meaning": "outside; other"
+        },
+        {
+          "kanji": "間",
+          "reading": "あいだ ま / カン ケン",
+          "meaning": "interval; space; between"
+        },
+        {
+          "kanji": "気",
+          "reading": "キ ケ",
+          "meaning": "spirit; feeling; air"
+        },
+        {
+          "kanji": "金",
+          "reading": "かね / キン",
+          "meaning": "money; gold"
+        },
+        {
+          "kanji": "午",
+          "reading": "ゴ",
+          "meaning": "noon"
+        },
+        {
+          "kanji": "後",
+          "reading": "あと うしろ / ゴ コウ",
+          "meaning": "after; behind"
+        },
+        {
+          "kanji": "語",
+          "reading": "かたる / ゴ",
+          "meaning": "language; word"
+        },
+        {
+          "kanji": "校",
+          "reading": "コウ",
+          "meaning": "school"
+        },
+        {
+          "kanji": "国",
+          "reading": "くに / コク",
+          "meaning": "country"
+        },
+        {
+          "kanji": "今",
+          "reading": "いま / コン",
+          "meaning": "now"
+        },
+        {
+          "kanji": "山",
+          "reading": "やま / サン",
+          "meaning": "mountain"
+        },
+        {
+          "kanji": "子",
+          "reading": "こ / シ",
+          "meaning": "child"
+        },
+        {
+          "kanji": "車",
+          "reading": "くるま / シャ",
+          "meaning": "car; vehicle"
+        },
+        {
+          "kanji": "女",
+          "reading": "おんな / ジョ",
+          "meaning": "woman; female"
+        },
+        {
+          "kanji": "上",
+          "reading": "うえ / ジョウ",
+          "meaning": "above; up"
+        },
+        {
+          "kanji": "水",
+          "reading": "みず / スイ",
+          "meaning": "water"
+        },
+        {
+          "kanji": "生",
+          "reading": "いきる うまれる なま / セイ ショウ",
+          "meaning": "life; birth; raw"
+        },
+        {
+          "kanji": "西",
+          "reading": "にし / セイ サイ",
+          "meaning": "west"
+        },
+        {
+          "kanji": "先",
+          "reading": "さき / セン",
+          "meaning": "before; ahead; previous"
+        },
+        {
+          "kanji": "川",
+          "reading": "かわ / セン",
+          "meaning": "river"
+        },
+        {
+          "kanji": "前",
+          "reading": "まえ / ゼン",
+          "meaning": "front; before"
+        },
+        {
+          "kanji": "男",
+          "reading": "おとこ / ダン ナン",
+          "meaning": "man; male"
+        },
+        {
+          "kanji": "中",
+          "reading": "なか / チュウ",
+          "meaning": "inside; middle"
+        },
+        {
+          "kanji": "天",
+          "reading": "テン",
+          "meaning": "sky; heaven"
+        },
+        {
+          "kanji": "電",
+          "reading": "デン",
+          "meaning": "electricity"
+        },
+        {
+          "kanji": "土",
+          "reading": "つち / ド ト",
+          "meaning": "earth; soil"
+        },
+        {
+          "kanji": "東",
+          "reading": "ひがし / トウ",
+          "meaning": "east"
+        },
+        {
+          "kanji": "南",
+          "reading": "みなみ / ナン",
+          "meaning": "south"
+        },
+        {
+          "kanji": "父",
+          "reading": "ちち / フ",
+          "meaning": "father"
+        },
+        {
+          "kanji": "母",
+          "reading": "はは / ボ",
+          "meaning": "mother"
+        },
+        {
+          "kanji": "北",
+          "reading": "きた / ホク",
+          "meaning": "north"
+        },
+        {
+          "kanji": "毎",
+          "reading": "マイ",
+          "meaning": "every"
+        },
+        {
+          "kanji": "名",
+          "reading": "な / メイ",
+          "meaning": "name"
+        },
+        {
+          "kanji": "木",
+          "reading": "き / モク ボク",
+          "meaning": "tree; wood"
+        },
+        {
+          "kanji": "友",
+          "reading": "とも / ユウ",
+          "meaning": "friend"
+        },
+        {
+          "kanji": "話",
+          "reading": "はなし はなす / ワ",
+          "meaning": "talk; story"
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "name": "Verbs",
+      "entries": [
+        {
+          "kanji": "学",
+          "reading": "まなぶ / ガク",
+          "meaning": "study; learning"
+        },
+        {
+          "kanji": "休",
+          "reading": "やすむ / キュウ",
+          "meaning": "rest; day off"
+        },
+        {
+          "kanji": "見",
+          "reading": "みる / ケン",
+          "meaning": "see; look"
+        },
+        {
+          "kanji": "行",
+          "reading": "いく おこなう / コウ ギョウ",
+          "meaning": "go; carry out"
+        },
+        {
+          "kanji": "出",
+          "reading": "でる だす / シュツ",
+          "meaning": "exit; leave; take out"
+        },
+        {
+          "kanji": "書",
+          "reading": "かく / ショ",
+          "meaning": "write"
+        },
+        {
+          "kanji": "食",
+          "reading": "たべる / ショク",
+          "meaning": "eat; food"
+        },
+        {
+          "kanji": "読",
+          "reading": "よむ / ドク",
+          "meaning": "read"
+        },
+        {
+          "kanji": "入",
+          "reading": "はいる いれる / ニュウ",
+          "meaning": "enter; put in"
+        },
+        {
+          "kanji": "聞",
+          "reading": "きく / ブン モン",
+          "meaning": "hear; listen; ask"
+        },
+        {
+          "kanji": "来",
+          "reading": "くる / ライ",
+          "meaning": "come; next"
+        }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "name": "Adjectives",
+      "entries": [
+        {
+          "kanji": "右",
+          "reading": "みぎ / ウ ユウ",
+          "meaning": "right"
+        },
+        {
+          "kanji": "下",
+          "reading": "した / カ ゲ",
+          "meaning": "below; down"
+        },
+        {
+          "kanji": "高",
+          "reading": "たかい / コウ",
+          "meaning": "high; tall; expensive"
+        },
+        {
+          "kanji": "左",
+          "reading": "ひだり / サ",
+          "meaning": "left"
+        },
+        {
+          "kanji": "小",
+          "reading": "ちいさい / ショウ",
+          "meaning": "small"
+        },
+        {
+          "kanji": "大",
+          "reading": "おおきい / ダイ タイ",
+          "meaning": "large; big"
+        },
+        {
+          "kanji": "長",
+          "reading": "ながい / チョウ",
+          "meaning": "long; leader"
+        },
+        {
+          "kanji": "白",
+          "reading": "しろ / ハク",
+          "meaning": "white"
+        }
+      ]
+    }
+  ]
+}

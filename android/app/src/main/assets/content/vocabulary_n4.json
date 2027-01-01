@@ -1,0 +1,5229 @@
+{
+  "level": "N4",
+  "meta": {
+    "source": "Tanos via Bluskyo 4358f932937ad0232194a36e9f4f875094910c6b; JMdict 3.6.2+20261228215504",
+    "license": "CC BY-SA 4.0 (adapted vocabulary data)",
+    "credit": "Jonathan Waller; James William Breen and EDRDG",
+    "source_counts": {
+      "accepted": 579,
+      "already_in_n5": 5,
+      "ambiguous": 11,
+      "invalid_or_fragment": 2,
+      "no_match": 52,
+      "source_rows": 649
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "vocab:n4:あ|あ",
+      "level": "N4",
+      "word": "あ",
+      "reading": "あ",
+      "meaning_en": "ah; oh",
+      "jmdict_id": "2394370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:間|あいだ",
+      "level": "N4",
+      "word": "間",
+      "reading": "あいだ",
+      "meaning_en": "space (between); gap",
+      "jmdict_id": "1215230",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:合う|あう",
+      "level": "N4",
+      "word": "合う",
+      "reading": "あう",
+      "meaning_en": "to come together; to merge",
+      "jmdict_id": "1284430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:赤ん坊|あかんぼう",
+      "level": "N4",
+      "word": "赤ん坊",
+      "reading": "あかんぼう",
+      "meaning_en": "baby; infant",
+      "jmdict_id": "1383310",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:空く|あく",
+      "level": "N4",
+      "word": "空く",
+      "reading": "あく",
+      "meaning_en": "to be vacant; to be available",
+      "jmdict_id": "1586270",
+      "sense": 4
+    },
+    {
+      "id": "vocab:n4:あげる|あげる",
+      "level": "N4",
+      "word": "あげる",
+      "reading": "あげる",
+      "meaning_en": "to give",
+      "jmdict_id": "1352320",
+      "sense": 5
+    },
+    {
+      "id": "vocab:n4:浅い|あさい",
+      "level": "N4",
+      "word": "浅い",
+      "reading": "あさい",
+      "meaning_en": "shallow; superficial",
+      "jmdict_id": "1390800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:味|あじ",
+      "level": "N4",
+      "word": "味",
+      "reading": "あじ",
+      "meaning_en": "flavor; flavour",
+      "jmdict_id": "1526960",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:明日|あす",
+      "level": "N4",
+      "word": "明日",
+      "reading": "あす",
+      "meaning_en": "tomorrow",
+      "jmdict_id": "1584660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:遊び|あそび",
+      "level": "N4",
+      "word": "遊び",
+      "reading": "あそび",
+      "meaning_en": "play; playing",
+      "jmdict_id": "1542070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:集める|あつめる",
+      "level": "N4",
+      "word": "集める",
+      "reading": "あつめる",
+      "meaning_en": "to gather; to collect",
+      "jmdict_id": "1333560",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:謝る|あやまる",
+      "level": "N4",
+      "word": "謝る",
+      "reading": "あやまる",
+      "meaning_en": "to apologize (apologise)",
+      "jmdict_id": "1323010",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:安心|あんしん",
+      "level": "N4",
+      "word": "安心",
+      "reading": "あんしん",
+      "meaning_en": "peace of mind; relief",
+      "jmdict_id": "1153890",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:安全|あんぜん",
+      "level": "N4",
+      "word": "安全",
+      "reading": "あんぜん",
+      "meaning_en": "safety; security",
+      "jmdict_id": "1153930",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:あんな|あんな",
+      "level": "N4",
+      "word": "あんな",
+      "reading": "あんな",
+      "meaning_en": "that sort of; that kind of",
+      "jmdict_id": "1000590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:案内|あんない",
+      "level": "N4",
+      "word": "案内",
+      "reading": "あんない",
+      "meaning_en": "guidance; leading (the way)",
+      "jmdict_id": "1154860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:以下|いか",
+      "level": "N4",
+      "word": "以下",
+      "reading": "いか",
+      "meaning_en": "not exceeding ...; not more than ...",
+      "jmdict_id": "1155060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:以外|いがい",
+      "level": "N4",
+      "word": "以外",
+      "reading": "いがい",
+      "meaning_en": "excluding; except (for)",
+      "jmdict_id": "1155090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:医学|いがく",
+      "level": "N4",
+      "word": "医学",
+      "reading": "いがく",
+      "meaning_en": "medicine; medical science",
+      "jmdict_id": "1159810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:生きる|いきる",
+      "level": "N4",
+      "word": "生きる",
+      "reading": "いきる",
+      "meaning_en": "to live; to exist",
+      "jmdict_id": "1378520",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:意見|いけん",
+      "level": "N4",
+      "word": "意見",
+      "reading": "いけん",
+      "meaning_en": "opinion; view",
+      "jmdict_id": "1156530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:石|いし",
+      "level": "N4",
+      "word": "石",
+      "reading": "いし",
+      "meaning_en": "stone; rock",
+      "jmdict_id": "1382440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:いじめる|いじめる",
+      "level": "N4",
+      "word": "いじめる",
+      "reading": "いじめる",
+      "meaning_en": "to ill-treat; to bully",
+      "jmdict_id": "1195140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:以上|いじょう",
+      "level": "N4",
+      "word": "以上",
+      "reading": "いじょう",
+      "meaning_en": "not less than ...; ... and over",
+      "jmdict_id": "1155120",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:急ぐ|いそぐ",
+      "level": "N4",
+      "word": "急ぐ",
+      "reading": "いそぐ",
+      "meaning_en": "to hurry; to rush",
+      "jmdict_id": "1228650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:致す|いたす",
+      "level": "N4",
+      "word": "致す",
+      "reading": "いたす",
+      "meaning_en": "to do",
+      "jmdict_id": "1421900",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:いただく|いただく",
+      "level": "N4",
+      "word": "いただく",
+      "reading": "いただく",
+      "meaning_en": "to receive; to get",
+      "jmdict_id": "1587290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:一度|いちど",
+      "level": "N4",
+      "word": "一度",
+      "reading": "いちど",
+      "meaning_en": "once; one time",
+      "jmdict_id": "1576250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:一生懸命|いっしょうけんめい",
+      "level": "N4",
+      "word": "一生懸命",
+      "reading": "いっしょうけんめい",
+      "meaning_en": "very hard; with utmost effort",
+      "jmdict_id": "1164010",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:いっぱい|いっぱい",
+      "level": "N4",
+      "word": "いっぱい",
+      "reading": "いっぱい",
+      "meaning_en": "full; filled (with)",
+      "jmdict_id": "1165670",
+      "sense": 3
+    },
+    {
+      "id": "vocab:n4:糸|いと",
+      "level": "N4",
+      "word": "糸",
+      "reading": "いと",
+      "meaning_en": "thread; yarn",
+      "jmdict_id": "1311450",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:以内|いない",
+      "level": "N4",
+      "word": "以内",
+      "reading": "いない",
+      "meaning_en": "within; inside of",
+      "jmdict_id": "1155180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:田舎|いなか",
+      "level": "N4",
+      "word": "田舎",
+      "reading": "いなか",
+      "meaning_en": "rural area; countryside",
+      "jmdict_id": "1442750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:祈る|いのる",
+      "level": "N4",
+      "word": "祈る",
+      "reading": "いのる",
+      "meaning_en": "to pray; to say a prayer",
+      "jmdict_id": "1222770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:植える|うえる",
+      "level": "N4",
+      "word": "植える",
+      "reading": "うえる",
+      "meaning_en": "to plant; to grow",
+      "jmdict_id": "1357250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:うかがう|うかがう",
+      "level": "N4",
+      "word": "うかがう",
+      "reading": "うかがう",
+      "meaning_en": "to peep (through); to peek",
+      "jmdict_id": "1172230",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:受付|うけつけ",
+      "level": "N4",
+      "word": "受付",
+      "reading": "うけつけ",
+      "meaning_en": "reception (desk); information desk",
+      "jmdict_id": "1588060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:受ける|うける",
+      "level": "N4",
+      "word": "受ける",
+      "reading": "うける",
+      "meaning_en": "to receive; to get",
+      "jmdict_id": "1329590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:動く|うごく",
+      "level": "N4",
+      "word": "動く",
+      "reading": "うごく",
+      "meaning_en": "to move; to stir",
+      "jmdict_id": "1451210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:打つ|うつ",
+      "level": "N4",
+      "word": "打つ",
+      "reading": "うつ",
+      "meaning_en": "to hit; to strike",
+      "jmdict_id": "1408810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:美しい|うつくしい",
+      "level": "N4",
+      "word": "美しい",
+      "reading": "うつくしい",
+      "meaning_en": "beautiful; pretty",
+      "jmdict_id": "1486360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:写す|うつす",
+      "level": "N4",
+      "word": "写す",
+      "reading": "うつす",
+      "meaning_en": "to copy; to duplicate",
+      "jmdict_id": "1588320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:移る|うつる",
+      "level": "N4",
+      "word": "移る",
+      "reading": "うつる",
+      "meaning_en": "to move (to another place or state); to change (e.g. of state, affiliation, scenery, etc.)",
+      "jmdict_id": "1158210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:腕|うで",
+      "level": "N4",
+      "word": "腕",
+      "reading": "うで",
+      "meaning_en": "arm",
+      "jmdict_id": "1562850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:うまい|うまい",
+      "level": "N4",
+      "word": "うまい",
+      "reading": "うまい",
+      "meaning_en": "skillful; skilful",
+      "jmdict_id": "1310460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:裏|うら",
+      "level": "N4",
+      "word": "裏",
+      "reading": "うら",
+      "meaning_en": "opposite side; bottom",
+      "jmdict_id": "1550190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:売り場|うりば",
+      "level": "N4",
+      "word": "売り場",
+      "reading": "うりば",
+      "meaning_en": "selling area; counter",
+      "jmdict_id": "1588550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:運転|うんてん",
+      "level": "N4",
+      "word": "運転",
+      "reading": "うんてん",
+      "meaning_en": "operation (of a machine); running",
+      "jmdict_id": "1172830",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:運転手|うんてんしゅ",
+      "level": "N4",
+      "word": "運転手",
+      "reading": "うんてんしゅ",
+      "meaning_en": "driver; chauffeur",
+      "jmdict_id": "1172870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:運動|うんどう",
+      "level": "N4",
+      "word": "運動",
+      "reading": "うんどう",
+      "meaning_en": "exercise; physical training",
+      "jmdict_id": "1172910",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:枝|えだ",
+      "level": "N4",
+      "word": "枝",
+      "reading": "えだ",
+      "meaning_en": "branch; bough",
+      "jmdict_id": "1310530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:選ぶ|えらぶ",
+      "level": "N4",
+      "word": "選ぶ",
+      "reading": "えらぶ",
+      "meaning_en": "to choose; to select",
+      "jmdict_id": "1588730",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:遠慮|えんりょ",
+      "level": "N4",
+      "word": "遠慮",
+      "reading": "えんりょ",
+      "meaning_en": "reserve; constraint",
+      "jmdict_id": "1178450",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:おいでになる|おいでになる",
+      "level": "N4",
+      "word": "おいでになる",
+      "reading": "おいでになる",
+      "meaning_en": "to be",
+      "jmdict_id": "1001180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お祝い|おいわい",
+      "level": "N4",
+      "word": "お祝い",
+      "reading": "おいわい",
+      "meaning_en": "congratulation; congratulations",
+      "jmdict_id": "1612770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:おかげ|おかげ",
+      "level": "N4",
+      "word": "おかげ",
+      "reading": "おかげ",
+      "meaning_en": "grace (of God); benevolence (of Buddha)",
+      "jmdict_id": "1001640",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:おかしい|おかしい",
+      "level": "N4",
+      "word": "おかしい",
+      "reading": "おかしい",
+      "meaning_en": "funny; amusing",
+      "jmdict_id": "1190860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:億|おく",
+      "level": "N4",
+      "word": "億",
+      "reading": "おく",
+      "meaning_en": "hundred million; 100,000,000",
+      "jmdict_id": "1182620",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:屋上|おくじょう",
+      "level": "N4",
+      "word": "屋上",
+      "reading": "おくじょう",
+      "meaning_en": "rooftop",
+      "jmdict_id": "1182710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:贈り物|おくりもの",
+      "level": "N4",
+      "word": "贈り物",
+      "reading": "おくりもの",
+      "meaning_en": "present; gift",
+      "jmdict_id": "1589030",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:送る|おくる",
+      "level": "N4",
+      "word": "送る",
+      "reading": "おくる",
+      "meaning_en": "to send; to dispatch",
+      "jmdict_id": "1402730",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:遅れる|おくれる",
+      "level": "N4",
+      "word": "遅れる",
+      "reading": "おくれる",
+      "meaning_en": "to be late; to be delayed",
+      "jmdict_id": "1589040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:行う|おこなう",
+      "level": "N4",
+      "word": "行う",
+      "reading": "おこなう",
+      "meaning_en": "to perform; to do",
+      "jmdict_id": "1589060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:怒る|おこる",
+      "level": "N4",
+      "word": "怒る",
+      "reading": "おこる",
+      "meaning_en": "to get angry; to get mad",
+      "jmdict_id": "1445690",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お嬢さん|おじょうさん",
+      "level": "N4",
+      "word": "お嬢さん",
+      "reading": "おじょうさん",
+      "meaning_en": "(another's) daughter",
+      "jmdict_id": "1002170",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お宅|おたく",
+      "level": "N4",
+      "word": "お宅",
+      "reading": "おたく",
+      "meaning_en": "your house; your home",
+      "jmdict_id": "1002400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:おっしゃる|おっしゃる",
+      "level": "N4",
+      "word": "おっしゃる",
+      "reading": "おっしゃる",
+      "meaning_en": "to say; to speak",
+      "jmdict_id": "1238840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:夫|おっと",
+      "level": "N4",
+      "word": "夫",
+      "reading": "おっと",
+      "meaning_en": "husband",
+      "jmdict_id": "1496480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:音|おと",
+      "level": "N4",
+      "word": "音",
+      "reading": "おと",
+      "meaning_en": "sound; noise",
+      "jmdict_id": "1576900",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:踊り|おどり",
+      "level": "N4",
+      "word": "踊り",
+      "reading": "おどり",
+      "meaning_en": "dancing; dance",
+      "jmdict_id": "1546880",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:踊る|おどる",
+      "level": "N4",
+      "word": "踊る",
+      "reading": "おどる",
+      "meaning_en": "to dance (orig. a hopping dance)",
+      "jmdict_id": "1538440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:驚く|おどろく",
+      "level": "N4",
+      "word": "驚く",
+      "reading": "おどろく",
+      "meaning_en": "to be surprised; to be taken aback",
+      "jmdict_id": "1238680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お祭り|おまつり",
+      "level": "N4",
+      "word": "お祭り",
+      "reading": "おまつり",
+      "meaning_en": "festival; feast",
+      "jmdict_id": "1604135",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お見舞い|おみまい",
+      "level": "N4",
+      "word": "お見舞い",
+      "reading": "おみまい",
+      "meaning_en": "visit (to someone affected by illness or misfortune); call",
+      "jmdict_id": "1001870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お土産|おみやげ",
+      "level": "N4",
+      "word": "お土産",
+      "reading": "おみやげ",
+      "meaning_en": "local specialty or souvenir bought as a gift while traveling (travelling)",
+      "jmdict_id": "1002500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:思い出す|おもいだす",
+      "level": "N4",
+      "word": "思い出す",
+      "reading": "おもいだす",
+      "meaning_en": "to recall; to remember",
+      "jmdict_id": "1309260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:思う|おもう",
+      "level": "N4",
+      "word": "思う",
+      "reading": "おもう",
+      "meaning_en": "to think; to consider",
+      "jmdict_id": "1589350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:おもちゃ|おもちゃ",
+      "level": "N4",
+      "word": "おもちゃ",
+      "reading": "おもちゃ",
+      "meaning_en": "toy",
+      "jmdict_id": "1217070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:表|おもて",
+      "level": "N4",
+      "word": "表",
+      "reading": "おもて",
+      "meaning_en": "surface",
+      "jmdict_id": "1489340",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:親|おや",
+      "level": "N4",
+      "word": "親",
+      "reading": "おや",
+      "meaning_en": "parent; parents",
+      "jmdict_id": "1365040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:泳ぎ方|およぎかた",
+      "level": "N4",
+      "word": "泳ぎ方",
+      "reading": "およぎかた",
+      "meaning_en": "way of swimming",
+      "jmdict_id": "2005990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:下りる|おりる",
+      "level": "N4",
+      "word": "下りる",
+      "reading": "おりる",
+      "meaning_en": "to descend (e.g. a mountain); to go down",
+      "jmdict_id": "1589500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:折る|おる",
+      "level": "N4",
+      "word": "折る",
+      "reading": "おる",
+      "meaning_en": "to break; to fracture",
+      "jmdict_id": "1385910",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:お礼|おれい",
+      "level": "N4",
+      "word": "お礼",
+      "reading": "おれい",
+      "meaning_en": "thanks; gratitude",
+      "jmdict_id": "1270810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:折れる|おれる",
+      "level": "N4",
+      "word": "折れる",
+      "reading": "おれる",
+      "meaning_en": "to break; to be broken",
+      "jmdict_id": "1385920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:終わり|おわり",
+      "level": "N4",
+      "word": "終わり",
+      "reading": "おわり",
+      "meaning_en": "end; ending",
+      "jmdict_id": "1589590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:海岸|かいがん",
+      "level": "N4",
+      "word": "海岸",
+      "reading": "かいがん",
+      "meaning_en": "seashore; coast",
+      "jmdict_id": "1201280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:会議|かいぎ",
+      "level": "N4",
+      "word": "会議",
+      "reading": "かいぎ",
+      "meaning_en": "meeting; conference",
+      "jmdict_id": "1198360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:会議室|かいぎしつ",
+      "level": "N4",
+      "word": "会議室",
+      "reading": "かいぎしつ",
+      "meaning_en": "conference room; council room",
+      "jmdict_id": "1198380",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:会場|かいじょう",
+      "level": "N4",
+      "word": "会場",
+      "reading": "かいじょう",
+      "meaning_en": "assembly hall; meeting place",
+      "jmdict_id": "1198660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:会話|かいわ",
+      "level": "N4",
+      "word": "会話",
+      "reading": "かいわ",
+      "meaning_en": "conversation; talk",
+      "jmdict_id": "1198880",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:帰り|かえり",
+      "level": "N4",
+      "word": "帰り",
+      "reading": "かえり",
+      "meaning_en": "return; coming back",
+      "jmdict_id": "1221250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:変える|かえる",
+      "level": "N4",
+      "word": "変える",
+      "reading": "かえる",
+      "meaning_en": "to change; to alter",
+      "jmdict_id": "1510650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:科学|かがく",
+      "level": "N4",
+      "word": "科学",
+      "reading": "かがく",
+      "meaning_en": "science",
+      "jmdict_id": "1192700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:鏡|かがみ",
+      "level": "N4",
+      "word": "鏡",
+      "reading": "かがみ",
+      "meaning_en": "mirror; looking-glass",
+      "jmdict_id": "1238550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:飾る|かざる",
+      "level": "N4",
+      "word": "飾る",
+      "reading": "かざる",
+      "meaning_en": "to decorate; to ornament",
+      "jmdict_id": "1357210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:火事|かじ",
+      "level": "N4",
+      "word": "火事",
+      "reading": "かじ",
+      "meaning_en": "fire; conflagration",
+      "jmdict_id": "1193950",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:固い|かたい",
+      "level": "N4",
+      "word": "固い",
+      "reading": "かたい",
+      "meaning_en": "hard; solid",
+      "jmdict_id": "1257110",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:形|かたち",
+      "level": "N4",
+      "word": "形",
+      "reading": "かたち",
+      "meaning_en": "(physical) form; shape",
+      "jmdict_id": "1250220",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:片付ける|かたづける",
+      "level": "N4",
+      "word": "片付ける",
+      "reading": "かたづける",
+      "meaning_en": "to put in order; to tidy up",
+      "jmdict_id": "1511790",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:課長|かちょう",
+      "level": "N4",
+      "word": "課長",
+      "reading": "かちょう",
+      "meaning_en": "section manager; section chief",
+      "jmdict_id": "1195840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:かっこう|かっこう",
+      "level": "N4",
+      "word": "かっこう",
+      "reading": "かっこう",
+      "meaning_en": "common cuckoo (Cuculus canorus)",
+      "jmdict_id": "1206270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:勝つ|かつ",
+      "level": "N4",
+      "word": "勝つ",
+      "reading": "かつ",
+      "meaning_en": "to win; to gain victory",
+      "jmdict_id": "1346150",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:家内|かない",
+      "level": "N4",
+      "word": "家内",
+      "reading": "かない",
+      "meaning_en": "(my) wife",
+      "jmdict_id": "1192420",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:悲しい|かなしい",
+      "level": "N4",
+      "word": "悲しい",
+      "reading": "かなしい",
+      "meaning_en": "sad; miserable",
+      "jmdict_id": "1483190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:必ず|かならず",
+      "level": "N4",
+      "word": "必ず",
+      "reading": "かならず",
+      "meaning_en": "always; without exception",
+      "jmdict_id": "1487400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:彼女|かのじょ",
+      "level": "N4",
+      "word": "彼女",
+      "reading": "かのじょ",
+      "meaning_en": "she; her",
+      "jmdict_id": "1483150",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:壁|かべ",
+      "level": "N4",
+      "word": "壁",
+      "reading": "かべ",
+      "meaning_en": "wall; partition",
+      "jmdict_id": "1509290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:かまう|かまう",
+      "level": "N4",
+      "word": "かまう",
+      "reading": "かまう",
+      "meaning_en": "to keep company; to care for",
+      "jmdict_id": "1279680",
+      "sense": 3
+    },
+    {
+      "id": "vocab:n4:髪|かみ",
+      "level": "N4",
+      "word": "髪",
+      "reading": "かみ",
+      "meaning_en": "hair (on the head)",
+      "jmdict_id": "1477950",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:噛む|かむ",
+      "level": "N4",
+      "word": "噛む",
+      "reading": "かむ",
+      "meaning_en": "to bite",
+      "jmdict_id": "1209240",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:通う|かよう",
+      "level": "N4",
+      "word": "通う",
+      "reading": "かよう",
+      "meaning_en": "to go to and from (a place); to go back and forth between",
+      "jmdict_id": "1432850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:彼|かれ",
+      "level": "N4",
+      "word": "彼",
+      "reading": "かれ",
+      "meaning_en": "he; him",
+      "jmdict_id": "1483070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:彼ら|かれら",
+      "level": "N4",
+      "word": "彼ら",
+      "reading": "かれら",
+      "meaning_en": "they; them",
+      "jmdict_id": "1483090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:乾く|かわく",
+      "level": "N4",
+      "word": "乾く",
+      "reading": "かわく",
+      "meaning_en": "to get dry",
+      "jmdict_id": "1209650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:代わり|かわり",
+      "level": "N4",
+      "word": "代わり",
+      "reading": "かわり",
+      "meaning_en": "substitute; replacement",
+      "jmdict_id": "1590770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:変わる|かわる",
+      "level": "N4",
+      "word": "変わる",
+      "reading": "かわる",
+      "meaning_en": "to change; to be transformed",
+      "jmdict_id": "1510790",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:考える|かんがえる",
+      "level": "N4",
+      "word": "考える",
+      "reading": "かんがえる",
+      "meaning_en": "to think (about, of); to think over",
+      "jmdict_id": "1281020",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:関係|かんけい",
+      "level": "N4",
+      "word": "関係",
+      "reading": "かんけい",
+      "meaning_en": "relation; relationship",
+      "jmdict_id": "1215810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:簡単|かんたん",
+      "level": "N4",
+      "word": "簡単",
+      "reading": "かんたん",
+      "meaning_en": "simple; easy",
+      "jmdict_id": "1214330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:気|き",
+      "level": "N4",
+      "word": "気",
+      "reading": "き",
+      "meaning_en": "spirit; mind",
+      "jmdict_id": "1221520",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:機会|きかい",
+      "level": "N4",
+      "word": "機会",
+      "reading": "きかい",
+      "meaning_en": "chance; opportunity",
+      "jmdict_id": "1220800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:危険|きけん",
+      "level": "N4",
+      "word": "危険",
+      "reading": "きけん",
+      "meaning_en": "danger; peril",
+      "jmdict_id": "1218560",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:聞こえる|きこえる",
+      "level": "N4",
+      "word": "聞こえる",
+      "reading": "きこえる",
+      "meaning_en": "to be heard; to be audible",
+      "jmdict_id": "1591150",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:汽車|きしゃ",
+      "level": "N4",
+      "word": "汽車",
+      "reading": "きしゃ",
+      "meaning_en": "steam locomotive; steam train",
+      "jmdict_id": "1222700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:季節|きせつ",
+      "level": "N4",
+      "word": "季節",
+      "reading": "きせつ",
+      "meaning_en": "season; time of year",
+      "jmdict_id": "1222840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:規則|きそく",
+      "level": "N4",
+      "word": "規則",
+      "reading": "きそく",
+      "meaning_en": "rule; regulation",
+      "jmdict_id": "1223021",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:きっと|きっと",
+      "level": "N4",
+      "word": "きっと",
+      "reading": "きっと",
+      "meaning_en": "surely; undoubtedly",
+      "jmdict_id": "1003430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:絹|きぬ",
+      "level": "N4",
+      "word": "絹",
+      "reading": "きぬ",
+      "meaning_en": "silk",
+      "jmdict_id": "1258710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:厳しい|きびしい",
+      "level": "N4",
+      "word": "厳しい",
+      "reading": "きびしい",
+      "meaning_en": "severe; strict",
+      "jmdict_id": "1262530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:気分|きぶん",
+      "level": "N4",
+      "word": "気分",
+      "reading": "きぶん",
+      "meaning_en": "feeling; mood",
+      "jmdict_id": "1222590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:君|きみ",
+      "level": "N4",
+      "word": "君",
+      "reading": "きみ",
+      "meaning_en": "you; buddy",
+      "jmdict_id": "1247250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:決める|きめる",
+      "level": "N4",
+      "word": "決める",
+      "reading": "きめる",
+      "meaning_en": "to decide; to choose",
+      "jmdict_id": "1254180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:気持ち|きもち",
+      "level": "N4",
+      "word": "気持ち",
+      "reading": "きもち",
+      "meaning_en": "feeling; sensation",
+      "jmdict_id": "1591430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:着物|きもの",
+      "level": "N4",
+      "word": "着物",
+      "reading": "きもの",
+      "meaning_en": "kimono; Japanese traditional clothing (esp. full-length)",
+      "jmdict_id": "1423240",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:客|きゃく",
+      "level": "N4",
+      "word": "客",
+      "reading": "きゃく",
+      "meaning_en": "guest; visitor",
+      "jmdict_id": "1226630",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:急|きゅう",
+      "level": "N4",
+      "word": "急",
+      "reading": "きゅう",
+      "meaning_en": "sudden; abrupt",
+      "jmdict_id": "1228560",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:急行|きゅうこう",
+      "level": "N4",
+      "word": "急行",
+      "reading": "きゅうこう",
+      "meaning_en": "hurrying (to somewhere); rushing",
+      "jmdict_id": "1228690",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:教育|きょういく",
+      "level": "N4",
+      "word": "教育",
+      "reading": "きょういく",
+      "meaning_en": "education; schooling",
+      "jmdict_id": "1236950",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:教会|きょうかい",
+      "level": "N4",
+      "word": "教会",
+      "reading": "きょうかい",
+      "meaning_en": "church; congregation",
+      "jmdict_id": "1237030",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:競争|きょうそう",
+      "level": "N4",
+      "word": "競争",
+      "reading": "きょうそう",
+      "meaning_en": "competition; contest",
+      "jmdict_id": "1234140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:興味|きょうみ",
+      "level": "N4",
+      "word": "興味",
+      "reading": "きょうみ",
+      "meaning_en": "interest (in something); curiosity (about something)",
+      "jmdict_id": "1238410",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:近所|きんじょ",
+      "level": "N4",
+      "word": "近所",
+      "reading": "きんじょ",
+      "meaning_en": "neighbourhood; neighborhood",
+      "jmdict_id": "1242350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:技術|ぎじゅつ",
+      "level": "N4",
+      "word": "技術",
+      "reading": "ぎじゅつ",
+      "meaning_en": "technology; engineering",
+      "jmdict_id": "1225130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:空気|くうき",
+      "level": "N4",
+      "word": "空気",
+      "reading": "くうき",
+      "meaning_en": "air; atmosphere",
+      "jmdict_id": "1245470",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:空港|くうこう",
+      "level": "N4",
+      "word": "空港",
+      "reading": "くうこう",
+      "meaning_en": "airport",
+      "jmdict_id": "1245570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:草|くさ",
+      "level": "N4",
+      "word": "草",
+      "reading": "くさ",
+      "meaning_en": "grass; weed",
+      "jmdict_id": "1401910",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:くださる|くださる",
+      "level": "N4",
+      "word": "くださる",
+      "reading": "くださる",
+      "meaning_en": "to give; to confer",
+      "jmdict_id": "1184280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:首|くび",
+      "level": "N4",
+      "word": "首",
+      "reading": "くび",
+      "meaning_en": "neck",
+      "jmdict_id": "1592270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:雲|くも",
+      "level": "N4",
+      "word": "雲",
+      "reading": "くも",
+      "meaning_en": "cloud",
+      "jmdict_id": "1173100",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:比べる|くらべる",
+      "level": "N4",
+      "word": "比べる",
+      "reading": "くらべる",
+      "meaning_en": "to compare; to make a comparison (between)",
+      "jmdict_id": "1483540",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:くれる|くれる",
+      "level": "N4",
+      "word": "くれる",
+      "reading": "くれる",
+      "meaning_en": "to give; to let (one) have",
+      "jmdict_id": "1269130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:暮れる|くれる",
+      "level": "N4",
+      "word": "暮れる",
+      "reading": "くれる",
+      "meaning_en": "to get dark; to grow dark",
+      "jmdict_id": "1514960",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:君|くん",
+      "level": "N4",
+      "word": "君",
+      "reading": "くん",
+      "meaning_en": "Mr; master",
+      "jmdict_id": "1247260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:具合|ぐあい",
+      "level": "N4",
+      "word": "具合",
+      "reading": "ぐあい",
+      "meaning_en": "condition; state",
+      "jmdict_id": "1592500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:毛|け",
+      "level": "N4",
+      "word": "毛",
+      "reading": "け",
+      "meaning_en": "hair",
+      "jmdict_id": "1533820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:計画|けいかく",
+      "level": "N4",
+      "word": "計画",
+      "reading": "けいかく",
+      "meaning_en": "plan; project",
+      "jmdict_id": "1252090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:経験|けいけん",
+      "level": "N4",
+      "word": "経験",
+      "reading": "けいけん",
+      "meaning_en": "experience",
+      "jmdict_id": "1251270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:警察|けいさつ",
+      "level": "N4",
+      "word": "警察",
+      "reading": "けいさつ",
+      "meaning_en": "police",
+      "jmdict_id": "1252390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:経済|けいざい",
+      "level": "N4",
+      "word": "経済",
+      "reading": "けいざい",
+      "meaning_en": "economy; economics",
+      "jmdict_id": "1251320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:景色|けしき",
+      "level": "N4",
+      "word": "景色",
+      "reading": "けしき",
+      "meaning_en": "scenery; scene",
+      "jmdict_id": "1250870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:消しゴム|けしゴム",
+      "level": "N4",
+      "word": "消しゴム",
+      "reading": "けしゴム",
+      "meaning_en": "eraser; rubber",
+      "jmdict_id": "1350080",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:決して|けっして",
+      "level": "N4",
+      "word": "決して",
+      "reading": "けっして",
+      "meaning_en": "(not) ever; (not) by any means",
+      "jmdict_id": "1254130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:けれど|けれど",
+      "level": "N4",
+      "word": "けれど",
+      "reading": "けれど",
+      "meaning_en": "but; however",
+      "jmdict_id": "2853889",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:けれども|けれども",
+      "level": "N4",
+      "word": "けれども",
+      "reading": "けれども",
+      "meaning_en": "but; however",
+      "jmdict_id": "2853889",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:研究|けんきゅう",
+      "level": "N4",
+      "word": "研究",
+      "reading": "けんきゅう",
+      "meaning_en": "research; study",
+      "jmdict_id": "1258520",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:研究室|けんきゅうしつ",
+      "level": "N4",
+      "word": "研究室",
+      "reading": "けんきゅうしつ",
+      "meaning_en": "laboratory",
+      "jmdict_id": "1258570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:見物|けんぶつ",
+      "level": "N4",
+      "word": "見物",
+      "reading": "けんぶつ",
+      "meaning_en": "sightseeing; watching",
+      "jmdict_id": "1260000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:下宿|げしゅく",
+      "level": "N4",
+      "word": "下宿",
+      "reading": "げしゅく",
+      "meaning_en": "boarding; lodging",
+      "jmdict_id": "1185290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:原因|げんいん",
+      "level": "N4",
+      "word": "原因",
+      "reading": "げんいん",
+      "meaning_en": "cause; origin",
+      "jmdict_id": "1261190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:子|こ",
+      "level": "N4",
+      "word": "子",
+      "reading": "こ",
+      "meaning_en": "child; kid",
+      "jmdict_id": "1307770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:郊外|こうがい",
+      "level": "N4",
+      "word": "郊外",
+      "reading": "こうがい",
+      "meaning_en": "suburb; residential area on the outskirt of a city",
+      "jmdict_id": "1282490",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:講義|こうぎ",
+      "level": "N4",
+      "word": "講義",
+      "reading": "こうぎ",
+      "meaning_en": "lecture",
+      "jmdict_id": "1282260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:工業|こうぎょう",
+      "level": "N4",
+      "word": "工業",
+      "reading": "こうぎょう",
+      "meaning_en": "(manufacturing) industry",
+      "jmdict_id": "1278040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:高校|こうこう",
+      "level": "N4",
+      "word": "高校",
+      "reading": "こうこう",
+      "meaning_en": "senior high school; high school",
+      "jmdict_id": "1283500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:高校生|こうこうせい",
+      "level": "N4",
+      "word": "高校生",
+      "reading": "こうこうせい",
+      "meaning_en": "senior high school student",
+      "jmdict_id": "1283510",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:工場|こうじょう",
+      "level": "N4",
+      "word": "工場",
+      "reading": "こうじょう",
+      "meaning_en": "factory; plant",
+      "jmdict_id": "1578700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:校長|こうちょう",
+      "level": "N4",
+      "word": "校長",
+      "reading": "こうちょう",
+      "meaning_en": "principal; head teacher",
+      "jmdict_id": "1279590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:交通|こうつう",
+      "level": "N4",
+      "word": "交通",
+      "reading": "こうつう",
+      "meaning_en": "traffic; transportation",
+      "jmdict_id": "1272280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:高等学校|こうとうがっこう",
+      "level": "N4",
+      "word": "高等学校",
+      "reading": "こうとうがっこう",
+      "meaning_en": "senior high school; high school",
+      "jmdict_id": "1283860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:講堂|こうどう",
+      "level": "N4",
+      "word": "講堂",
+      "reading": "こうどう",
+      "meaning_en": "auditorium; lecture hall",
+      "jmdict_id": "1282340",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:公務員|こうむいん",
+      "level": "N4",
+      "word": "公務員",
+      "reading": "こうむいん",
+      "meaning_en": "public employee; government employee",
+      "jmdict_id": "1274820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:国際|こくさい",
+      "level": "N4",
+      "word": "国際",
+      "reading": "こくさい",
+      "meaning_en": "international",
+      "jmdict_id": "1286400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:心|こころ",
+      "level": "N4",
+      "word": "心",
+      "reading": "こころ",
+      "meaning_en": "mind; heart",
+      "jmdict_id": "1360480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:故障|こしょう",
+      "level": "N4",
+      "word": "故障",
+      "reading": "こしょう",
+      "meaning_en": "fault; trouble",
+      "jmdict_id": "1267180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:小鳥|ことり",
+      "level": "N4",
+      "word": "小鳥",
+      "reading": "ことり",
+      "meaning_en": "small bird; little bird",
+      "jmdict_id": "1348530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:細かい|こまかい",
+      "level": "N4",
+      "word": "細かい",
+      "reading": "こまかい",
+      "meaning_en": "small",
+      "jmdict_id": "1295530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:込む|こむ",
+      "level": "N4",
+      "word": "込む",
+      "reading": "こむ",
+      "meaning_en": "to be complex; to be intricate",
+      "jmdict_id": "1593410",
+      "sense": 2
+    },
+    {
+      "id": "vocab:n4:米|こめ",
+      "level": "N4",
+      "word": "米",
+      "reading": "こめ",
+      "meaning_en": "(husked grains of) rice",
+      "jmdict_id": "1508750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:これから|これから",
+      "level": "N4",
+      "word": "これから",
+      "reading": "これから",
+      "meaning_en": "from now on; after this",
+      "jmdict_id": "1004790",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:怖い|こわい",
+      "level": "N4",
+      "word": "怖い",
+      "reading": "こわい",
+      "meaning_en": "scary; frightening",
+      "jmdict_id": "1593480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:壊す|こわす",
+      "level": "N4",
+      "word": "壊す",
+      "reading": "こわす",
+      "meaning_en": "to break; to destroy",
+      "jmdict_id": "1199890",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:壊れる|こわれる",
+      "level": "N4",
+      "word": "壊れる",
+      "reading": "こわれる",
+      "meaning_en": "to be broken; to break",
+      "jmdict_id": "1199900",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:今度|こんど",
+      "level": "N4",
+      "word": "今度",
+      "reading": "こんど",
+      "meaning_en": "this time; now",
+      "jmdict_id": "1289370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:今夜|こんや",
+      "level": "N4",
+      "word": "今夜",
+      "reading": "こんや",
+      "meaning_en": "this evening; tonight",
+      "jmdict_id": "1289520",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ごみ|ごみ",
+      "level": "N4",
+      "word": "ごみ",
+      "reading": "ごみ",
+      "meaning_en": "rubbish; trash",
+      "jmdict_id": "1369900",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:最近|さいきん",
+      "level": "N4",
+      "word": "最近",
+      "reading": "さいきん",
+      "meaning_en": "recently; lately",
+      "jmdict_id": "1293780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:最後|さいご",
+      "level": "N4",
+      "word": "最後",
+      "reading": "さいご",
+      "meaning_en": "end; conclusion",
+      "jmdict_id": "1293810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:最初|さいしょ",
+      "level": "N4",
+      "word": "最初",
+      "reading": "さいしょ",
+      "meaning_en": "beginning; outset",
+      "jmdict_id": "1293990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:坂|さか",
+      "level": "N4",
+      "word": "坂",
+      "reading": "さか",
+      "meaning_en": "slope; incline",
+      "jmdict_id": "1297110",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:盛ん|さかん",
+      "level": "N4",
+      "word": "盛ん",
+      "reading": "さかん",
+      "meaning_en": "prosperous; flourishing",
+      "jmdict_id": "1379750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:探す|さがす",
+      "level": "N4",
+      "word": "探す",
+      "reading": "さがす",
+      "meaning_en": "to search for; to look for",
+      "jmdict_id": "1593670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:下げる|さげる",
+      "level": "N4",
+      "word": "下げる",
+      "reading": "さげる",
+      "meaning_en": "to hang; to suspend",
+      "jmdict_id": "1184170",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:差し上げる|さしあげる",
+      "level": "N4",
+      "word": "差し上げる",
+      "reading": "さしあげる",
+      "meaning_en": "to lift up; to hold up",
+      "jmdict_id": "1291270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:さっき|さっき",
+      "level": "N4",
+      "word": "さっき",
+      "reading": "さっき",
+      "meaning_en": "a short while ago; a moment ago",
+      "jmdict_id": "1005180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:寂しい|さびしい",
+      "level": "N4",
+      "word": "寂しい",
+      "reading": "さびしい",
+      "meaning_en": "lonely (e.g. person, feeling); lonesome",
+      "jmdict_id": "1579720",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:騒ぐ|さわぐ",
+      "level": "N4",
+      "word": "騒ぐ",
+      "reading": "さわぐ",
+      "meaning_en": "to make noise; to make racket",
+      "jmdict_id": "1403040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:触る|さわる",
+      "level": "N4",
+      "word": "触る",
+      "reading": "さわる",
+      "meaning_en": "to touch; to feel",
+      "jmdict_id": "1357980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:産業|さんぎょう",
+      "level": "N4",
+      "word": "産業",
+      "reading": "さんぎょう",
+      "meaning_en": "industry",
+      "jmdict_id": "1303770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:残念|ざんねん",
+      "level": "N4",
+      "word": "残念",
+      "reading": "ざんねん",
+      "meaning_en": "regrettable; unfortunate",
+      "jmdict_id": "1304680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:市|し",
+      "level": "N4",
+      "word": "市",
+      "reading": "し",
+      "meaning_en": "city",
+      "jmdict_id": "1308090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:仕方|しかた",
+      "level": "N4",
+      "word": "仕方",
+      "reading": "しかた",
+      "meaning_en": "way; method",
+      "jmdict_id": "1594110",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:試験|しけん",
+      "level": "N4",
+      "word": "試験",
+      "reading": "しけん",
+      "meaning_en": "examination; exam",
+      "jmdict_id": "1312350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:下着|したぎ",
+      "level": "N4",
+      "word": "下着",
+      "reading": "したぎ",
+      "meaning_en": "underwear; undergarment",
+      "jmdict_id": "1185930",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:支度|したく",
+      "level": "N4",
+      "word": "支度",
+      "reading": "したく",
+      "meaning_en": "preparation; arrangements",
+      "jmdict_id": "1310260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:しっかり|しっかり",
+      "level": "N4",
+      "word": "しっかり",
+      "reading": "しっかり",
+      "meaning_en": "tightly (holding on); firmly",
+      "jmdict_id": "1594400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:失敗|しっぱい",
+      "level": "N4",
+      "word": "失敗",
+      "reading": "しっぱい",
+      "meaning_en": "failure; mistake",
+      "jmdict_id": "1320140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:品物|しなもの",
+      "level": "N4",
+      "word": "品物",
+      "reading": "しなもの",
+      "meaning_en": "article; item",
+      "jmdict_id": "1490670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:しばらく|しばらく",
+      "level": "N4",
+      "word": "しばらく",
+      "reading": "しばらく",
+      "meaning_en": "for a moment; for a minute",
+      "jmdict_id": "1304420",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:島|しま",
+      "level": "N4",
+      "word": "島",
+      "reading": "しま",
+      "meaning_en": "island",
+      "jmdict_id": "1446760",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:市民|しみん",
+      "level": "N4",
+      "word": "市民",
+      "reading": "しみん",
+      "meaning_en": "citizen (of a country); citizenry",
+      "jmdict_id": "1308690",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:社会|しゃかい",
+      "level": "N4",
+      "word": "社会",
+      "reading": "しゃかい",
+      "meaning_en": "society; public",
+      "jmdict_id": "1322700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:社長|しゃちょう",
+      "level": "N4",
+      "word": "社長",
+      "reading": "しゃちょう",
+      "meaning_en": "company president; manager",
+      "jmdict_id": "1322920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:習慣|しゅうかん",
+      "level": "N4",
+      "word": "習慣",
+      "reading": "しゅうかん",
+      "meaning_en": "habit",
+      "jmdict_id": "1333090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:出席|しゅっせき",
+      "level": "N4",
+      "word": "出席",
+      "reading": "しゅっせき",
+      "meaning_en": "attendance; presence",
+      "jmdict_id": "1339460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:出発|しゅっぱつ",
+      "level": "N4",
+      "word": "出発",
+      "reading": "しゅっぱつ",
+      "meaning_en": "departure; leaving",
+      "jmdict_id": "1340000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:趣味|しゅみ",
+      "level": "N4",
+      "word": "趣味",
+      "reading": "しゅみ",
+      "meaning_en": "hobby; pastime",
+      "jmdict_id": "1329000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:紹介|しょうかい",
+      "level": "N4",
+      "word": "紹介",
+      "reading": "しょうかい",
+      "meaning_en": "introduction; presentation",
+      "jmdict_id": "1351430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:小学校|しょうがっこう",
+      "level": "N4",
+      "word": "小学校",
+      "reading": "しょうがっこう",
+      "meaning_en": "primary school; elementary school",
+      "jmdict_id": "1347870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:小説|しょうせつ",
+      "level": "N4",
+      "word": "小説",
+      "reading": "しょうせつ",
+      "meaning_en": "novel; story",
+      "jmdict_id": "1348430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:招待|しょうたい",
+      "level": "N4",
+      "word": "招待",
+      "reading": "しょうたい",
+      "meaning_en": "invitation",
+      "jmdict_id": "1349610",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:承知|しょうち",
+      "level": "N4",
+      "word": "承知",
+      "reading": "しょうち",
+      "meaning_en": "knowledge; awareness",
+      "jmdict_id": "1349480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:将来|しょうらい",
+      "level": "N4",
+      "word": "将来",
+      "reading": "しょうらい",
+      "meaning_en": "future; (future) prospects",
+      "jmdict_id": "1347710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:食事|しょくじ",
+      "level": "N4",
+      "word": "食事",
+      "reading": "しょくじ",
+      "meaning_en": "meal (e.g. lunch, dinner)",
+      "jmdict_id": "1358490",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:食料品|しょくりょうひん",
+      "level": "N4",
+      "word": "食料品",
+      "reading": "しょくりょうひん",
+      "meaning_en": "foodstuff; groceries",
+      "jmdict_id": "1358680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:知らせる|しらせる",
+      "level": "N4",
+      "word": "知らせる",
+      "reading": "しらせる",
+      "meaning_en": "to notify; to advise",
+      "jmdict_id": "1420410",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:調べる|しらべる",
+      "level": "N4",
+      "word": "調べる",
+      "reading": "しらべる",
+      "meaning_en": "to examine; to look up",
+      "jmdict_id": "1429060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:親切|しんせつ",
+      "level": "N4",
+      "word": "親切",
+      "reading": "しんせつ",
+      "meaning_en": "kind; gentle",
+      "jmdict_id": "1365250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:心配|しんぱい",
+      "level": "N4",
+      "word": "心配",
+      "reading": "しんぱい",
+      "meaning_en": "worry; concern",
+      "jmdict_id": "1360930",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:新聞社|しんぶんしゃ",
+      "level": "N4",
+      "word": "新聞社",
+      "reading": "しんぶんしゃ",
+      "meaning_en": "newspaper company",
+      "jmdict_id": "1362400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:字|じ",
+      "level": "N4",
+      "word": "字",
+      "reading": "じ",
+      "meaning_en": "character (esp. kanji); letter",
+      "jmdict_id": "1315130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:事故|じこ",
+      "level": "N4",
+      "word": "事故",
+      "reading": "じこ",
+      "meaning_en": "accident; incident",
+      "jmdict_id": "1313850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:地震|じしん",
+      "level": "N4",
+      "word": "地震",
+      "reading": "じしん",
+      "meaning_en": "earthquake",
+      "jmdict_id": "1421210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:時代|じだい",
+      "level": "N4",
+      "word": "時代",
+      "reading": "じだい",
+      "meaning_en": "period; epoch",
+      "jmdict_id": "1316300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:辞典|じてん",
+      "level": "N4",
+      "word": "辞典",
+      "reading": "じてん",
+      "meaning_en": "dictionary; lexicon",
+      "jmdict_id": "1595270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:事務所|じむしょ",
+      "level": "N4",
+      "word": "事務所",
+      "reading": "じむしょ",
+      "meaning_en": "office",
+      "jmdict_id": "1314400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:住所|じゅうしょ",
+      "level": "N4",
+      "word": "住所",
+      "reading": "じゅうしょ",
+      "meaning_en": "address (of a home, business, etc.); residence",
+      "jmdict_id": "1334080",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:柔道|じゅうどう",
+      "level": "N4",
+      "word": "柔道",
+      "reading": "じゅうどう",
+      "meaning_en": "judo",
+      "jmdict_id": "1335440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:十分|じゅうぶん",
+      "level": "N4",
+      "word": "十分",
+      "reading": "じゅうぶん",
+      "meaning_en": "enough; sufficient",
+      "jmdict_id": "1335080",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:準備|じゅんび",
+      "level": "N4",
+      "word": "準備",
+      "reading": "じゅんび",
+      "meaning_en": "preparation; arrangements",
+      "jmdict_id": "1341670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:自由|じゆう",
+      "level": "N4",
+      "word": "自由",
+      "reading": "じゆう",
+      "meaning_en": "freedom; liberty",
+      "jmdict_id": "1318720",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:女性|じょせい",
+      "level": "N4",
+      "word": "女性",
+      "reading": "じょせい",
+      "meaning_en": "woman; female",
+      "jmdict_id": "1345250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:人口|じんこう",
+      "level": "N4",
+      "word": "人口",
+      "reading": "じんこう",
+      "meaning_en": "population",
+      "jmdict_id": "1367300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:神社|じんじゃ",
+      "level": "N4",
+      "word": "神社",
+      "reading": "じんじゃ",
+      "meaning_en": "Shinto shrine",
+      "jmdict_id": "1364670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:水泳|すいえい",
+      "level": "N4",
+      "word": "水泳",
+      "reading": "すいえい",
+      "meaning_en": "swimming",
+      "jmdict_id": "1371320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:水道|すいどう",
+      "level": "N4",
+      "word": "水道",
+      "reading": "すいどう",
+      "meaning_en": "water supply; water service",
+      "jmdict_id": "1371920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:数学|すうがく",
+      "level": "N4",
+      "word": "数学",
+      "reading": "すうがく",
+      "meaning_en": "mathematics",
+      "jmdict_id": "1372980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:過ぎる|すぎる",
+      "level": "N4",
+      "word": "過ぎる",
+      "reading": "すぎる",
+      "meaning_en": "to pass through; to pass by",
+      "jmdict_id": "1195970",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:凄い|すごい",
+      "level": "N4",
+      "word": "凄い",
+      "reading": "すごい",
+      "meaning_en": "terrible; dreadful",
+      "jmdict_id": "1374550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:進む|すすむ",
+      "level": "N4",
+      "word": "進む",
+      "reading": "すすむ",
+      "meaning_en": "to advance (spatially); to go forward",
+      "jmdict_id": "1365980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:すっかり|すっかり",
+      "level": "N4",
+      "word": "すっかり",
+      "reading": "すっかり",
+      "meaning_en": "all; completely",
+      "jmdict_id": "1006110",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:すっと|すっと",
+      "level": "N4",
+      "word": "すっと",
+      "reading": "すっと",
+      "meaning_en": "straight; quickly",
+      "jmdict_id": "1006140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:捨てる|すてる",
+      "level": "N4",
+      "word": "捨てる",
+      "reading": "すてる",
+      "meaning_en": "to throw away; to cast away",
+      "jmdict_id": "1322320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:砂|すな",
+      "level": "N4",
+      "word": "砂",
+      "reading": "すな",
+      "meaning_en": "sand; grit",
+      "jmdict_id": "1291500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:滑る|すべる",
+      "level": "N4",
+      "word": "滑る",
+      "reading": "すべる",
+      "meaning_en": "to slide; to glide",
+      "jmdict_id": "1208640",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:隅|すみ",
+      "level": "N4",
+      "word": "隅",
+      "reading": "すみ",
+      "meaning_en": "corner; nook",
+      "jmdict_id": "1246440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:済む|すむ",
+      "level": "N4",
+      "word": "済む",
+      "reading": "すむ",
+      "meaning_en": "to finish; to end",
+      "jmdict_id": "1295070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:すり|すり",
+      "level": "N4",
+      "word": "すり",
+      "reading": "すり",
+      "meaning_en": "pickpocket",
+      "jmdict_id": "1567450",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:すると|すると",
+      "level": "N4",
+      "word": "すると",
+      "reading": "すると",
+      "meaning_en": "(and) then; and",
+      "jmdict_id": "1006280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ずいぶん|ずいぶん",
+      "level": "N4",
+      "word": "ずいぶん",
+      "reading": "ずいぶん",
+      "meaning_en": "very; extremely",
+      "jmdict_id": "1372800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:生活|せいかつ",
+      "level": "N4",
+      "word": "生活",
+      "reading": "せいかつ",
+      "meaning_en": "life; living",
+      "jmdict_id": "1378860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:生産|せいさん",
+      "level": "N4",
+      "word": "生産",
+      "reading": "せいさん",
+      "meaning_en": "production; manufacture",
+      "jmdict_id": "1378990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:政治|せいじ",
+      "level": "N4",
+      "word": "政治",
+      "reading": "せいじ",
+      "meaning_en": "politics; government",
+      "jmdict_id": "1375970",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:西洋|せいよう",
+      "level": "N4",
+      "word": "西洋",
+      "reading": "せいよう",
+      "meaning_en": "the West; the Occident",
+      "jmdict_id": "1381100",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:世界|せかい",
+      "level": "N4",
+      "word": "世界",
+      "reading": "せかい",
+      "meaning_en": "the world; society",
+      "jmdict_id": "1373860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:席|せき",
+      "level": "N4",
+      "word": "席",
+      "reading": "せき",
+      "meaning_en": "seat",
+      "jmdict_id": "1382250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:説明|せつめい",
+      "level": "N4",
+      "word": "説明",
+      "reading": "せつめい",
+      "meaning_en": "explanation; exposition",
+      "jmdict_id": "1386460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:背中|せなか",
+      "level": "N4",
+      "word": "背中",
+      "reading": "せなか",
+      "meaning_en": "back (of the body)",
+      "jmdict_id": "1472800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:世話|せわ",
+      "level": "N4",
+      "word": "世話",
+      "reading": "せわ",
+      "meaning_en": "care; looking after",
+      "jmdict_id": "1374300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:線|せん",
+      "level": "N4",
+      "word": "線",
+      "reading": "せん",
+      "meaning_en": "line; stripe",
+      "jmdict_id": "1391780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:戦争|せんそう",
+      "level": "N4",
+      "word": "戦争",
+      "reading": "せんそう",
+      "meaning_en": "war",
+      "jmdict_id": "1390360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:先輩|せんぱい",
+      "level": "N4",
+      "word": "先輩",
+      "reading": "せんぱい",
+      "meaning_en": "senior (at school, work, etc.); superior",
+      "jmdict_id": "1388410",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:相談|そうだん",
+      "level": "N4",
+      "word": "相談",
+      "reading": "そうだん",
+      "meaning_en": "consultation; discussion",
+      "jmdict_id": "1401210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:育てる|そだてる",
+      "level": "N4",
+      "word": "育てる",
+      "reading": "そだてる",
+      "meaning_en": "to raise; to rear",
+      "jmdict_id": "1160570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:卒業|そつぎょう",
+      "level": "N4",
+      "word": "卒業",
+      "reading": "そつぎょう",
+      "meaning_en": "graduation; completion (of a course)",
+      "jmdict_id": "1405890",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:祖父|そふ",
+      "level": "N4",
+      "word": "祖父",
+      "reading": "そふ",
+      "meaning_en": "grandfather",
+      "jmdict_id": "1396840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:祖母|そぼ",
+      "level": "N4",
+      "word": "祖母",
+      "reading": "そぼ",
+      "meaning_en": "grandmother",
+      "jmdict_id": "1396860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:それで|それで",
+      "level": "N4",
+      "word": "それで",
+      "reading": "それで",
+      "meaning_en": "so; therefore",
+      "jmdict_id": "1007000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:それに|それに",
+      "level": "N4",
+      "word": "それに",
+      "reading": "それに",
+      "meaning_en": "besides; in addition",
+      "jmdict_id": "1007040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:それほど|それほど",
+      "level": "N4",
+      "word": "それほど",
+      "reading": "それほど",
+      "meaning_en": "to that degree; to that extent",
+      "jmdict_id": "1007060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:そろそろ|そろそろ",
+      "level": "N4",
+      "word": "そろそろ",
+      "reading": "そろそろ",
+      "meaning_en": "soon; before long",
+      "jmdict_id": "1345605",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:そんな|そんな",
+      "level": "N4",
+      "word": "そんな",
+      "reading": "そんな",
+      "meaning_en": "such; that sort of",
+      "jmdict_id": "1007130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:そんなに|そんなに",
+      "level": "N4",
+      "word": "そんなに",
+      "reading": "そんなに",
+      "meaning_en": "so much; so",
+      "jmdict_id": "2008740",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:退院|たいいん",
+      "level": "N4",
+      "word": "退院",
+      "reading": "たいいん",
+      "meaning_en": "leaving hospital; discharge from hospital",
+      "jmdict_id": "1411300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:たいてい|たいてい",
+      "level": "N4",
+      "word": "たいてい",
+      "reading": "たいてい",
+      "meaning_en": "mostly; ordinarily",
+      "jmdict_id": "1414580",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:台風|たいふう",
+      "level": "N4",
+      "word": "台風",
+      "reading": "たいふう",
+      "meaning_en": "typhoon; hurricane",
+      "jmdict_id": "1596780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:倒れる|たおれる",
+      "level": "N4",
+      "word": "倒れる",
+      "reading": "たおれる",
+      "meaning_en": "to fall (over, down); to collapse",
+      "jmdict_id": "1445790",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:確か|たしか",
+      "level": "N4",
+      "word": "確か",
+      "reading": "たしか",
+      "meaning_en": "sure; certain",
+      "jmdict_id": "1596930",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:足す|たす",
+      "level": "N4",
+      "word": "足す",
+      "reading": "たす",
+      "meaning_en": "to add (numbers)",
+      "jmdict_id": "1404700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:尋ねる|たずねる",
+      "level": "N4",
+      "word": "尋ねる",
+      "reading": "たずねる",
+      "meaning_en": "to ask; to enquire",
+      "jmdict_id": "1369940",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:訪ねる|たずねる",
+      "level": "N4",
+      "word": "訪ねる",
+      "reading": "たずねる",
+      "meaning_en": "to visit; to call on",
+      "jmdict_id": "1518070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:畳|たたみ",
+      "level": "N4",
+      "word": "畳",
+      "reading": "たたみ",
+      "meaning_en": "tatami mat",
+      "jmdict_id": "1356750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:正しい|ただしい",
+      "level": "N4",
+      "word": "正しい",
+      "reading": "ただしい",
+      "meaning_en": "right; correct",
+      "jmdict_id": "1376600",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:建てる|たてる",
+      "level": "N4",
+      "word": "建てる",
+      "reading": "たてる",
+      "meaning_en": "to build; to construct",
+      "jmdict_id": "1257330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:立てる|たてる",
+      "level": "N4",
+      "word": "立てる",
+      "reading": "たてる",
+      "meaning_en": "to stand (something) up; to put upright",
+      "jmdict_id": "1551530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:例えば|たとえば",
+      "level": "N4",
+      "word": "例えば",
+      "reading": "たとえば",
+      "meaning_en": "for example; for instance",
+      "jmdict_id": "1556370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:棚|たな",
+      "level": "N4",
+      "word": "棚",
+      "reading": "たな",
+      "meaning_en": "shelf; ledge",
+      "jmdict_id": "1416700",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:楽しみ|たのしみ",
+      "level": "N4",
+      "word": "楽しみ",
+      "reading": "たのしみ",
+      "meaning_en": "enjoyment; pleasure",
+      "jmdict_id": "1207250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:たまに|たまに",
+      "level": "N4",
+      "word": "たまに",
+      "reading": "たまに",
+      "meaning_en": "occasionally; once in a while",
+      "jmdict_id": "1634500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:為|ため",
+      "level": "N4",
+      "word": "為",
+      "reading": "ため",
+      "meaning_en": "good; advantage",
+      "jmdict_id": "1157080",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:足りる|たりる",
+      "level": "N4",
+      "word": "足りる",
+      "reading": "たりる",
+      "meaning_en": "to be sufficient; to be enough",
+      "jmdict_id": "1404740",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:大学生|だいがくせい",
+      "level": "N4",
+      "word": "大学生",
+      "reading": "だいがくせい",
+      "meaning_en": "university student; college student",
+      "jmdict_id": "1413260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:大事|だいじ",
+      "level": "N4",
+      "word": "大事",
+      "reading": "だいじ",
+      "meaning_en": "important; serious",
+      "jmdict_id": "1413940",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:大体|だいたい",
+      "level": "N4",
+      "word": "大体",
+      "reading": "だいたい",
+      "meaning_en": "generally; on the whole",
+      "jmdict_id": "1414470",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:大分|だいぶ",
+      "level": "N4",
+      "word": "大分",
+      "reading": "だいぶ",
+      "meaning_en": "considerably; greatly",
+      "jmdict_id": "1414920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:だから|だから",
+      "level": "N4",
+      "word": "だから",
+      "reading": "だから",
+      "meaning_en": "so; therefore",
+      "jmdict_id": "1007310",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:だめ|だめ",
+      "level": "N4",
+      "word": "だめ",
+      "reading": "だめ",
+      "meaning_en": "no good; not serving its purpose",
+      "jmdict_id": "1409110",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:男性|だんせい",
+      "level": "N4",
+      "word": "男性",
+      "reading": "だんせい",
+      "meaning_en": "man; male",
+      "jmdict_id": "1420160",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:暖房|だんぼう",
+      "level": "N4",
+      "word": "暖房",
+      "reading": "だんぼう",
+      "meaning_en": "(indoor) heating",
+      "jmdict_id": "1419860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:血|ち",
+      "level": "N4",
+      "word": "血",
+      "reading": "ち",
+      "meaning_en": "blood",
+      "jmdict_id": "1255060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:力|ちから",
+      "level": "N4",
+      "word": "力",
+      "reading": "ちから",
+      "meaning_en": "force; strength",
+      "jmdict_id": "1554820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ちっとも|ちっとも",
+      "level": "N4",
+      "word": "ちっとも",
+      "reading": "ちっとも",
+      "meaning_en": "(not) at all; (not) a bit",
+      "jmdict_id": "1007560",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ちゃん|ちゃん",
+      "level": "N4",
+      "word": "ちゃん",
+      "reading": "ちゃん",
+      "meaning_en": "suffix for familiar person",
+      "jmdict_id": "1007660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:注意|ちゅうい",
+      "level": "N4",
+      "word": "注意",
+      "reading": "ちゅうい",
+      "meaning_en": "attention; notice",
+      "jmdict_id": "1426530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:中学校|ちゅうがっこう",
+      "level": "N4",
+      "word": "中学校",
+      "reading": "ちゅうがっこう",
+      "meaning_en": "junior high school; middle school",
+      "jmdict_id": "1423650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:注射|ちゅうしゃ",
+      "level": "N4",
+      "word": "注射",
+      "reading": "ちゅうしゃ",
+      "meaning_en": "injection; jab",
+      "jmdict_id": "1426590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:駐車場|ちゅうしゃじょう",
+      "level": "N4",
+      "word": "駐車場",
+      "reading": "ちゅうしゃじょう",
+      "meaning_en": "parking lot; car park",
+      "jmdict_id": "1426920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:地理|ちり",
+      "level": "N4",
+      "word": "地理",
+      "reading": "ちり",
+      "meaning_en": "geography",
+      "jmdict_id": "1421540",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:捕まえる|つかまえる",
+      "level": "N4",
+      "word": "捕まえる",
+      "reading": "つかまえる",
+      "meaning_en": "to catch; to capture",
+      "jmdict_id": "1597780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:つき|つき",
+      "level": "N4",
+      "word": "つき",
+      "reading": "つき",
+      "meaning_en": "luck",
+      "jmdict_id": "1583630",
+      "sense": 4
+    },
+    {
+      "id": "vocab:n4:付く|つく",
+      "level": "N4",
+      "word": "付く",
+      "reading": "つく",
+      "meaning_en": "to be attached; to be connected with",
+      "jmdict_id": "1495740",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:漬ける|つける",
+      "level": "N4",
+      "word": "漬ける",
+      "reading": "つける",
+      "meaning_en": "to soak (in); to steep",
+      "jmdict_id": "1433680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:都合|つごう",
+      "level": "N4",
+      "word": "都合",
+      "reading": "つごう",
+      "meaning_en": "circumstances; condition",
+      "jmdict_id": "1444980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:伝える|つたえる",
+      "level": "N4",
+      "word": "伝える",
+      "reading": "つたえる",
+      "meaning_en": "to convey; to report",
+      "jmdict_id": "1441870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:包む|つつむ",
+      "level": "N4",
+      "word": "包む",
+      "reading": "つつむ",
+      "meaning_en": "to wrap up; to pack",
+      "jmdict_id": "1584060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:続く|つづく",
+      "level": "N4",
+      "word": "続く",
+      "reading": "つづく",
+      "meaning_en": "to continue; to last",
+      "jmdict_id": "1405790",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:続ける|つづける",
+      "level": "N4",
+      "word": "続ける",
+      "reading": "つづける",
+      "meaning_en": "to continue; to keep up",
+      "jmdict_id": "1405800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:妻|つま",
+      "level": "N4",
+      "word": "妻",
+      "reading": "つま",
+      "meaning_en": "wife",
+      "jmdict_id": "1294330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:つもり|つもり",
+      "level": "N4",
+      "word": "つもり",
+      "reading": "つもり",
+      "meaning_en": "intention; plan",
+      "jmdict_id": "1382980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:釣る|つる",
+      "level": "N4",
+      "word": "釣る",
+      "reading": "つる",
+      "meaning_en": "to fish; to angle",
+      "jmdict_id": "1434120",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:連れる|つれる",
+      "level": "N4",
+      "word": "連れる",
+      "reading": "つれる",
+      "meaning_en": "to take (someone) with one; to bring along",
+      "jmdict_id": "1559290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:丁寧|ていねい",
+      "level": "N4",
+      "word": "丁寧",
+      "reading": "ていねい",
+      "meaning_en": "polite; courteous",
+      "jmdict_id": "1427360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:適当|てきとう",
+      "level": "N4",
+      "word": "適当",
+      "reading": "てきとう",
+      "meaning_en": "suitable; proper",
+      "jmdict_id": "1437450",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:手伝う|てつだう",
+      "level": "N4",
+      "word": "手伝う",
+      "reading": "てつだう",
+      "meaning_en": "to help; to assist",
+      "jmdict_id": "1328190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:手袋|てぶくろ",
+      "level": "N4",
+      "word": "手袋",
+      "reading": "てぶくろ",
+      "meaning_en": "glove; mitten",
+      "jmdict_id": "1328090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:寺|てら",
+      "level": "N4",
+      "word": "寺",
+      "reading": "てら",
+      "meaning_en": "temple (Buddhist)",
+      "jmdict_id": "1315240",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:点|てん",
+      "level": "N4",
+      "word": "点",
+      "reading": "てん",
+      "meaning_en": "dot; spot",
+      "jmdict_id": "1441390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:店員|てんいん",
+      "level": "N4",
+      "word": "店員",
+      "reading": "てんいん",
+      "meaning_en": "employee (of a store); shop assistant",
+      "jmdict_id": "1440670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:天気予報|てんきよほう",
+      "level": "N4",
+      "word": "天気予報",
+      "reading": "てんきよほう",
+      "meaning_en": "weather forecast; weather report",
+      "jmdict_id": "1438770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:展覧会|てんらんかい",
+      "level": "N4",
+      "word": "展覧会",
+      "reading": "てんらんかい",
+      "meaning_en": "exhibition",
+      "jmdict_id": "1440660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:できるだけ|できるだけ",
+      "level": "N4",
+      "word": "できるだけ",
+      "reading": "できるだけ",
+      "meaning_en": "as much as one can; as much as possible",
+      "jmdict_id": "1340460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:電灯|でんとう",
+      "level": "N4",
+      "word": "電灯",
+      "reading": "でんとう",
+      "meaning_en": "electric light",
+      "jmdict_id": "1443660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:電報|でんぽう",
+      "level": "N4",
+      "word": "電報",
+      "reading": "でんぽう",
+      "meaning_en": "telegram",
+      "jmdict_id": "1443760",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:都|と",
+      "level": "N4",
+      "word": "都",
+      "reading": "と",
+      "meaning_en": "Metropolis (of Tokyo); (Tokyo) Metropolitan District",
+      "jmdict_id": "1621470",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:遠く|とおく",
+      "level": "N4",
+      "word": "遠く",
+      "reading": "とおく",
+      "meaning_en": "far away; distant place",
+      "jmdict_id": "1177820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:通る|とおる",
+      "level": "N4",
+      "word": "通る",
+      "reading": "とおる",
+      "meaning_en": "to go by; to go past",
+      "jmdict_id": "1433030",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:特に|とくに",
+      "level": "N4",
+      "word": "特に",
+      "reading": "とくに",
+      "meaning_en": "particularly; especially",
+      "jmdict_id": "1454670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:特別|とくべつ",
+      "level": "N4",
+      "word": "特別",
+      "reading": "とくべつ",
+      "meaning_en": "special; particular",
+      "jmdict_id": "1455280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:途中|とちゅう",
+      "level": "N4",
+      "word": "途中",
+      "reading": "とちゅう",
+      "meaning_en": "on the way; en route",
+      "jmdict_id": "1582200",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:特急|とっきゅう",
+      "level": "N4",
+      "word": "特急",
+      "reading": "とっきゅう",
+      "meaning_en": "limited express (train for which a limited-express ticket is required)",
+      "jmdict_id": "1454750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:届ける|とどける",
+      "level": "N4",
+      "word": "届ける",
+      "reading": "とどける",
+      "meaning_en": "to deliver; to forward",
+      "jmdict_id": "1457210",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:泊まる|とまる",
+      "level": "N4",
+      "word": "泊まる",
+      "reading": "とまる",
+      "meaning_en": "to stay at (e.g. hotel)",
+      "jmdict_id": "1474850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:止める|とめる",
+      "level": "N4",
+      "word": "止める",
+      "reading": "とめる",
+      "meaning_en": "to stop; to turn off",
+      "jmdict_id": "1310670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:取り替える|とりかえる",
+      "level": "N4",
+      "word": "取り替える",
+      "reading": "とりかえる",
+      "meaning_en": "to exchange; to swap",
+      "jmdict_id": "1326830",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:道具|どうぐ",
+      "level": "N4",
+      "word": "道具",
+      "reading": "どうぐ",
+      "meaning_en": "tool; implement",
+      "jmdict_id": "1454180",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:動物園|どうぶつえん",
+      "level": "N4",
+      "word": "動物園",
+      "reading": "どうぶつえん",
+      "meaning_en": "zoo; zoological gardens",
+      "jmdict_id": "1451490",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:泥棒|どろぼう",
+      "level": "N4",
+      "word": "泥棒",
+      "reading": "どろぼう",
+      "meaning_en": "thief; burglar",
+      "jmdict_id": "1599340",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:どんどん|どんどん",
+      "level": "N4",
+      "word": "どんどん",
+      "reading": "どんどん",
+      "meaning_en": "drumming (noise); beating",
+      "jmdict_id": "1009320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:直す|なおす",
+      "level": "N4",
+      "word": "直す",
+      "reading": "なおす",
+      "meaning_en": "to repair; to mend",
+      "jmdict_id": "1599390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:治る|なおる",
+      "level": "N4",
+      "word": "治る",
+      "reading": "なおる",
+      "meaning_en": "to get better; to get well",
+      "jmdict_id": "1599400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:直る|なおる",
+      "level": "N4",
+      "word": "直る",
+      "reading": "なおる",
+      "meaning_en": "to get mended; to be repaired",
+      "jmdict_id": "2846390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:中々|なかなか",
+      "level": "N4",
+      "word": "中々",
+      "reading": "なかなか",
+      "meaning_en": "very; considerably",
+      "jmdict_id": "1599420",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:泣く|なく",
+      "level": "N4",
+      "word": "泣く",
+      "reading": "なく",
+      "meaning_en": "to cry; to shed tears",
+      "jmdict_id": "1229840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:亡くなる|なくなる",
+      "level": "N4",
+      "word": "亡くなる",
+      "reading": "なくなる",
+      "meaning_en": "to die; to pass away",
+      "jmdict_id": "1518540",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:無くなる|なくなる",
+      "level": "N4",
+      "word": "無くなる",
+      "reading": "なくなる",
+      "meaning_en": "to be lost (e.g. luggage); to be missing",
+      "jmdict_id": "1529550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:投げる|なげる",
+      "level": "N4",
+      "word": "投げる",
+      "reading": "なげる",
+      "meaning_en": "to throw; to hurl",
+      "jmdict_id": "1447000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:なさる|なさる",
+      "level": "N4",
+      "word": "なさる",
+      "reading": "なさる",
+      "meaning_en": "to do",
+      "jmdict_id": "1157090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:鳴る|なる",
+      "level": "N4",
+      "word": "鳴る",
+      "reading": "なる",
+      "meaning_en": "to sound; to ring",
+      "jmdict_id": "1532910",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:なるべく|なるべく",
+      "level": "N4",
+      "word": "なるべく",
+      "reading": "なるべく",
+      "meaning_en": "as (much) as possible; as (much) as one can",
+      "jmdict_id": "1375620",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:なるほど|なるほど",
+      "level": "N4",
+      "word": "なるほど",
+      "reading": "なるほど",
+      "meaning_en": "I see; that's right!",
+      "jmdict_id": "1375820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:慣れる|なれる",
+      "level": "N4",
+      "word": "慣れる",
+      "reading": "なれる",
+      "meaning_en": "to get used to; to grow accustomed to",
+      "jmdict_id": "1212670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:二階建て|にかいだて",
+      "level": "N4",
+      "word": "二階建て",
+      "reading": "にかいだて",
+      "meaning_en": "two-storied building",
+      "jmdict_id": "1599800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:苦い|にがい",
+      "level": "N4",
+      "word": "苦い",
+      "reading": "にがい",
+      "meaning_en": "bitter (taste)",
+      "jmdict_id": "1244310",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:逃げる|にげる",
+      "level": "N4",
+      "word": "逃げる",
+      "reading": "にげる",
+      "meaning_en": "to run away; to flee",
+      "jmdict_id": "1450330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:入院|にゅういん",
+      "level": "N4",
+      "word": "入院",
+      "reading": "にゅういん",
+      "meaning_en": "hospitalization; hospitalisation",
+      "jmdict_id": "1465720",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:入学|にゅうがく",
+      "level": "N4",
+      "word": "入学",
+      "reading": "にゅうがく",
+      "meaning_en": "admission (to a school or university); entrance",
+      "jmdict_id": "1465850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:似る|にる",
+      "level": "N4",
+      "word": "似る",
+      "reading": "にる",
+      "meaning_en": "to resemble; to look like",
+      "jmdict_id": "1314600",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:人形|にんぎょう",
+      "level": "N4",
+      "word": "人形",
+      "reading": "にんぎょう",
+      "meaning_en": "doll; puppet",
+      "jmdict_id": "1367120",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:盗む|ぬすむ",
+      "level": "N4",
+      "word": "盗む",
+      "reading": "ぬすむ",
+      "meaning_en": "to steal",
+      "jmdict_id": "1448440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:塗る|ぬる",
+      "level": "N4",
+      "word": "塗る",
+      "reading": "ぬる",
+      "meaning_en": "to paint; to spread",
+      "jmdict_id": "1444270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:熱|ねつ",
+      "level": "N4",
+      "word": "熱",
+      "reading": "ねつ",
+      "meaning_en": "heat",
+      "jmdict_id": "1467710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:寝坊|ねぼう",
+      "level": "N4",
+      "word": "寝坊",
+      "reading": "ねぼう",
+      "meaning_en": "sleeping in late; oversleeping",
+      "jmdict_id": "1360320",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:眠い|ねむい",
+      "level": "N4",
+      "word": "眠い",
+      "reading": "ねむい",
+      "meaning_en": "sleepy; drowsy",
+      "jmdict_id": "1529330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:眠る|ねむる",
+      "level": "N4",
+      "word": "眠る",
+      "reading": "ねむる",
+      "meaning_en": "to sleep",
+      "jmdict_id": "1529390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:残る|のこる",
+      "level": "N4",
+      "word": "残る",
+      "reading": "のこる",
+      "meaning_en": "to remain; to be left",
+      "jmdict_id": "1304510",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:のど|のど",
+      "level": "N4",
+      "word": "のど",
+      "reading": "のど",
+      "meaning_en": "gutter (inner margins of a book)",
+      "jmdict_id": "1600280",
+      "sense": 3
+    },
+    {
+      "id": "vocab:n4:乗り換える|のりかえる",
+      "level": "N4",
+      "word": "乗り換える",
+      "reading": "のりかえる",
+      "meaning_en": "to transfer (trains); to change (bus, train)",
+      "jmdict_id": "1600470",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:乗り物|のりもの",
+      "level": "N4",
+      "word": "乗り物",
+      "reading": "のりもの",
+      "meaning_en": "vehicle; conveyance",
+      "jmdict_id": "1600530",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:葉|は",
+      "level": "N4",
+      "word": "葉",
+      "reading": "は",
+      "meaning_en": "leaf; blade (of grass)",
+      "jmdict_id": "1546550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:拝見|はいけん",
+      "level": "N4",
+      "word": "拝見",
+      "reading": "はいけん",
+      "meaning_en": "seeing; looking at",
+      "jmdict_id": "1472270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:歯医者|はいしゃ",
+      "level": "N4",
+      "word": "歯医者",
+      "reading": "はいしゃ",
+      "meaning_en": "dentist",
+      "jmdict_id": "1313080",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:運ぶ|はこぶ",
+      "level": "N4",
+      "word": "運ぶ",
+      "reading": "はこぶ",
+      "meaning_en": "to carry; to transport",
+      "jmdict_id": "1172660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:始める|はじめる",
+      "level": "N4",
+      "word": "始める",
+      "reading": "はじめる",
+      "meaning_en": "to start; to begin",
+      "jmdict_id": "1307550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:恥ずかしい|はずかしい",
+      "level": "N4",
+      "word": "恥ずかしい",
+      "reading": "はずかしい",
+      "meaning_en": "embarrassing; embarrassed",
+      "jmdict_id": "1421630",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:はっきり|はっきり",
+      "level": "N4",
+      "word": "はっきり",
+      "reading": "はっきり",
+      "meaning_en": "clearly; plainly",
+      "jmdict_id": "1010150",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:発音|はつおん",
+      "level": "N4",
+      "word": "発音",
+      "reading": "はつおん",
+      "meaning_en": "pronunciation",
+      "jmdict_id": "1477170",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:花見|はなみ",
+      "level": "N4",
+      "word": "花見",
+      "reading": "はなみ",
+      "meaning_en": "cherry blossom viewing; flower viewing",
+      "jmdict_id": "1194660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:林|はやし",
+      "level": "N4",
+      "word": "林",
+      "reading": "はやし",
+      "meaning_en": "wood; woods",
+      "jmdict_id": "1555440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:払う|はらう",
+      "level": "N4",
+      "word": "払う",
+      "reading": "はらう",
+      "meaning_en": "to pay (e.g. money, bill)",
+      "jmdict_id": "1501620",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:反対|はんたい",
+      "level": "N4",
+      "word": "反対",
+      "reading": "はんたい",
+      "meaning_en": "opposition; resistance",
+      "jmdict_id": "1480670",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:場合|ばあい",
+      "level": "N4",
+      "word": "場合",
+      "reading": "ばあい",
+      "meaning_en": "case; occasion",
+      "jmdict_id": "1355810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:倍|ばい",
+      "level": "N4",
+      "word": "倍",
+      "reading": "ばい",
+      "meaning_en": "double; twice (as much)",
+      "jmdict_id": "1473230",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:場所|ばしょ",
+      "level": "N4",
+      "word": "場所",
+      "reading": "ばしょ",
+      "meaning_en": "place; location",
+      "jmdict_id": "1355850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:番組|ばんぐみ",
+      "level": "N4",
+      "word": "番組",
+      "reading": "ばんぐみ",
+      "meaning_en": "program (e.g. TV); programme",
+      "jmdict_id": "1482340",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:日|ひ",
+      "level": "N4",
+      "word": "日",
+      "reading": "ひ",
+      "meaning_en": "day; days",
+      "jmdict_id": "1463770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:火|ひ",
+      "level": "N4",
+      "word": "火",
+      "reading": "ひ",
+      "meaning_en": "fire; flame",
+      "jmdict_id": "1193610",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:冷える|ひえる",
+      "level": "N4",
+      "word": "冷える",
+      "reading": "ひえる",
+      "meaning_en": "to grow cold; to get chilly",
+      "jmdict_id": "1556630",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:光|ひかり",
+      "level": "N4",
+      "word": "光",
+      "reading": "ひかり",
+      "meaning_en": "light",
+      "jmdict_id": "1272780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:光る|ひかる",
+      "level": "N4",
+      "word": "光る",
+      "reading": "ひかる",
+      "meaning_en": "to shine; to glitter",
+      "jmdict_id": "1272820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:引き出し|ひきだし",
+      "level": "N4",
+      "word": "引き出し",
+      "reading": "ひきだし",
+      "meaning_en": "drawer",
+      "jmdict_id": "1601650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:引き出す|ひきだす",
+      "level": "N4",
+      "word": "引き出す",
+      "reading": "ひきだす",
+      "meaning_en": "to pull out; to take out",
+      "jmdict_id": "1601660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ひげ|ひげ",
+      "level": "N4",
+      "word": "ひげ",
+      "reading": "ひげ",
+      "meaning_en": "moustache; mustache",
+      "jmdict_id": "1601810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:飛行場|ひこうじょう",
+      "level": "N4",
+      "word": "飛行場",
+      "reading": "ひこうじょう",
+      "meaning_en": "airfield; airport",
+      "jmdict_id": "1485520",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:久しぶり|ひさしぶり",
+      "level": "N4",
+      "word": "久しぶり",
+      "reading": "ひさしぶり",
+      "meaning_en": "a long time (since the last time); first in a long time",
+      "jmdict_id": "1227370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:非常に|ひじょうに",
+      "level": "N4",
+      "word": "非常に",
+      "reading": "ひじょうに",
+      "meaning_en": "very; extremely",
+      "jmdict_id": "1484930",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:引っ越す|ひっこす",
+      "level": "N4",
+      "word": "引っ越す",
+      "reading": "ひっこす",
+      "meaning_en": "to move (house); to change residence",
+      "jmdict_id": "1169340",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:必要|ひつよう",
+      "level": "N4",
+      "word": "必要",
+      "reading": "ひつよう",
+      "meaning_en": "necessary; needed",
+      "jmdict_id": "1487660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ひどい|ひどい",
+      "level": "N4",
+      "word": "ひどい",
+      "reading": "ひどい",
+      "meaning_en": "cruel; heartless",
+      "jmdict_id": "1602060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:開く|ひらく",
+      "level": "N4",
+      "word": "開く",
+      "reading": "ひらく",
+      "meaning_en": "to open; to undo",
+      "jmdict_id": "1202440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:昼間|ひるま",
+      "level": "N4",
+      "word": "昼間",
+      "reading": "ひるま",
+      "meaning_en": "daytime; during the day",
+      "jmdict_id": "1581710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:昼休み|ひるやすみ",
+      "level": "N4",
+      "word": "昼休み",
+      "reading": "ひるやすみ",
+      "meaning_en": "lunch break; noon recess",
+      "jmdict_id": "1426290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:拾う|ひろう",
+      "level": "N4",
+      "word": "拾う",
+      "reading": "ひろう",
+      "meaning_en": "to pick up; to gather",
+      "jmdict_id": "1332570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:美術館|びじゅつかん",
+      "level": "N4",
+      "word": "美術館",
+      "reading": "びじゅつかん",
+      "meaning_en": "art museum; art gallery",
+      "jmdict_id": "1486460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:びっくり|びっくり",
+      "level": "N4",
+      "word": "びっくり",
+      "reading": "びっくり",
+      "meaning_en": "to be surprised; to be amazed",
+      "jmdict_id": "1226360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:増える|ふえる",
+      "level": "N4",
+      "word": "増える",
+      "reading": "ふえる",
+      "meaning_en": "to increase; to multiply",
+      "jmdict_id": "1602440",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:深い|ふかい",
+      "level": "N4",
+      "word": "深い",
+      "reading": "ふかい",
+      "meaning_en": "deep (hole, forest, snow, etc.)",
+      "jmdict_id": "1362640",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:複雑|ふくざつ",
+      "level": "N4",
+      "word": "複雑",
+      "reading": "ふくざつ",
+      "meaning_en": "complex; complicated",
+      "jmdict_id": "1501350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:復習|ふくしゅう",
+      "level": "N4",
+      "word": "復習",
+      "reading": "ふくしゅう",
+      "meaning_en": "review (of learned material); revision",
+      "jmdict_id": "1500800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:普通|ふつう",
+      "level": "N4",
+      "word": "普通",
+      "reading": "ふつう",
+      "meaning_en": "normal; ordinary",
+      "jmdict_id": "1497190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:太る|ふとる",
+      "level": "N4",
+      "word": "太る",
+      "reading": "ふとる",
+      "meaning_en": "to put on weight; to gain weight",
+      "jmdict_id": "1408220",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:舟|ふね",
+      "level": "N4",
+      "word": "舟",
+      "reading": "ふね",
+      "meaning_en": "ship; boat",
+      "jmdict_id": "1602800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:不便|ふべん",
+      "level": "N4",
+      "word": "不便",
+      "reading": "ふべん",
+      "meaning_en": "inconvenience; inexpediency",
+      "jmdict_id": "1494860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:踏む|ふむ",
+      "level": "N4",
+      "word": "踏む",
+      "reading": "ふむ",
+      "meaning_en": "to step on; to tread on",
+      "jmdict_id": "1450270",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:降り出す|ふりだす",
+      "level": "N4",
+      "word": "降り出す",
+      "reading": "ふりだす",
+      "meaning_en": "to begin to rain; to begin to snow",
+      "jmdict_id": "1282770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:部長|ぶちょう",
+      "level": "N4",
+      "word": "部長",
+      "reading": "ぶちょう",
+      "meaning_en": "head (chief, director) of a section or department",
+      "jmdict_id": "1499460",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ぶどう|ぶどう",
+      "level": "N4",
+      "word": "ぶどう",
+      "reading": "ぶどう",
+      "meaning_en": "grape; grapevine",
+      "jmdict_id": "1499230",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:文化|ぶんか",
+      "level": "N4",
+      "word": "文化",
+      "reading": "ぶんか",
+      "meaning_en": "culture; civilization",
+      "jmdict_id": "1505120",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:文学|ぶんがく",
+      "level": "N4",
+      "word": "文学",
+      "reading": "ぶんがく",
+      "meaning_en": "literature",
+      "jmdict_id": "1505190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:文法|ぶんぽう",
+      "level": "N4",
+      "word": "文法",
+      "reading": "ぶんぽう",
+      "meaning_en": "grammar",
+      "jmdict_id": "1505600",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:変|へん",
+      "level": "N4",
+      "word": "変",
+      "reading": "へん",
+      "meaning_en": "strange; odd",
+      "jmdict_id": "1510640",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:返事|へんじ",
+      "level": "N4",
+      "word": "返事",
+      "reading": "へんじ",
+      "meaning_en": "reply; answer",
+      "jmdict_id": "1512220",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:別|べつ",
+      "level": "N4",
+      "word": "別",
+      "reading": "べつ",
+      "meaning_en": "distinction; difference",
+      "jmdict_id": "1509430",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:放送|ほうそう",
+      "level": "N4",
+      "word": "放送",
+      "reading": "ほうそう",
+      "meaning_en": "broadcasting; broadcast",
+      "jmdict_id": "1516750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:法律|ほうりつ",
+      "level": "N4",
+      "word": "法律",
+      "reading": "ほうりつ",
+      "meaning_en": "law; legislation",
+      "jmdict_id": "1517480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:星|ほし",
+      "level": "N4",
+      "word": "星",
+      "reading": "ほし",
+      "meaning_en": "star (usu. excluding the Sun); planet (usu. excluding Earth)",
+      "jmdict_id": "1376310",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ほとんど|ほとんど",
+      "level": "N4",
+      "word": "ほとんど",
+      "reading": "ほとんど",
+      "meaning_en": "almost; nearly",
+      "jmdict_id": "1522050",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ほど|ほど",
+      "level": "N4",
+      "word": "ほど",
+      "reading": "ほど",
+      "meaning_en": "extent; degree",
+      "jmdict_id": "1436510",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:翻訳|ほんやく",
+      "level": "N4",
+      "word": "翻訳",
+      "reading": "ほんやく",
+      "meaning_en": "translation",
+      "jmdict_id": "1523400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:貿易|ぼうえき",
+      "level": "N4",
+      "word": "貿易",
+      "reading": "ぼうえき",
+      "meaning_en": "(foreign) trade; (international) commerce",
+      "jmdict_id": "1520120",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:僕|ぼく",
+      "level": "N4",
+      "word": "僕",
+      "reading": "ぼく",
+      "meaning_en": "I; me",
+      "jmdict_id": "1521400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:参る|まいる",
+      "level": "N4",
+      "word": "参る",
+      "reading": "まいる",
+      "meaning_en": "to lose; to be defeated",
+      "jmdict_id": "1302070",
+      "sense": 2
+    },
+    {
+      "id": "vocab:n4:負ける|まける",
+      "level": "N4",
+      "word": "負ける",
+      "reading": "まける",
+      "meaning_en": "to lose; to be defeated",
+      "jmdict_id": "1497980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:まず|まず",
+      "level": "N4",
+      "word": "まず",
+      "reading": "まず",
+      "meaning_en": "first (of all); firstly",
+      "jmdict_id": "1387240",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:または|または",
+      "level": "N4",
+      "word": "または",
+      "reading": "または",
+      "meaning_en": "or; either ... or ...",
+      "jmdict_id": "1524990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:間違える|まちがえる",
+      "level": "N4",
+      "word": "間違える",
+      "reading": "まちがえる",
+      "meaning_en": "to make a mistake (in); to commit an error",
+      "jmdict_id": "1215330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:間に合う|まにあう",
+      "level": "N4",
+      "word": "間に合う",
+      "reading": "まにあう",
+      "meaning_en": "to be in time (for)",
+      "jmdict_id": "1215260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:周り|まわり",
+      "level": "N4",
+      "word": "周り",
+      "reading": "まわり",
+      "meaning_en": "circumference; girth",
+      "jmdict_id": "1604290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:回る|まわる",
+      "level": "N4",
+      "word": "回る",
+      "reading": "まわる",
+      "meaning_en": "to turn; to rotate",
+      "jmdict_id": "1604300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:漫画|まんが",
+      "level": "N4",
+      "word": "漫画",
+      "reading": "まんが",
+      "meaning_en": "cartoon; comic",
+      "jmdict_id": "1526920",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:見える|みえる",
+      "level": "N4",
+      "word": "見える",
+      "reading": "みえる",
+      "meaning_en": "to be seen; to be visible",
+      "jmdict_id": "1259140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:湖|みずうみ",
+      "level": "N4",
+      "word": "湖",
+      "reading": "みずうみ",
+      "meaning_en": "lake",
+      "jmdict_id": "1267280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:味噌|みそ",
+      "level": "N4",
+      "word": "味噌",
+      "reading": "みそ",
+      "meaning_en": "miso",
+      "jmdict_id": "1527040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:見つかる|みつかる",
+      "level": "N4",
+      "word": "見つかる",
+      "reading": "みつかる",
+      "meaning_en": "to be found; to be discovered",
+      "jmdict_id": "1604550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:見つける|みつける",
+      "level": "N4",
+      "word": "見つける",
+      "reading": "みつける",
+      "meaning_en": "to find; to discover",
+      "jmdict_id": "1604570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:皆|みな",
+      "level": "N4",
+      "word": "皆",
+      "reading": "みな",
+      "meaning_en": "everyone; everybody",
+      "jmdict_id": "1202150",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:港|みなと",
+      "level": "N4",
+      "word": "港",
+      "reading": "みなと",
+      "meaning_en": "harbour; harbor",
+      "jmdict_id": "1279990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:向かう|むかう",
+      "level": "N4",
+      "word": "向かう",
+      "reading": "むかう",
+      "meaning_en": "to face",
+      "jmdict_id": "1604800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:迎える|むかえる",
+      "level": "N4",
+      "word": "迎える",
+      "reading": "むかえる",
+      "meaning_en": "to go out to meet; to receive",
+      "jmdict_id": "1253190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:昔|むかし",
+      "level": "N4",
+      "word": "昔",
+      "reading": "むかし",
+      "meaning_en": "the old days; the past",
+      "jmdict_id": "1382370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:虫|むし",
+      "level": "N4",
+      "word": "虫",
+      "reading": "むし",
+      "meaning_en": "insect; bug",
+      "jmdict_id": "1426680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:息子|むすこ",
+      "level": "N4",
+      "word": "息子",
+      "reading": "むすこ",
+      "meaning_en": "son",
+      "jmdict_id": "1404390",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:娘|むすめ",
+      "level": "N4",
+      "word": "娘",
+      "reading": "むすめ",
+      "meaning_en": "daughter",
+      "jmdict_id": "1531190",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:無理|むり",
+      "level": "N4",
+      "word": "無理",
+      "reading": "むり",
+      "meaning_en": "unreasonable; unnatural",
+      "jmdict_id": "1530970",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:召し上がる|めしあがる",
+      "level": "N4",
+      "word": "召し上がる",
+      "reading": "めしあがる",
+      "meaning_en": "to eat; to drink",
+      "jmdict_id": "1346370",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:珍しい|めずらしい",
+      "level": "N4",
+      "word": "珍しい",
+      "reading": "めずらしい",
+      "meaning_en": "rare; uncommon",
+      "jmdict_id": "1431850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:申し上げる|もうしあげる",
+      "level": "N4",
+      "word": "申し上げる",
+      "reading": "もうしあげる",
+      "meaning_en": "to say; to tell",
+      "jmdict_id": "1362950",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:申す|もうす",
+      "level": "N4",
+      "word": "申す",
+      "reading": "もうす",
+      "meaning_en": "to say; to be called",
+      "jmdict_id": "1363090",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:もうすぐ|もうすぐ",
+      "level": "N4",
+      "word": "もうすぐ",
+      "reading": "もうすぐ",
+      "meaning_en": "soon; shortly",
+      "jmdict_id": "2015610",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:もちろん|もちろん",
+      "level": "N4",
+      "word": "もちろん",
+      "reading": "もちろん",
+      "meaning_en": "of course; certainly",
+      "jmdict_id": "1535780",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:もっとも|もっとも",
+      "level": "N4",
+      "word": "もっとも",
+      "reading": "もっとも",
+      "meaning_en": "but then; although",
+      "jmdict_id": "1535810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:戻る|もどる",
+      "level": "N4",
+      "word": "戻る",
+      "reading": "もどる",
+      "meaning_en": "to turn back (e.g. half-way)",
+      "jmdict_id": "1535880",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:木綿|もめん",
+      "level": "N4",
+      "word": "木綿",
+      "reading": "もめん",
+      "meaning_en": "cotton (material)",
+      "jmdict_id": "1534870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:もらう|もらう",
+      "level": "N4",
+      "word": "もらう",
+      "reading": "もらう",
+      "meaning_en": "to receive; to take",
+      "jmdict_id": "1535910",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:森|もり",
+      "level": "N4",
+      "word": "森",
+      "reading": "もり",
+      "meaning_en": "forest",
+      "jmdict_id": "1362490",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:焼く|やく",
+      "level": "N4",
+      "word": "焼く",
+      "reading": "やく",
+      "meaning_en": "to burn",
+      "jmdict_id": "1350600",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:約束|やくそく",
+      "level": "N4",
+      "word": "約束",
+      "reading": "やくそく",
+      "meaning_en": "promise; agreement",
+      "jmdict_id": "1538130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:役に立つ|やくにたつ",
+      "level": "N4",
+      "word": "役に立つ",
+      "reading": "やくにたつ",
+      "meaning_en": "to be helpful; to be useful",
+      "jmdict_id": "1537980",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:焼ける|やける",
+      "level": "N4",
+      "word": "焼ける",
+      "reading": "やける",
+      "meaning_en": "to burn; to burn down",
+      "jmdict_id": "1350610",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:優しい|やさしい",
+      "level": "N4",
+      "word": "優しい",
+      "reading": "やさしい",
+      "meaning_en": "tender; kind",
+      "jmdict_id": "1539040",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:痩せる|やせる",
+      "level": "N4",
+      "word": "痩せる",
+      "reading": "やせる",
+      "meaning_en": "to become thin; to lose weight",
+      "jmdict_id": "1605510",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:やっと|やっと",
+      "level": "N4",
+      "word": "やっと",
+      "reading": "やっと",
+      "meaning_en": "at last; finally",
+      "jmdict_id": "1012800",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:やっぱり|やっぱり",
+      "level": "N4",
+      "word": "やっぱり",
+      "reading": "やっぱり",
+      "meaning_en": "as expected; sure enough",
+      "jmdict_id": "1012810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:やはり|やはり",
+      "level": "N4",
+      "word": "やはり",
+      "reading": "やはり",
+      "meaning_en": "as expected; sure enough",
+      "jmdict_id": "2772770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:止む|やむ",
+      "level": "N4",
+      "word": "止む",
+      "reading": "やむ",
+      "meaning_en": "to cease; to stop",
+      "jmdict_id": "1310640",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:止める|やめる",
+      "level": "N4",
+      "word": "止める",
+      "reading": "やめる",
+      "meaning_en": "to stop (an activity); to cease",
+      "jmdict_id": "1310680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:柔らかい|やわらかい",
+      "level": "N4",
+      "word": "柔らかい",
+      "reading": "やわらかい",
+      "meaning_en": "soft; tender",
+      "jmdict_id": "1605630",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:湯|ゆ",
+      "level": "N4",
+      "word": "湯",
+      "reading": "ゆ",
+      "meaning_en": "hot water",
+      "jmdict_id": "1448580",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:輸出|ゆしゅつ",
+      "level": "N4",
+      "word": "輸出",
+      "reading": "ゆしゅつ",
+      "meaning_en": "export; exportation",
+      "jmdict_id": "1538820",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:輸入|ゆにゅう",
+      "level": "N4",
+      "word": "輸入",
+      "reading": "ゆにゅう",
+      "meaning_en": "import; importation",
+      "jmdict_id": "1538870",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:指|ゆび",
+      "level": "N4",
+      "word": "指",
+      "reading": "ゆび",
+      "meaning_en": "finger; toe",
+      "jmdict_id": "1309650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:指輪|ゆびわ",
+      "level": "N4",
+      "word": "指輪",
+      "reading": "ゆびわ",
+      "meaning_en": "(finger) ring",
+      "jmdict_id": "1310050",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:夢|ゆめ",
+      "level": "N4",
+      "word": "夢",
+      "reading": "ゆめ",
+      "meaning_en": "dream",
+      "jmdict_id": "1529410",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:揺れる|ゆれる",
+      "level": "N4",
+      "word": "揺れる",
+      "reading": "ゆれる",
+      "meaning_en": "to shake; to sway",
+      "jmdict_id": "1545710",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:用|よう",
+      "level": "N4",
+      "word": "用",
+      "reading": "よう",
+      "meaning_en": "business; task",
+      "jmdict_id": "1546200",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:用意|ようい",
+      "level": "N4",
+      "word": "用意",
+      "reading": "ようい",
+      "meaning_en": "preparation; arrangements",
+      "jmdict_id": "1546220",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:用事|ようじ",
+      "level": "N4",
+      "word": "用事",
+      "reading": "ようじ",
+      "meaning_en": "business; things to do",
+      "jmdict_id": "1546300",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:汚れる|よごれる",
+      "level": "N4",
+      "word": "汚れる",
+      "reading": "よごれる",
+      "meaning_en": "to get dirty; to become dirty",
+      "jmdict_id": "1179005",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:予習|よしゅう",
+      "level": "N4",
+      "word": "予習",
+      "reading": "よしゅう",
+      "meaning_en": "preparation for a lesson",
+      "jmdict_id": "1543070",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:予定|よてい",
+      "level": "N4",
+      "word": "予定",
+      "reading": "よてい",
+      "meaning_en": "plans; arrangement",
+      "jmdict_id": "1543240",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:予約|よやく",
+      "level": "N4",
+      "word": "予約",
+      "reading": "よやく",
+      "meaning_en": "reservation; appointment",
+      "jmdict_id": "1543750",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:寄る|よる",
+      "level": "N4",
+      "word": "寄る",
+      "reading": "よる",
+      "meaning_en": "to approach; to draw near",
+      "jmdict_id": "1219680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:喜ぶ|よろこぶ",
+      "level": "N4",
+      "word": "喜ぶ",
+      "reading": "よろこぶ",
+      "meaning_en": "to be delighted; to be glad",
+      "jmdict_id": "1218760",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:よろしい|よろしい",
+      "level": "N4",
+      "word": "よろしい",
+      "reading": "よろしい",
+      "meaning_en": "good; OK",
+      "jmdict_id": "1224880",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:理由|りゆう",
+      "level": "N4",
+      "word": "理由",
+      "reading": "りゆう",
+      "meaning_en": "reason; grounds",
+      "jmdict_id": "1550140",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:両方|りょうほう",
+      "level": "N4",
+      "word": "両方",
+      "reading": "りょうほう",
+      "meaning_en": "both; both sides",
+      "jmdict_id": "1554010",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:旅館|りょかん",
+      "level": "N4",
+      "word": "旅館",
+      "reading": "りょかん",
+      "meaning_en": "ryokan; traditional Japanese inn",
+      "jmdict_id": "1553130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:利用|りよう",
+      "level": "N4",
+      "word": "利用",
+      "reading": "りよう",
+      "meaning_en": "use; utilization",
+      "jmdict_id": "1549660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:留守|るす",
+      "level": "N4",
+      "word": "留守",
+      "reading": "るす",
+      "meaning_en": "absence; being away from home",
+      "jmdict_id": "1552760",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:冷房|れいぼう",
+      "level": "N4",
+      "word": "冷房",
+      "reading": "れいぼう",
+      "meaning_en": "air conditioning; air cooling",
+      "jmdict_id": "1557290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:歴史|れきし",
+      "level": "N4",
+      "word": "歴史",
+      "reading": "れきし",
+      "meaning_en": "history",
+      "jmdict_id": "1558050",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:連絡|れんらく",
+      "level": "N4",
+      "word": "連絡",
+      "reading": "れんらく",
+      "meaning_en": "contacting; (making) contact",
+      "jmdict_id": "1559900",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:沸かす|わかす",
+      "level": "N4",
+      "word": "沸かす",
+      "reading": "わかす",
+      "meaning_en": "to boil; to heat (a liquid)",
+      "jmdict_id": "1501660",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:別れる|わかれる",
+      "level": "N4",
+      "word": "別れる",
+      "reading": "わかれる",
+      "meaning_en": "to part (usu. of people); to part from",
+      "jmdict_id": "1606590",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:沸く|わく",
+      "level": "N4",
+      "word": "沸く",
+      "reading": "わく",
+      "meaning_en": "to grow hot (e.g. water); to boil",
+      "jmdict_id": "1606680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:訳|わけ",
+      "level": "N4",
+      "word": "訳",
+      "reading": "わけ",
+      "meaning_en": "reason; cause",
+      "jmdict_id": "1538330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:忘れ物|わすれもの",
+      "level": "N4",
+      "word": "忘れ物",
+      "reading": "わすれもの",
+      "meaning_en": "lost article; thing left behind",
+      "jmdict_id": "1519230",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:笑う|わらう",
+      "level": "N4",
+      "word": "笑う",
+      "reading": "わらう",
+      "meaning_en": "to laugh",
+      "jmdict_id": "1351360",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:割合|わりあい",
+      "level": "N4",
+      "word": "割合",
+      "reading": "わりあい",
+      "meaning_en": "rate; ratio",
+      "jmdict_id": "1606810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:割れる|われる",
+      "level": "N4",
+      "word": "割れる",
+      "reading": "われる",
+      "meaning_en": "to break; to be smashed",
+      "jmdict_id": "1208020",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アクセサリー|アクセサリー",
+      "level": "N4",
+      "word": "アクセサリー",
+      "reading": "アクセサリー",
+      "meaning_en": "accessory (fashion); jewelry",
+      "jmdict_id": "1015220",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アジア|アジア",
+      "level": "N4",
+      "word": "アジア",
+      "reading": "アジア",
+      "meaning_en": "Asia",
+      "jmdict_id": "1015840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アナウンサー|アナウンサー",
+      "level": "N4",
+      "word": "アナウンサー",
+      "reading": "アナウンサー",
+      "meaning_en": "announcer; presenter",
+      "jmdict_id": "1017330",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アフリカ|アフリカ",
+      "level": "N4",
+      "word": "アフリカ",
+      "reading": "アフリカ",
+      "meaning_en": "Africa",
+      "jmdict_id": "1929050",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アメリカ|アメリカ",
+      "level": "N4",
+      "word": "アメリカ",
+      "reading": "アメリカ",
+      "meaning_en": "(United States of) America; United States",
+      "jmdict_id": "1149830",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:アルコール|アルコール",
+      "level": "N4",
+      "word": "アルコール",
+      "reading": "アルコール",
+      "meaning_en": "alcohol",
+      "jmdict_id": "1019280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:エスカレーター|エスカレーター",
+      "level": "N4",
+      "word": "エスカレーター",
+      "reading": "エスカレーター",
+      "meaning_en": "escalator",
+      "jmdict_id": "1028580",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:オートバイ|オートバイ",
+      "level": "N4",
+      "word": "オートバイ",
+      "reading": "オートバイ",
+      "meaning_en": "motorcycle; motorbike",
+      "jmdict_id": "1032030",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:カーテン|カーテン",
+      "level": "N4",
+      "word": "カーテン",
+      "reading": "カーテン",
+      "meaning_en": "curtain; curtains",
+      "jmdict_id": "1036290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ガス|ガス",
+      "level": "N4",
+      "word": "ガス",
+      "reading": "ガス",
+      "meaning_en": "gas (as a fuel)",
+      "jmdict_id": "1040060",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ガソリン|ガソリン",
+      "level": "N4",
+      "word": "ガソリン",
+      "reading": "ガソリン",
+      "meaning_en": "gasoline; petrol",
+      "jmdict_id": "1040250",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ガソリンスタンド|ガソリンスタンド",
+      "level": "N4",
+      "word": "ガソリンスタンド",
+      "reading": "ガソリンスタンド",
+      "meaning_en": "gas station; petrol station",
+      "jmdict_id": "1040260",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ガラス|ガラス",
+      "level": "N4",
+      "word": "ガラス",
+      "reading": "ガラス",
+      "meaning_en": "glass; pane",
+      "jmdict_id": "1040380",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ケーキ|ケーキ",
+      "level": "N4",
+      "word": "ケーキ",
+      "reading": "ケーキ",
+      "meaning_en": "cake",
+      "jmdict_id": "1047860",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:コンサート|コンサート",
+      "level": "N4",
+      "word": "コンサート",
+      "reading": "コンサート",
+      "meaning_en": "concert",
+      "jmdict_id": "1051970",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:コンピュータ|コンピュータ",
+      "level": "N4",
+      "word": "コンピュータ",
+      "reading": "コンピュータ",
+      "meaning_en": "computer",
+      "jmdict_id": "1053350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:コンピューター|コンピューター",
+      "level": "N4",
+      "word": "コンピューター",
+      "reading": "コンピューター",
+      "meaning_en": "computer",
+      "jmdict_id": "1053350",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:サラダ|サラダ",
+      "level": "N4",
+      "word": "サラダ",
+      "reading": "サラダ",
+      "meaning_en": "salad",
+      "jmdict_id": "1057850",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:サンダル|サンダル",
+      "level": "N4",
+      "word": "サンダル",
+      "reading": "サンダル",
+      "meaning_en": "sandal",
+      "jmdict_id": "1058480",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:サンドイッチ|サンドイッチ",
+      "level": "N4",
+      "word": "サンドイッチ",
+      "reading": "サンドイッチ",
+      "meaning_en": "sandwich",
+      "jmdict_id": "1058580",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ジャム|ジャム",
+      "level": "N4",
+      "word": "ジャム",
+      "reading": "ジャム",
+      "meaning_en": "jam",
+      "jmdict_id": "1065680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:スクリーン|スクリーン",
+      "level": "N4",
+      "word": "スクリーン",
+      "reading": "スクリーン",
+      "meaning_en": "screen",
+      "jmdict_id": "1068550",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ステレオ|ステレオ",
+      "level": "N4",
+      "word": "ステレオ",
+      "reading": "ステレオ",
+      "meaning_en": "stereo (sound)",
+      "jmdict_id": "1070650",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ステーキ|ステーキ",
+      "level": "N4",
+      "word": "ステーキ",
+      "reading": "ステーキ",
+      "meaning_en": "steak",
+      "jmdict_id": "1070280",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:スーツ|スーツ",
+      "level": "N4",
+      "word": "スーツ",
+      "reading": "スーツ",
+      "meaning_en": "suit (clothing)",
+      "jmdict_id": "1066680",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:スーツケース|スーツケース",
+      "level": "N4",
+      "word": "スーツケース",
+      "reading": "スーツケース",
+      "meaning_en": "suitcase",
+      "jmdict_id": "1066690",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ソフト|ソフト",
+      "level": "N4",
+      "word": "ソフト",
+      "reading": "ソフト",
+      "meaning_en": "soft",
+      "jmdict_id": "1075500",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:タイプ|タイプ",
+      "level": "N4",
+      "word": "タイプ",
+      "reading": "タイプ",
+      "meaning_en": "type; kind",
+      "jmdict_id": "1075940",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:チェック|チェック",
+      "level": "N4",
+      "word": "チェック",
+      "reading": "チェック",
+      "meaning_en": "check; inspection",
+      "jmdict_id": "1077550",
+      "sense": 2
+    },
+    {
+      "id": "vocab:n4:テキスト|テキスト",
+      "level": "N4",
+      "word": "テキスト",
+      "reading": "テキスト",
+      "meaning_en": "text",
+      "jmdict_id": "1079290",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:テニス|テニス",
+      "level": "N4",
+      "word": "テニス",
+      "reading": "テニス",
+      "meaning_en": "tennis",
+      "jmdict_id": "1080000",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ハンドバッグ|ハンドバッグ",
+      "level": "N4",
+      "word": "ハンドバッグ",
+      "reading": "ハンドバッグ",
+      "meaning_en": "handbag; purse",
+      "jmdict_id": "1096770",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:パソコン|パソコン",
+      "level": "N4",
+      "word": "パソコン",
+      "reading": "パソコン",
+      "meaning_en": "personal computer; PC",
+      "jmdict_id": "1101570",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:パート|パート",
+      "level": "N4",
+      "word": "パート",
+      "reading": "パート",
+      "meaning_en": "part",
+      "jmdict_id": "1100810",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ピアノ|ピアノ",
+      "level": "N4",
+      "word": "ピアノ",
+      "reading": "ピアノ",
+      "meaning_en": "piano (instrument)",
+      "jmdict_id": "1106400",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:プレゼント|プレゼント",
+      "level": "N4",
+      "word": "プレゼント",
+      "reading": "プレゼント",
+      "meaning_en": "present; gift",
+      "jmdict_id": "1116840",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:リポート|リポート",
+      "level": "N4",
+      "word": "リポート",
+      "reading": "リポート",
+      "meaning_en": "report; paper",
+      "jmdict_id": "1145990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:レジ|レジ",
+      "level": "N4",
+      "word": "レジ",
+      "reading": "レジ",
+      "meaning_en": "(cash) register",
+      "jmdict_id": "1145130",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:レポート|レポート",
+      "level": "N4",
+      "word": "レポート",
+      "reading": "レポート",
+      "meaning_en": "report; paper",
+      "jmdict_id": "1145990",
+      "sense": 1
+    },
+    {
+      "id": "vocab:n4:ワープロ|ワープロ",
+      "level": "N4",
+      "word": "ワープロ",
+      "reading": "ワープロ",
+      "meaning_en": "word processor",
+      "jmdict_id": "1148520",
+      "sense": 1
+    }
+  ]
+}

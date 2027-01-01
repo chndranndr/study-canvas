@@ -9,6 +9,8 @@ Study Canvas is an Android-only, local-first Japanese learning workspace. This p
 - [Architecture](architecture.md) — runtime flow, layer boundaries, persistence, and AI contract.
 - [Knowledge base](knowledge-base.md) — current decisions, quality, reliability, security, plans, and technical debt.
 - [Deterministic sentence generator plan](deterministic-sentence-generator-plan.md) — implementation and verification plan for [#13](https://github.com/chndranndr/study-canvas/issues/13) (offline lexicon enrichment, conjugation/template engine, E2E scenarios, and formal verification).
+- [Curriculum readiness and coverage](curriculum-readiness.md) — N5–N1 inventory, content boundaries, and validation.
+- [Advanced kanji](advanced-kanji.md) — pinned source data and licence information.
 - [N5 template audit](n5-template-audit.md) — per-lesson counts, examples and regression checks.
 
 ## Run and verify
@@ -18,12 +20,14 @@ From the repository root:
 ```text
 python scripts/repo.py setup
 python scripts/curriculum_pipeline.py --verify
+python scripts/advanced_curriculum.py --verify
+python scripts/build_advanced_kanji.py --verify
 python scripts/repo.py check
 python scripts/repo.py eval
 python scripts/repo.py doctor
 ```
 
-To rebuild both N5 curriculum mirrors after editing the reviewed inputs, run `python scripts/curriculum_pipeline.py`.
+To rebuild both N5 curriculum mirrors after editing the reviewed inputs, run `python scripts/curriculum_pipeline.py`. For the new authored packs, update canonical `data/` files and run `python scripts/advanced_curriculum.py` to synchronize the Android mirrors. Kanji rebuilds additionally require the pinned upstream inputs described in the advanced-kanji document.
 
 The Android-specific helpers remain available:
 

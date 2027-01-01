@@ -1,0 +1,1538 @@
+{
+  "meta": {
+    "jlpt_level": "N2",
+    "lesson_count": 20,
+    "enriched": true,
+    "reviewed": false,
+    "created": "2027-01-01",
+    "notes": [
+      "Original practice material; editorial study level, not an official JLPT syllabus.",
+      "No claim of teacher validation."
+    ],
+    "review_sources": [
+      "Original examples and locally checked answer keys."
+    ]
+  },
+  "lessons": [
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "必要に応じて、資料を追加します。",
+          "romaji": "Hitsuyō ni ōjite, shiryō o tsuika shimasu.",
+          "en": "We will add material as needed."
+        },
+        {
+          "jp": "経験に応じて、担当する仕事が変わります。",
+          "romaji": "Keiken ni ōjite, tantō suru shigoto ga kawarimasu.",
+          "en": "The work assigned varies with experience."
+        }
+      ],
+      "explanation": "A response changes to suit the condition before に応じて, rather than staying constant.",
+      "id": "grammar:n2:1",
+      "level": "N2",
+      "pattern": "に応じて",
+      "title": "Adapting to circumstances",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We will add material as needed.",
+          "choices": [
+            "に応じて",
+            "にもかかわらず",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "に応じて",
+            "にもかかわらず",
+            "に先立って"
+          ],
+          "answer": "に応じて",
+          "answer_raw": "に応じて",
+          "question_jp": "必要（　）、資料を追加します。",
+          "sentence_en": "We will add material as needed."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Everyone gets the same job regardless of experience.",
+            "Assignments vary with how much experience a person has.",
+            "A new job automatically gives a person more experience."
+          ],
+          "choices_raw": [
+            "Everyone gets the same job regardless of experience.",
+            "Assignments vary with how much experience a person has.",
+            "A new job automatically gives a person more experience."
+          ],
+          "answer": "Assignments vary with how much experience a person has.",
+          "answer_raw": "Assignments vary with how much experience a person has.",
+          "target_jp": "経験に応じて、担当する仕事が変わります。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A museum assigns visitors to workshops that match their experience. Which expression introduces experience as the condition?",
+          "choices": [
+            "に応じて",
+            "つつある",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "に応じて",
+            "つつある",
+            "に先立って"
+          ],
+          "answer": "に応じて",
+          "answer_raw": "に応じて"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "調査結果に基づいて、計画を見直した。",
+          "romaji": "Chōsa kekka ni motozuite, keikaku o minaoshita.",
+          "en": "We revised the plan on the basis of the survey results."
+        },
+        {
+          "jp": "この小説は実話に基づいて書かれた。",
+          "romaji": "Kono shōsetsu wa jitsuwa ni motozuite kakareta.",
+          "en": "This novel was written on the basis of a true story."
+        }
+      ],
+      "explanation": "Place the evidence, rule or experience before に基づいて to identify the basis for a judgment or action.",
+      "id": "grammar:n2:2",
+      "level": "N2",
+      "pattern": "に基づいて",
+      "title": "Using evidence as a basis",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We revised the plan on the basis of the survey results.",
+          "choices": [
+            "を除いて",
+            "に基づいて",
+            "に代わって"
+          ],
+          "choices_raw": [
+            "を除いて",
+            "に基づいて",
+            "に代わって"
+          ],
+          "answer": "に基づいて",
+          "answer_raw": "に基づいて",
+          "question_jp": "調査結果（　）、計画を見直した。",
+          "sentence_en": "We revised the plan on the basis of the survey results."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "A true story provided the basis for the novel.",
+            "The novel contradicts a true story.",
+            "The novel was written before the real events and predicted them."
+          ],
+          "choices_raw": [
+            "A true story provided the basis for the novel.",
+            "The novel contradicts a true story.",
+            "The novel was written before the real events and predicted them."
+          ],
+          "answer": "A true story provided the basis for the novel.",
+          "answer_raw": "A true story provided the basis for the novel.",
+          "target_jp": "この小説は実話に基づいて書かれた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A town updates its flood map using measured water levels as evidence. Which expression introduces that evidence?",
+          "choices": [
+            "つつある",
+            "向け",
+            "に基づいて"
+          ],
+          "choices_raw": [
+            "つつある",
+            "向け",
+            "に基づいて"
+          ],
+          "answer": "に基づいて",
+          "answer_raw": "に基づいて"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "開会に先立って、注意事項を説明した。",
+          "romaji": "Kaikai ni sakidatte, chūi jikō o setsumei shita.",
+          "en": "Before the opening, we explained the precautions."
+        },
+        {
+          "jp": "工事に先立って、住民への説明会が開かれた。",
+          "romaji": "Kōji ni sakidatte, jūmin e no setsumeikai ga hirakareta.",
+          "en": "An information session for residents was held before construction."
+        }
+      ],
+      "explanation": "Use this formal expression before the main event to describe what was done in preparation.",
+      "id": "grammar:n2:3",
+      "level": "N2",
+      "pattern": "に先立って",
+      "title": "Prior to an event",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Before the opening, we explained the precautions.",
+          "choices": [
+            "に先立って",
+            "に伴って",
+            "の最中に"
+          ],
+          "choices_raw": [
+            "に先立って",
+            "に伴って",
+            "の最中に"
+          ],
+          "answer": "に先立って",
+          "answer_raw": "に先立って",
+          "question_jp": "開会（　）、注意事項を説明した。",
+          "sentence_en": "Before the opening, we explained the precautions."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Residents received an explanation before construction began.",
+            "The meeting was held only after construction was complete.",
+            "Construction was canceled because no meeting was held."
+          ],
+          "choices_raw": [
+            "Residents received an explanation before construction began.",
+            "The meeting was held only after construction was complete.",
+            "Construction was canceled because no meeting was held."
+          ],
+          "answer": "Residents received an explanation before construction began.",
+          "answer_raw": "Residents received an explanation before construction began.",
+          "target_jp": "工事に先立って、住民への説明会が開かれた。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "Guests need a safety demonstration before a boat leaves port. Which formal expression introduces the departure?",
+          "choices": [
+            "に先立って",
+            "に限らず",
+            "末に"
+          ],
+          "choices_raw": [
+            "に先立って",
+            "に限らず",
+            "末に"
+          ],
+          "answer": "に先立って",
+          "answer_raw": "に先立って"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "大雨にもかかわらず、試合は予定どおり行われた。",
+          "romaji": "Ōame ni mo kakawarazu, shiai wa yotei dōri okonawareta.",
+          "en": "Despite the heavy rain, the match took place as scheduled."
+        },
+        {
+          "jp": "何度も頼んだにもかかわらず、返事はなかった。",
+          "romaji": "Nando mo tanonda ni mo kakawarazu, henji wa nakatta.",
+          "en": "Despite repeated requests, I received no reply."
+        }
+      ],
+      "explanation": "Connect an established fact to an outcome that runs counter to expectations.",
+      "id": "grammar:n2:4",
+      "level": "N2",
+      "pattern": "にもかかわらず",
+      "title": "Despite the circumstances",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Despite the heavy rain, the match took place as scheduled.",
+          "choices": [
+            "に備えて",
+            "をきっかけに",
+            "にもかかわらず"
+          ],
+          "choices_raw": [
+            "に備えて",
+            "をきっかけに",
+            "にもかかわらず"
+          ],
+          "answer": "にもかかわらず",
+          "answer_raw": "にもかかわらず",
+          "question_jp": "大雨（　）、試合は予定どおり行われた。",
+          "sentence_en": "Despite the heavy rain, the match took place as scheduled."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "No reply came, contrary to the expectation created by repeated requests.",
+            "The replies increased each time the request was repeated.",
+            "No request was actually made."
+          ],
+          "choices_raw": [
+            "No reply came, contrary to the expectation created by repeated requests.",
+            "The replies increased each time the request was repeated.",
+            "No request was actually made."
+          ],
+          "answer": "No reply came, contrary to the expectation created by repeated requests.",
+          "answer_raw": "No reply came, contrary to the expectation created by repeated requests.",
+          "target_jp": "何度も頼んだにもかかわらず、返事はなかった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You explain that the outdoor market opened in spite of severe wind. Which phrase marks the wind as an expectation-defying circumstance?",
+          "choices": [
+            "にもかかわらず",
+            "に限り",
+            "かねる"
+          ],
+          "choices_raw": [
+            "にもかかわらず",
+            "に限り",
+            "かねる"
+          ],
+          "answer": "にもかかわらず",
+          "answer_raw": "にもかかわらず"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "小さな誤解が争いに発展しかねない。",
+          "romaji": "Chiisana gokai ga arasoi ni hatten shi kanenai.",
+          "en": "A small misunderstanding could develop into a dispute."
+        },
+        {
+          "jp": "急いで判断すると、大切な点を見落としかねない。",
+          "romaji": "Isoide handan suru to, taisetsu na ten o miotoshikanenai.",
+          "en": "A rushed decision could overlook an important point."
+        }
+      ],
+      "explanation": "Attach かねない to the verb stem to warn that an undesirable outcome could occur.",
+      "id": "grammar:n2:5",
+      "level": "N2",
+      "pattern": "かねない",
+      "title": "Warning of an unwelcome possibility",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: A small misunderstanding could develop into a dispute.",
+          "choices": [
+            "終えた",
+            "続けた",
+            "かねない"
+          ],
+          "choices_raw": [
+            "終えた",
+            "続けた",
+            "かねない"
+          ],
+          "answer": "かねない",
+          "answer_raw": "かねない",
+          "question_jp": "小さな誤解が争いに発展し（　）。",
+          "sentence_en": "A small misunderstanding could develop into a dispute."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Rushing risks causing someone to miss an important point.",
+            "Rushing guarantees that every important point will be noticed.",
+            "An important point has definitely already been missed."
+          ],
+          "choices_raw": [
+            "Rushing risks causing someone to miss an important point.",
+            "Rushing guarantees that every important point will be noticed.",
+            "An important point has definitely already been missed."
+          ],
+          "answer": "Rushing risks causing someone to miss an important point.",
+          "answer_raw": "Rushing risks causing someone to miss an important point.",
+          "target_jp": "急いで判断すると、大切な点を見落としかねない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A pharmacist warns that mixing two medicines could cause an adverse reaction. Which ending conveys that risk?",
+          "choices": [
+            "限りでは",
+            "かねない",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "限りでは",
+            "かねない",
+            "に先立って"
+          ],
+          "answer": "かねない",
+          "answer_raw": "かねない"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "個人情報なので、その質問にはお答えしかねます。",
+          "romaji": "Kojin jōhō na node, sono shitsumon ni wa okotae shikanemasu.",
+          "en": "As it is personal information, I am afraid I cannot answer that question."
+        },
+        {
+          "jp": "この条件ではご要望をお受けしかねます。",
+          "romaji": "Kono jōken de wa goyōbō o ouke shikanemasu.",
+          "en": "Under these conditions, I am afraid we cannot accommodate your request."
+        }
+      ],
+      "explanation": "The verb stem plus かねる politely indicates difficulty or unwillingness to do the requested thing.",
+      "id": "grammar:n2:6",
+      "level": "N2",
+      "pattern": "かねる",
+      "title": "A restrained refusal",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: As it is personal information, I am afraid I cannot answer that question.",
+          "choices": [
+            "始めます",
+            "かねます",
+            "直します"
+          ],
+          "choices_raw": [
+            "始めます",
+            "かねます",
+            "直します"
+          ],
+          "answer": "かねます",
+          "answer_raw": "かねます",
+          "question_jp": "個人情報なので、その質問にはお答えし（　）。",
+          "sentence_en": "As it is personal information, I am afraid I cannot answer that question."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The speaker promises to accept the request at once.",
+            "The speaker is politely declining the request under the present terms.",
+            "The speaker asks the listener to refuse a different request."
+          ],
+          "choices_raw": [
+            "The speaker promises to accept the request at once.",
+            "The speaker is politely declining the request under the present terms.",
+            "The speaker asks the listener to refuse a different request."
+          ],
+          "answer": "The speaker is politely declining the request under the present terms.",
+          "answer_raw": "The speaker is politely declining the request under the present terms.",
+          "target_jp": "この条件ではご要望をお受けしかねます。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A receptionist politely declines to disclose a guest's room number. Which ending best fits the refusal?",
+          "choices": [
+            "だけあって",
+            "かねる",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "だけあって",
+            "かねる",
+            "に先立って"
+          ],
+          "answer": "かねる",
+          "answer_raw": "かねる"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "資格は取ったものの、まだ経験が足りない。",
+          "romaji": "Shikaku wa totta mono no, mada keiken ga tarinai.",
+          "en": "Although I gained the qualification, I still lack experience."
+        },
+        {
+          "jp": "予約したものの、当日は行けなくなった。",
+          "romaji": "Yoyaku shita mono no, tōjitsu wa ikenaku natta.",
+          "en": "Although I made a reservation, I could no longer go that day."
+        }
+      ],
+      "explanation": "ものの acknowledges one fact before introducing a limitation or contrasting reality.",
+      "id": "grammar:n2:7",
+      "level": "N2",
+      "pattern": "ものの",
+      "title": "Although a fact is true",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Although I gained the qualification, I still lack experience.",
+          "choices": [
+            "おかげで",
+            "とたんに",
+            "ものの"
+          ],
+          "choices_raw": [
+            "おかげで",
+            "とたんに",
+            "ものの"
+          ],
+          "answer": "ものの",
+          "answer_raw": "ものの",
+          "question_jp": "資格は取った（　）、まだ経験が足りない。",
+          "sentence_en": "Although I gained the qualification, I still lack experience."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "A reservation was made, but circumstances later prevented the visit.",
+            "The visit took place without a reservation.",
+            "Making the reservation was the reason the visit succeeded."
+          ],
+          "choices_raw": [
+            "A reservation was made, but circumstances later prevented the visit.",
+            "The visit took place without a reservation.",
+            "Making the reservation was the reason the visit succeeded."
+          ],
+          "answer": "A reservation was made, but circumstances later prevented the visit.",
+          "answer_raw": "A reservation was made, but circumstances later prevented the visit.",
+          "target_jp": "予約したものの、当日は行けなくなった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You acknowledge that the software was installed, then add that it still cannot be used. Which connector marks the concession?",
+          "choices": [
+            "ものの",
+            "かねない",
+            "かねる"
+          ],
+          "choices_raw": [
+            "ものの",
+            "かねない",
+            "かねる"
+          ],
+          "answer": "ものの",
+          "answer_raw": "ものの"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "この地域では人口が減る一方で、観光客は増えている。",
+          "romaji": "Kono chiiki de wa jinkō ga heru ippō de, kankōkyaku wa fuete iru.",
+          "en": "The population here is decreasing, while tourist numbers are increasing."
+        },
+        {
+          "jp": "在宅勤務は通勤が不要な一方で、会話の機会が減りやすい。",
+          "romaji": "Zaitaku kinmu wa tsūkin ga fuyō na ippō de, kaiwa no kikai ga heriyasui.",
+          "en": "Working from home eliminates commuting but can reduce opportunities to talk."
+        }
+      ],
+      "explanation": "Place two coexisting but different aspects side by side with 一方で; either aspect can remain true.",
+      "id": "grammar:n2:8",
+      "level": "N2",
+      "pattern": "一方で",
+      "title": "Contrasting two aspects",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The population here is decreasing, while tourist numbers are increasing.",
+          "choices": [
+            "ために",
+            "直前に",
+            "一方で"
+          ],
+          "choices_raw": [
+            "ために",
+            "直前に",
+            "一方で"
+          ],
+          "answer": "一方で",
+          "answer_raw": "一方で",
+          "question_jp": "この地域では人口が減る（　）、観光客は増えている。",
+          "sentence_en": "The population here is decreasing, while tourist numbers are increasing."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Working from home makes commuting take longer.",
+            "The writer says remote work always creates more conversation.",
+            "Working from home saves the commute but can reduce opportunities for conversation."
+          ],
+          "choices_raw": [
+            "Working from home makes commuting take longer.",
+            "The writer says remote work always creates more conversation.",
+            "Working from home saves the commute but can reduce opportunities for conversation."
+          ],
+          "answer": "Working from home saves the commute but can reduce opportunities for conversation.",
+          "answer_raw": "Working from home saves the commute but can reduce opportunities for conversation.",
+          "target_jp": "在宅勤務は通勤が不要な一方で、会話の機会が減りやすい。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You want to present the advantages and disadvantages of a new timetable side by side. Which connector contrasts the two aspects?",
+          "choices": [
+            "に応じて",
+            "一方で",
+            "末に"
+          ],
+          "choices_raw": [
+            "に応じて",
+            "一方で",
+            "末に"
+          ],
+          "answer": "一方で",
+          "answer_raw": "一方で"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "私が調べた限りでは、その制度はまだ使える。",
+          "romaji": "Watashi ga shirabeta kagiri de wa, sono seido wa mada tsukaeru.",
+          "en": "As far as I have checked, that system is still available."
+        },
+        {
+          "jp": "報告書を読んだ限りでは、大きな問題はなさそうだ。",
+          "romaji": "Hōkokusho o yonda kagiri de wa, ōkina mondai wa nasasō da.",
+          "en": "Judging by the report I read, there does not seem to be a major issue."
+        }
+      ],
+      "explanation": "After a verb such as 知る or 見る, 限りでは limits a claim to what the speaker knows or has observed.",
+      "id": "grammar:n2:9",
+      "level": "N2",
+      "pattern": "限りでは",
+      "title": "Within the limits of one's information",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: As far as I have checked, that system is still available.",
+          "choices": [
+            "途端に",
+            "限りでは",
+            "せいで"
+          ],
+          "choices_raw": [
+            "途端に",
+            "限りでは",
+            "せいで"
+          ],
+          "answer": "限りでは",
+          "answer_raw": "限りでは",
+          "question_jp": "私が調べた（　）、その制度はまだ使える。",
+          "sentence_en": "As far as I have checked, that system is still available."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The conclusion is limited to what the reader can infer from the report.",
+            "The reader guarantees there are no problems anywhere.",
+            "A serious problem was discovered during an inspection in person."
+          ],
+          "choices_raw": [
+            "The conclusion is limited to what the reader can infer from the report.",
+            "The reader guarantees there are no problems anywhere.",
+            "A serious problem was discovered during an inspection in person."
+          ],
+          "answer": "The conclusion is limited to what the reader can infer from the report.",
+          "answer_raw": "The conclusion is limited to what the reader can infer from the report.",
+          "target_jp": "報告書を読んだ限りでは、大きな問題はなさそうだ。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You have checked only the records currently in your possession. Which expression limits your conclusion to that evidence?",
+          "choices": [
+            "末に",
+            "限りでは",
+            "ものの"
+          ],
+          "choices_raw": [
+            "末に",
+            "限りでは",
+            "ものの"
+          ],
+          "answer": "限りでは",
+          "answer_raw": "限りでは"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "会員に限り、先に申し込むことができます。",
+          "romaji": "Kaiin ni kagiri, saki ni mōshikomu koto ga dekimasu.",
+          "en": "Only members may apply early."
+        },
+        {
+          "jp": "本日に限り、入場は無料です。",
+          "romaji": "Honjitsu ni kagiri, nyūjō wa muryō desu.",
+          "en": "Admission is free today only."
+        }
+      ],
+      "explanation": "After a noun, に限り restricts permission or availability to the named group or occasion; it is common in notices.",
+      "id": "grammar:n2:10",
+      "level": "N2",
+      "pattern": "に限り",
+      "title": "Restricted eligibility",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Only members may apply early.",
+          "choices": [
+            "に限り",
+            "に加えて",
+            "に代わって"
+          ],
+          "choices_raw": [
+            "に限り",
+            "に加えて",
+            "に代わって"
+          ],
+          "answer": "に限り",
+          "answer_raw": "に限り",
+          "question_jp": "会員（　）、先に申し込むことができます。",
+          "sentence_en": "Only members may apply early."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "A permanent rule makes admission free every day.",
+            "Only today's staff members are exempt from admission.",
+            "Free admission is available today only."
+          ],
+          "choices_raw": [
+            "A permanent rule makes admission free every day.",
+            "Only today's staff members are exempt from admission.",
+            "Free admission is available today only."
+          ],
+          "answer": "Free admission is available today only.",
+          "answer_raw": "Free admission is available today only.",
+          "target_jp": "本日に限り、入場は無料です。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A sign grants early entry exclusively to residents. Which notice-style expression goes after 住民?",
+          "choices": [
+            "上で",
+            "得る",
+            "に限り"
+          ],
+          "choices_raw": [
+            "上で",
+            "得る",
+            "に限り"
+          ],
+          "answer": "に限り",
+          "answer_raw": "に限り"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "人口の増加に伴って、住宅の需要も増えた。",
+          "romaji": "Jinkō no zōka ni tomonatte, jūtaku no juyō mo fueta.",
+          "en": "Demand for housing rose along with the increase in population."
+        },
+        {
+          "jp": "駅の移転に伴って、バスの経路も変わった。",
+          "romaji": "Eki no iten ni tomonatte, basu no keiro mo kawatta.",
+          "en": "Bus routes also changed in connection with the station's relocation."
+        }
+      ],
+      "explanation": "One change takes place alongside another, often on a broad social or organizational scale.",
+      "id": "grammar:n2:11",
+      "level": "N2",
+      "pattern": "に伴って",
+      "title": "Changes that accompany one another",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Demand for housing rose along with the increase in population.",
+          "choices": [
+            "に先立って",
+            "に伴って",
+            "を除いて"
+          ],
+          "choices_raw": [
+            "に先立って",
+            "に伴って",
+            "を除いて"
+          ],
+          "answer": "に伴って",
+          "answer_raw": "に伴って",
+          "question_jp": "人口の増加（　）、住宅の需要も増えた。",
+          "sentence_en": "Demand for housing rose along with the increase in population."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Bus routes changed in conjunction with the relocation of the station.",
+            "The bus routes stayed the same after the station moved.",
+            "The station moved because buses stopped running."
+          ],
+          "choices_raw": [
+            "Bus routes changed in conjunction with the relocation of the station.",
+            "The bus routes stayed the same after the station moved.",
+            "The station moved because buses stopped running."
+          ],
+          "answer": "Bus routes changed in conjunction with the relocation of the station.",
+          "answer_raw": "Bus routes changed in conjunction with the relocation of the station.",
+          "target_jp": "駅の移転に伴って、バスの経路も変わった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You link growing electricity demand to the city's expansion. Which expression presents one development as accompanying the other?",
+          "choices": [
+            "だけあって",
+            "に伴って",
+            "得る"
+          ],
+          "choices_raw": [
+            "だけあって",
+            "に伴って",
+            "得る"
+          ],
+          "answer": "に伴って",
+          "answer_raw": "に伴って"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "小さなミスでも事故の原因になり得る。",
+          "romaji": "Chiisana misu de mo jiko no genin ni nariuru.",
+          "en": "Even a small mistake can potentially cause an accident."
+        },
+        {
+          "jp": "同じ条件でも、異なる結果が生じ得る。",
+          "romaji": "Onaji jōken de mo, kotonaru kekka ga shōjiuru.",
+          "en": "Different results can arise even under the same conditions."
+        }
+      ],
+      "explanation": "Verb stem plus 得る marks something as possible in principle. The affirmative may be read うる or える; the negative is えない.",
+      "id": "grammar:n2:12",
+      "level": "N2",
+      "pattern": "得る",
+      "title": "An outcome within the realm of possibility",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: Even a small mistake can potentially cause an accident.",
+          "choices": [
+            "終えた",
+            "得る",
+            "続けている"
+          ],
+          "choices_raw": [
+            "終えた",
+            "得る",
+            "続けている"
+          ],
+          "answer": "得る",
+          "answer_raw": "得る",
+          "question_jp": "小さなミスでも事故の原因になり（　）。",
+          "sentence_en": "Even a small mistake can potentially cause an accident."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Different results are completely impossible under these conditions.",
+            "Different outcomes remain possible despite identical conditions.",
+            "The speaker has confirmed that the results will differ every time."
+          ],
+          "choices_raw": [
+            "Different results are completely impossible under these conditions.",
+            "Different outcomes remain possible despite identical conditions.",
+            "The speaker has confirmed that the results will differ every time."
+          ],
+          "answer": "Different outcomes remain possible despite identical conditions.",
+          "answer_raw": "Different outcomes remain possible despite identical conditions.",
+          "target_jp": "同じ条件でも、異なる結果が生じ得る。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A researcher wants to say that an outcome is theoretically possible without claiming it is likely. Which construction fits the verb stem?",
+          "choices": [
+            "末に",
+            "得る",
+            "つつある"
+          ],
+          "choices_raw": [
+            "末に",
+            "得る",
+            "つつある"
+          ],
+          "answer": "得る",
+          "answer_raw": "得る"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "学生に限らず、社会人も受講できます。",
+          "romaji": "Gakusei ni kagirazu, shakaijin mo jukō dekimasu.",
+          "en": "The course is open not only to students but also to working adults."
+        },
+        {
+          "jp": "京都に限らず、各地に古い町並みが残っている。",
+          "romaji": "Kyōto ni kagirazu, kakuchi ni furui machinami ga nokotte iru.",
+          "en": "Historic streets survive in many places, not just Kyoto."
+        }
+      ],
+      "explanation": "X に限らず explicitly extends a statement beyond X to additional people, cases or places.",
+      "id": "grammar:n2:13",
+      "level": "N2",
+      "pattern": "に限らず",
+      "title": "Not limited to one group",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The course is open not only to students but also to working adults.",
+          "choices": [
+            "に限り",
+            "の代わりに",
+            "に限らず"
+          ],
+          "choices_raw": [
+            "に限り",
+            "の代わりに",
+            "に限らず"
+          ],
+          "answer": "に限らず",
+          "answer_raw": "に限らず",
+          "question_jp": "学生（　）、社会人も受講できます。",
+          "sentence_en": "The course is open not only to students but also to working adults."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Only Kyoto has preserved historic streets.",
+            "Historic streets are found elsewhere but never in Kyoto.",
+            "Historic streets remain in Kyoto and in other parts of the country."
+          ],
+          "choices_raw": [
+            "Only Kyoto has preserved historic streets.",
+            "Historic streets are found elsewhere but never in Kyoto.",
+            "Historic streets remain in Kyoto and in other parts of the country."
+          ],
+          "answer": "Historic streets remain in Kyoto and in other parts of the country.",
+          "answer_raw": "Historic streets remain in Kyoto and in other parts of the country.",
+          "target_jp": "京都に限らず、各地に古い町並みが残っている。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You announce that a competition is open to people beyond just professionals. Which phrase extends its scope?",
+          "choices": [
+            "にほかならない",
+            "末に",
+            "に限らず"
+          ],
+          "choices_raw": [
+            "にほかならない",
+            "末に",
+            "に限らず"
+          ],
+          "answer": "に限らず",
+          "answer_raw": "に限らず"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "資料を確認した上で、返事をします。",
+          "romaji": "Shiryō o kakunin shita ue de, henji o shimasu.",
+          "en": "I will reply after reviewing the documents."
+        },
+        {
+          "jp": "家族と相談した上で、引っ越すことにした。",
+          "romaji": "Kazoku to sōdan shita ue de, hikkosu koto ni shita.",
+          "en": "I decided to move after consulting my family."
+        }
+      ],
+      "explanation": "A past-tense verb plus 上で presents a completed step as the basis for the decision or action that follows.",
+      "id": "grammar:n2:14",
+      "level": "N2",
+      "pattern": "上で",
+      "title": "After completing a prerequisite",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: I will reply after reviewing the documents.",
+          "choices": [
+            "ものの",
+            "途端に",
+            "上で"
+          ],
+          "choices_raw": [
+            "ものの",
+            "途端に",
+            "上で"
+          ],
+          "answer": "上で",
+          "answer_raw": "上で",
+          "question_jp": "資料を確認した（　）、返事をします。",
+          "sentence_en": "I will reply after reviewing the documents."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The move had already taken place before the discussion.",
+            "The speaker moved without ever consulting the family.",
+            "The family consultation took place before the decision to move."
+          ],
+          "choices_raw": [
+            "The move had already taken place before the discussion.",
+            "The speaker moved without ever consulting the family.",
+            "The family consultation took place before the decision to move."
+          ],
+          "answer": "The family consultation took place before the decision to move.",
+          "answer_raw": "The family consultation took place before the decision to move.",
+          "target_jp": "家族と相談した上で、引っ越すことにした。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You will sign the agreement only after reading it carefully. Which phrase follows the past-tense verb for reading?",
+          "choices": [
+            "に伴って",
+            "上で",
+            "一方で"
+          ],
+          "choices_raw": [
+            "に伴って",
+            "上で",
+            "一方で"
+          ],
+          "answer": "上で",
+          "answer_raw": "上で"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "日程が決まり次第、ご連絡します。",
+          "romaji": "Nittei ga kimari shidai, gorenraku shimasu.",
+          "en": "We will contact you as soon as the schedule is set."
+        },
+        {
+          "jp": "会場に着き次第、受付に声をかけてください。",
+          "romaji": "Kaijō ni tsuki shidai, uketsuke ni koe o kakete kudasai.",
+          "en": "Please speak to reception as soon as you reach the venue."
+        }
+      ],
+      "explanation": "After the verb stem, 次第 promises a follow-up immediately after the first action is complete. It does not mean 'depending on' in this construction.",
+      "id": "grammar:n2:15",
+      "level": "N2",
+      "pattern": "次第",
+      "title": "As soon as a task is complete",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We will contact you as soon as the schedule is set.",
+          "choices": [
+            "次第",
+            "ながら",
+            "つつ"
+          ],
+          "choices_raw": [
+            "次第",
+            "ながら",
+            "つつ"
+          ],
+          "answer": "次第",
+          "answer_raw": "次第",
+          "question_jp": "日程が決まり（　）、ご連絡します。",
+          "sentence_en": "We will contact you as soon as the schedule is set."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The traveler should wait until long after arrival to speak.",
+            "The traveler must call reception before leaving home.",
+            "The traveler should contact reception immediately upon arrival."
+          ],
+          "choices_raw": [
+            "The traveler should wait until long after arrival to speak.",
+            "The traveler must call reception before leaving home.",
+            "The traveler should contact reception immediately upon arrival."
+          ],
+          "answer": "The traveler should contact reception immediately upon arrival.",
+          "answer_raw": "The traveler should contact reception immediately upon arrival.",
+          "target_jp": "会場に着き次第、受付に声をかけてください。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You promise to notify everyone immediately once a missing package is found. Which expression follows the verb stem?",
+          "choices": [
+            "に基づいて",
+            "に伴って",
+            "次第"
+          ],
+          "choices_raw": [
+            "に基づいて",
+            "に伴って",
+            "次第"
+          ],
+          "answer": "次第",
+          "answer_raw": "次第"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "町の風景は変わりつつある。",
+          "romaji": "Machi no fūkei wa kawari tsutsu aru.",
+          "en": "The townscape is in the process of changing."
+        },
+        {
+          "jp": "この習慣は少しずつ消えつつある。",
+          "romaji": "Kono shūkan wa sukoshi zutsu kie tsutsu aru.",
+          "en": "This custom is gradually disappearing."
+        }
+      ],
+      "explanation": "Verb stem plus つつある highlights a process moving gradually toward a new state.",
+      "id": "grammar:n2:16",
+      "level": "N2",
+      "pattern": "つつある",
+      "title": "A change currently underway",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: The townscape is in the process of changing.",
+          "choices": [
+            "そうにない",
+            "つつある",
+            "かねない"
+          ],
+          "choices_raw": [
+            "そうにない",
+            "つつある",
+            "かねない"
+          ],
+          "answer": "つつある",
+          "answer_raw": "つつある",
+          "question_jp": "町の風景は変わり（　）。",
+          "sentence_en": "The townscape is in the process of changing."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The custom disappeared all at once long ago.",
+            "The speaker promises to end the custom personally.",
+            "The custom is gradually disappearing and the process is still underway."
+          ],
+          "choices_raw": [
+            "The custom disappeared all at once long ago.",
+            "The speaker promises to end the custom personally.",
+            "The custom is gradually disappearing and the process is still underway."
+          ],
+          "answer": "The custom is gradually disappearing and the process is still underway.",
+          "answer_raw": "The custom is gradually disappearing and the process is still underway.",
+          "target_jp": "この習慣は少しずつ消えつつある。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You want to report that a damaged forest is gradually recovering, with recovery not yet complete. Which ending conveys this?",
+          "choices": [
+            "次第",
+            "に限らず",
+            "つつある"
+          ],
+          "choices_raw": [
+            "次第",
+            "に限らず",
+            "つつある"
+          ],
+          "answer": "つつある",
+          "answer_raw": "つつある"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "この資料は初心者向けに作りました。",
+          "romaji": "Kono shiryō wa shoshinsha muke ni tsukurimashita.",
+          "en": "We made this material for beginners."
+        },
+        {
+          "jp": "子ども向けの番組でも、大人が楽しめるものは多い。",
+          "romaji": "Kodomo muke no bangumi de mo, otona ga tanoshimeru mono wa ōi.",
+          "en": "Many programs made for children can be enjoyed by adults too."
+        }
+      ],
+      "explanation": "Attach 向け to a noun naming a target audience or market. Unlike 向き, the focus is on who something was made or offered for.",
+      "id": "grammar:n2:17",
+      "level": "N2",
+      "pattern": "向け",
+      "title": "Designed for an intended audience",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: We made this material for beginners.",
+          "choices": [
+            "向け",
+            "抜き",
+            "並み"
+          ],
+          "choices_raw": [
+            "向け",
+            "抜き",
+            "並み"
+          ],
+          "answer": "向け",
+          "answer_raw": "向け",
+          "question_jp": "この資料は初心者（　）に作りました。",
+          "sentence_en": "We made this material for beginners."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Children are the programs' intended audience, though adults may enjoy them.",
+            "The programs were produced for adults instead of children.",
+            "Children are explicitly forbidden to watch the programs."
+          ],
+          "choices_raw": [
+            "Children are the programs' intended audience, though adults may enjoy them.",
+            "The programs were produced for adults instead of children.",
+            "Children are explicitly forbidden to watch the programs."
+          ],
+          "answer": "Children are the programs' intended audience, though adults may enjoy them.",
+          "answer_raw": "Children are the programs' intended audience, though adults may enjoy them.",
+          "target_jp": "子ども向けの番組でも、大人が楽しめるものは多い。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A publisher has developed a workbook specifically for new employees. Which suffix identifies that target audience?",
+          "choices": [
+            "かねない",
+            "次第",
+            "向け"
+          ],
+          "choices_raw": [
+            "かねない",
+            "次第",
+            "向け"
+          ],
+          "answer": "向け",
+          "answer_raw": "向け"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "さすが専門家だけあって、説明が分かりやすい。",
+          "romaji": "Sasuga senmonka dake atte, setsumei ga wakariyasui.",
+          "en": "As one would expect from an expert, the explanation is clear."
+        },
+        {
+          "jp": "長く住んでいるだけあって、彼は裏道までよく知っている。",
+          "romaji": "Nagaku sunde iru dake atte, kare wa uramichi made yoku shitte iru.",
+          "en": "As one would expect of a longtime resident, he even knows the back streets well."
+        }
+      ],
+      "explanation": "After a noun or a plain clause, だけあって links a characteristic or background to a result that is fitting or unsurprising. It often conveys admiration.",
+      "id": "grammar:n2:18",
+      "level": "N2",
+      "pattern": "だけあって",
+      "title": "A result that lives up to expectations",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: As one would expect from an expert, the explanation is clear.",
+          "choices": [
+            "だけあって",
+            "でありながら",
+            "ではなく"
+          ],
+          "choices_raw": [
+            "だけあって",
+            "でありながら",
+            "ではなく"
+          ],
+          "answer": "だけあって",
+          "answer_raw": "だけあって",
+          "question_jp": "さすが専門家（　）、説明が分かりやすい。",
+          "sentence_en": "As one would expect from an expert, the explanation is clear."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Knowing the back streets fits what one expects of a longtime resident.",
+            "The speaker finds the local person's knowledge completely unexpected.",
+            "The person is unfamiliar with the town because of living there so long."
+          ],
+          "choices_raw": [
+            "Knowing the back streets fits what one expects of a longtime resident.",
+            "The speaker finds the local person's knowledge completely unexpected.",
+            "The person is unfamiliar with the town because of living there so long."
+          ],
+          "answer": "Knowing the back streets fits what one expects of a longtime resident.",
+          "answer_raw": "Knowing the back streets fits what one expects of a longtime resident.",
+          "target_jp": "長く住んでいるだけあって、彼は裏道までよく知っている。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "A cook trained for years and, just as expected, knows exactly how to handle the fish. Which expression links expertise to this fitting result?",
+          "choices": [
+            "ものの",
+            "だけあって",
+            "限りでは"
+          ],
+          "choices_raw": [
+            "ものの",
+            "だけあって",
+            "限りでは"
+          ],
+          "answer": "だけあって",
+          "answer_raw": "だけあって"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "この成果は全員が協力した結果にほかならない。",
+          "romaji": "Kono seika wa zen’in ga kyōryoku shita kekka ni hoka naranai.",
+          "en": "This achievement is nothing other than the result of everyone working together."
+        },
+        {
+          "jp": "規則を無視するのは、安全を軽く見ることにほかならない。",
+          "romaji": "Kisoku o mushi suru no wa, anzen o karuku miru koto ni hoka naranai.",
+          "en": "Ignoring the rules amounts to nothing less than taking safety lightly."
+        }
+      ],
+      "explanation": "In X は Y にほかならない, the speaker strongly identifies X as Y itself, often giving an interpretation or cause.",
+      "id": "grammar:n2:19",
+      "level": "N2",
+      "pattern": "にほかならない",
+      "title": "An emphatic identification",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: This achievement is nothing other than the result of everyone working together.",
+          "choices": [
+            "とは限らない",
+            "かもしれない",
+            "にほかならない"
+          ],
+          "choices_raw": [
+            "とは限らない",
+            "かもしれない",
+            "にほかならない"
+          ],
+          "answer": "にほかならない",
+          "answer_raw": "にほかならない",
+          "question_jp": "この成果は全員が協力した結果（　）。",
+          "sentence_en": "This achievement is nothing other than the result of everyone working together."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "Safety is unrelated to whether the rules are followed.",
+            "Disregarding the rules amounts to treating safety lightly.",
+            "The speaker is merely guessing that ignoring the rules might be safer."
+          ],
+          "choices_raw": [
+            "Safety is unrelated to whether the rules are followed.",
+            "Disregarding the rules amounts to treating safety lightly.",
+            "The speaker is merely guessing that ignoring the rules might be safer."
+          ],
+          "answer": "Disregarding the rules amounts to treating safety lightly.",
+          "answer_raw": "Disregarding the rules amounts to treating safety lightly.",
+          "target_jp": "規則を無視するのは、安全を軽く見ることにほかならない。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "You insist that a mistake amounts to a failure of communication, not a coincidence. Which expression emphatically identifies it?",
+          "choices": [
+            "かねる",
+            "にほかならない",
+            "に先立って"
+          ],
+          "choices_raw": [
+            "かねる",
+            "にほかならない",
+            "に先立って"
+          ],
+          "answer": "にほかならない",
+          "answer_raw": "にほかならない"
+        }
+      ]
+    },
+    {
+      "category": "Grammar in context",
+      "examples": [
+        {
+          "jp": "長く話し合った末に、両者は合意した。",
+          "romaji": "Nagaku hanashiatta sue ni, ryōsha wa gōi shita.",
+          "en": "After lengthy talks, the two sides reached an agreement."
+        },
+        {
+          "jp": "何度も試した末に、ようやく原因が分かった。",
+          "romaji": "Nando mo tameshita sue ni, yōyaku gen'in ga wakatta.",
+          "en": "After many attempts, I finally identified the cause."
+        }
+      ],
+      "explanation": "A past verb or noun plus の before 末に introduces the result reached after substantial time or effort.",
+      "id": "grammar:n2:20",
+      "level": "N2",
+      "pattern": "末に",
+      "title": "The outcome of a long process",
+      "quiz": [
+        {
+          "id": 1,
+          "type": "fill_blank",
+          "question_en": "Complete the sentence to express: After lengthy talks, the two sides reached an agreement.",
+          "choices": [
+            "直前に",
+            "ところを",
+            "末に"
+          ],
+          "choices_raw": [
+            "直前に",
+            "ところを",
+            "末に"
+          ],
+          "answer": "末に",
+          "answer_raw": "末に",
+          "question_jp": "長く話し合った（　）、両者は合意した。",
+          "sentence_en": "After lengthy talks, the two sides reached an agreement."
+        },
+        {
+          "id": 2,
+          "type": "mc_meaning",
+          "question_en": "What does the target construction convey in this sentence?",
+          "choices": [
+            "The cause was known before any trials took place.",
+            "The cause was identified only after repeated attempts.",
+            "The cause remains unknown because the trials stopped immediately."
+          ],
+          "choices_raw": [
+            "The cause was known before any trials took place.",
+            "The cause was identified only after repeated attempts.",
+            "The cause remains unknown because the trials stopped immediately."
+          ],
+          "answer": "The cause was identified only after repeated attempts.",
+          "answer_raw": "The cause was identified only after repeated attempts.",
+          "target_jp": "何度も試した末に、ようやく原因が分かった。"
+        },
+        {
+          "id": 3,
+          "type": "mc_usage",
+          "question_en": "After repeated trials over several months, a team discovers a stable recipe. Which expression emphasizes the process leading up to that discovery?",
+          "choices": [
+            "末に",
+            "に限り",
+            "上で"
+          ],
+          "choices_raw": [
+            "末に",
+            "に限り",
+            "上で"
+          ],
+          "answer": "末に",
+          "answer_raw": "末に"
+        }
+      ]
+    }
+  ]
+}

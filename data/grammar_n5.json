@@ -33,16 +33,16 @@
           "answer": "おもしろいです",
           "answer_raw": "おもしろいです",
           "choices": [
-            "おもしろいです",
-            "おもしろくないです",
+            "おもしろくなかったです",
             "おもしろかったです",
-            "おもしろくなかったです"
+            "おもしろくないです",
+            "おもしろいです"
           ],
           "choices_raw": [
-            "おもしろいです",
-            "おもしろくないです",
+            "おもしろくなかったです",
             "おもしろかったです",
-            "おもしろくなかったです"
+            "おもしろくないです",
+            "おもしろいです"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
@@ -53,19 +53,19 @@
           "answer": "い",
           "answer_raw": "い",
           "choices": [
+            "くなかった",
             "い",
             "くない",
-            "かった",
-            "くなかった"
+            "かった"
           ],
           "choices_raw": [
+            "くなかった",
             "い",
             "くない",
-            "かった",
-            "くなかった"
+            "かった"
           ],
           "id": 2,
-          "question_en": "Fill the blank with the correct conjugation chunk.",
+          "question_en": "Complete the polite nonpast affirmative form of おもしろい.",
           "question_jp": "今日(きょう)はおもしろ（　）です。",
           "type": "fill_conjugation_chunk"
         },
@@ -74,13 +74,13 @@
           "answer_raw": "おもしろい",
           "choices": [
             "おもしろい",
-            "おもしろいです",
-            "おもしろかったです"
+            "おもしろかったです",
+            "おもしろいです"
           ],
           "choices_raw": [
             "おもしろい",
-            "おもしろいです",
-            "おもしろかったです"
+            "おもしろかったです",
+            "おもしろいです"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -110,7 +110,7 @@
           "romaji": "kyou wa isogashiku nai desu."
         },
         {
-          "en": "It's not long.",
+          "en": "That movie is not long.",
           "jp": "その映画(えいが)は長(なが)くないです。",
           "romaji": "sono eiga wa nagaku nai desu."
         }
@@ -124,15 +124,15 @@
           "answer": "おもしろくありません",
           "answer_raw": "おもしろくありません",
           "choices": [
-            "おもしろいです",
             "おもしろくありません",
             "おもしろかったです",
+            "おもしろいです",
             "おもしろくありませんでした"
           ],
           "choices_raw": [
-            "おもしろいです",
             "おもしろくありません",
             "おもしろかったです",
+            "おもしろいです",
             "おもしろくありませんでした"
           ],
           "hint_en": "Target: present neg",
@@ -144,19 +144,19 @@
           "answer": "くありません",
           "answer_raw": "くありません",
           "choices": [
-            "くありません",
-            "い",
+            "かった",
             "くなかった",
-            "かった"
+            "い",
+            "くありません"
           ],
           "choices_raw": [
-            "くありません",
-            "い",
+            "かった",
             "くなかった",
-            "かった"
+            "い",
+            "くありません"
           ],
           "id": 2,
-          "question_en": "Fill the blank with the correct conjugation chunk.",
+          "question_en": "Complete the polite nonpast negative form of おもしろい.",
           "question_jp": "今日(きょう)はおもしろ（　）。",
           "type": "fill_conjugation_chunk"
         },
@@ -164,16 +164,16 @@
           "answer": "おもしろくない",
           "answer_raw": "おもしろくない",
           "choices": [
-            "おもしろくない",
-            "おもしろくありません",
+            "おもしろかったです",
             "おもしろいです",
-            "おもしろかったです"
+            "おもしろくない",
+            "おもしろくありません"
           ],
           "choices_raw": [
-            "おもしろくない",
-            "おもしろくありません",
+            "おもしろかったです",
             "おもしろいです",
-            "おもしろかったです"
+            "おもしろくない",
+            "おもしろくありません"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -217,16 +217,16 @@
           "answer": "おもしろかったです",
           "answer_raw": "おもしろかったです",
           "choices": [
-            "おもしろいです",
             "おもしろくないです",
             "おもしろかったです",
-            "おもしろくなかったです"
+            "おもしろくなかったです",
+            "おもしろいです"
           ],
           "choices_raw": [
-            "おもしろいです",
             "おもしろくないです",
             "おもしろかったです",
-            "おもしろくなかったです"
+            "おもしろくなかったです",
+            "おもしろいです"
           ],
           "hint_en": "Target: past aff",
           "id": 1,
@@ -238,18 +238,18 @@
           "answer_raw": "かった",
           "choices": [
             "かった",
-            "い",
             "くない",
+            "い",
             "くなかった"
           ],
           "choices_raw": [
             "かった",
-            "い",
             "くない",
+            "い",
             "くなかった"
           ],
           "id": 2,
-          "question_en": "Fill the blank with the correct conjugation chunk.",
+          "question_en": "Complete the polite past affirmative form of おもしろい.",
           "question_jp": "昨日(きのう)はおもしろ（　）です。",
           "type": "fill_conjugation_chunk"
         },
@@ -258,13 +258,13 @@
           "answer_raw": "おもしろかった",
           "choices": [
             "おもしろかった",
-            "おもしろかったです",
-            "おもしろいです"
+            "おもしろいです",
+            "おもしろかったです"
           ],
           "choices_raw": [
             "おもしろかった",
-            "おもしろかったです",
-            "おもしろいです"
+            "おもしろいです",
+            "おもしろかったです"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -308,15 +308,15 @@
           "answer": "おもしろくありませんでした",
           "answer_raw": "おもしろくありませんでした",
           "choices": [
-            "おもしろいです",
-            "おもしろくありません",
             "おもしろかったです",
+            "おもしろくありません",
+            "おもしろいです",
             "おもしろくありませんでした"
           ],
           "choices_raw": [
-            "おもしろいです",
-            "おもしろくありません",
             "おもしろかったです",
+            "おもしろくありません",
+            "おもしろいです",
             "おもしろくありませんでした"
           ],
           "hint_en": "Target: past neg",
@@ -328,19 +328,19 @@
           "answer": "くありませんでした",
           "answer_raw": "くありませんでした",
           "choices": [
-            "くありませんでした",
-            "い",
             "くない",
+            "い",
+            "くありませんでした",
             "かった"
           ],
           "choices_raw": [
-            "くありませんでした",
-            "い",
             "くない",
+            "い",
+            "くありませんでした",
             "かった"
           ],
           "id": 2,
-          "question_en": "Fill the blank with the correct conjugation chunk.",
+          "question_en": "Complete the polite past negative form of おもしろい.",
           "question_jp": "昨日(きのう)はおもしろ（　）。",
           "type": "fill_conjugation_chunk"
         },
@@ -348,16 +348,16 @@
           "answer": "おもしろくなかった",
           "answer_raw": "おもしろくなかった",
           "choices": [
-            "おもしろくなかった",
+            "おもしろかったです",
             "おもしろくありませんでした",
-            "おもしろいです",
-            "おもしろかったです"
+            "おもしろくなかった",
+            "おもしろいです"
           ],
           "choices_raw": [
-            "おもしろくなかった",
+            "おもしろかったです",
             "おもしろくありませんでした",
-            "おもしろいです",
-            "おもしろかったです"
+            "おもしろくなかった",
+            "おもしろいです"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -401,15 +401,15 @@
           "answer": "よくなかったです",
           "answer_raw": "よくなかったです",
           "choices": [
-            "よくなかったです",
             "いいくなかったです",
             "よくありません",
+            "よくなかったです",
             "よかったです"
           ],
           "choices_raw": [
-            "よくなかったです",
             "いいくなかったです",
             "よくありません",
+            "よくなかったです",
             "よかったです"
           ],
           "hint_en": "いい changes to よく in negative forms.",
@@ -423,14 +423,14 @@
           "choices": [
             "よくない",
             "いいくない",
-            "よいない",
-            "いいかった"
+            "いいかった",
+            "よいない"
           ],
           "choices_raw": [
             "よくない",
             "いいくない",
-            "よいない",
-            "いいかった"
+            "いいかった",
+            "よいない"
           ],
           "id": 2,
           "question_en": "Fill the blank with the correct form of いい.",
@@ -441,15 +441,15 @@
           "answer": "この店(みせ)はサービスがいいです。",
           "answer_raw": "この店はサービスがいいです。",
           "choices": [
-            "この店(みせ)はサービスがいいです。",
-            "この店(みせ)はサービスがよくです。",
             "この店(みせ)はサービスがいいくないです。",
+            "この店(みせ)はサービスがよくです。",
+            "この店(みせ)はサービスがいいです。",
             "この店(みせ)はサービスがよかったないです。"
           ],
           "choices_raw": [
-            "この店はサービスがいいです。",
-            "この店はサービスがよくです。",
             "この店はサービスがいいくないです。",
+            "この店はサービスがよくです。",
+            "この店はサービスがいいです。",
             "この店はサービスがよかったないです。"
           ],
           "id": 3,
@@ -492,20 +492,20 @@
           "answer": "きれいです",
           "answer_raw": "きれいです",
           "choices": [
-            "きれいです",
             "きれいではありません",
+            "きれいではありませんでした",
             "きれいでした",
-            "きれいではありませんでした"
+            "きれいです"
           ],
           "choices_raw": [
-            "きれいです",
             "きれいではありません",
+            "きれいではありませんでした",
             "きれいでした",
-            "きれいではありませんでした"
+            "きれいです"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct sentence for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_copula_time"
         },
         {
@@ -513,15 +513,15 @@
           "answer_raw": "きれいな部屋",
           "choices": [
             "きれいな部屋(へや)",
-            "きれいの部屋(へや)",
+            "きれいに部屋(へや)",
             "きれい部屋(へや)",
-            "きれいに部屋(へや)"
+            "きれいの部屋(へや)"
           ],
           "choices_raw": [
             "きれいな部屋",
-            "きれいの部屋",
+            "きれいに部屋",
             "きれい部屋",
-            "きれいに部屋"
+            "きれいの部屋"
           ],
           "id": 2,
           "question_en": "Choose the correct na-adjective + noun phrase.",
@@ -531,19 +531,19 @@
           "answer": "です",
           "answer_raw": "です",
           "choices": [
-            "です",
+            "じゃなかったです",
             "でした",
-            "じゃないです",
-            "じゃなかったです"
+            "です",
+            "じゃないです"
           ],
           "choices_raw": [
-            "です",
+            "じゃなかったです",
             "でした",
-            "じゃないです",
-            "じゃなかったです"
+            "です",
+            "じゃないです"
           ],
           "id": 3,
-          "question_en": "Fill the blank with the correct ending.",
+          "question_en": "Complete the polite nonpast affirmative form of きれい.",
           "question_jp": "今日(きょう)はきれい（　）。",
           "type": "fill_copula_ending"
         }
@@ -564,9 +564,9 @@
           "romaji": "koko wa shizuka ja nai desu."
         },
         {
-          "en": "Tanaka-san is not a teacher.",
-          "jp": "田中(たなか)さんは先生(せんせい)ではありません。",
-          "romaji": "tanaka-san wa sensei de wa arimasen."
+          "en": "The classroom is not quiet today.",
+          "jp": "今日(きょう)の教室(きょうしつ)は静(しず)かではありません。",
+          "romaji": "kyou no kyoushitsu wa shizuka de wa arimasen."
         },
         {
           "en": "This town is not famous.",
@@ -583,36 +583,36 @@
           "answer": "きれいではありません",
           "answer_raw": "きれいではありません",
           "choices": [
-            "きれいです",
             "きれいではありません",
-            "きれいでした",
-            "きれいではありませんでした"
+            "きれいではありませんでした",
+            "きれいです",
+            "きれいでした"
           ],
           "choices_raw": [
-            "きれいです",
             "きれいではありません",
-            "きれいでした",
-            "きれいではありませんでした"
+            "きれいではありませんでした",
+            "きれいです",
+            "きれいでした"
           ],
           "hint_en": "Target: present neg",
           "id": 1,
-          "question_en": "Choose the correct sentence for today (今日).",
+          "question_en": "Choose the polite nonpast negative form.",
           "type": "mc_copula_time"
         },
         {
           "answer": "きれいではありません",
           "answer_raw": "きれいではありません",
           "choices": [
+            "きれいでした",
             "きれいではありません",
             "きれいじゃないです",
-            "きれいです",
-            "きれいでした"
+            "きれいです"
           ],
           "choices_raw": [
+            "きれいでした",
             "きれいではありません",
             "きれいじゃないです",
-            "きれいです",
-            "きれいでした"
+            "きれいです"
           ],
           "id": 2,
           "question_en": "Which option is the MORE FORMAL negative?",
@@ -622,19 +622,19 @@
           "answer": "じゃないです",
           "answer_raw": "じゃないです",
           "choices": [
-            "じゃないです",
-            "です",
             "でした",
-            "じゃなかったです"
+            "じゃなかったです",
+            "です",
+            "じゃないです"
           ],
           "choices_raw": [
-            "じゃないです",
-            "です",
             "でした",
-            "じゃなかったです"
+            "じゃなかったです",
+            "です",
+            "じゃないです"
           ],
           "id": 3,
-          "question_en": "Fill the blank with the correct ending.",
+          "question_en": "Complete the polite nonpast negative form of きれい.",
           "question_jp": "今日(きょう)はきれい（　）。",
           "type": "fill_copula_ending"
         }
@@ -660,7 +660,7 @@
           "romaji": "kinou, sono mise wa nigiyaka deshita."
         },
         {
-          "en": "As a kid, this park was famous.",
+          "en": "When I was a child, this park was famous.",
           "jp": "子(こ)どものころ、この公園(こうえん)は有名(ゆうめい)でした。",
           "romaji": "kodomo no koro, kono kouen wa yuumei deshita."
         }
@@ -675,35 +675,35 @@
           "answer_raw": "きれいでした",
           "choices": [
             "きれいです",
+            "きれいではありませんでした",
             "きれいではありません",
-            "きれいでした",
-            "きれいではありませんでした"
+            "きれいでした"
           ],
           "choices_raw": [
             "きれいです",
+            "きれいではありませんでした",
             "きれいではありません",
-            "きれいでした",
-            "きれいではありませんでした"
+            "きれいでした"
           ],
           "hint_en": "Target: past aff",
           "id": 1,
-          "question_en": "Choose the correct sentence for yesterday (昨日).",
+          "question_en": "Choose the polite past affirmative form.",
           "type": "mc_copula_time"
         },
         {
           "answer": "静(しず)かでした",
           "answer_raw": "静かでした",
           "choices": [
-            "静(しず)かでした",
-            "静(しず)かです",
+            "静(しず)かじゃないです",
             "静(しず)かではありません",
-            "静(しず)かじゃないです"
+            "静(しず)かです",
+            "静(しず)かでした"
           ],
           "choices_raw": [
-            "静かでした",
-            "静かです",
+            "静かじゃないです",
             "静かではありません",
-            "静かじゃないです"
+            "静かです",
+            "静かでした"
           ],
           "id": 2,
           "question_en": "Choose the correct past form of 静かです.",
@@ -713,19 +713,19 @@
           "answer": "でした",
           "answer_raw": "でした",
           "choices": [
-            "でした",
-            "です",
+            "じゃなかったです",
             "じゃないです",
-            "じゃなかったです"
+            "です",
+            "でした"
           ],
           "choices_raw": [
-            "でした",
-            "です",
+            "じゃなかったです",
             "じゃないです",
-            "じゃなかったです"
+            "です",
+            "でした"
           ],
           "id": 3,
-          "question_en": "Fill the blank with the correct ending.",
+          "question_en": "Complete the polite past affirmative form of きれい.",
           "question_jp": "昨日(きのう)はきれい（　）。",
           "type": "fill_copula_ending"
         }
@@ -766,35 +766,35 @@
           "answer_raw": "きれいではありませんでした",
           "choices": [
             "きれいです",
-            "きれいではありません",
             "きれいでした",
+            "きれいではありません",
             "きれいではありませんでした"
           ],
           "choices_raw": [
             "きれいです",
-            "きれいではありません",
             "きれいでした",
+            "きれいではありません",
             "きれいではありませんでした"
           ],
           "hint_en": "Target: past neg",
           "id": 1,
-          "question_en": "Choose the correct sentence for yesterday (昨日).",
+          "question_en": "Choose the polite past negative form.",
           "type": "mc_copula_time"
         },
         {
           "answer": "ではありませんでした",
           "answer_raw": "ではありませんでした",
           "choices": [
+            "くありませんでした",
             "ではありませんでした",
-            "ではありません",
             "でした",
-            "くありませんでした"
+            "ではありません"
           ],
           "choices_raw": [
+            "くありませんでした",
             "ではありませんでした",
-            "ではありません",
             "でした",
-            "くありませんでした"
+            "ではありません"
           ],
           "id": 2,
           "question_en": "Complete the past negative na-adjective sentence.",
@@ -805,19 +805,19 @@
           "answer": "じゃなかったです",
           "answer_raw": "じゃなかったです",
           "choices": [
-            "じゃなかったです",
-            "です",
             "でした",
-            "じゃないです"
+            "じゃないです",
+            "です",
+            "じゃなかったです"
           ],
           "choices_raw": [
-            "じゃなかったです",
-            "です",
             "でした",
-            "じゃないです"
+            "じゃないです",
+            "です",
+            "じゃなかったです"
           ],
           "id": 3,
-          "question_en": "Fill the blank with the correct ending.",
+          "question_en": "Complete the polite past negative form of きれい.",
           "question_jp": "昨日(きのう)はきれい（　）。",
           "type": "fill_copula_ending"
         }
@@ -857,16 +857,16 @@
           "answer": "新(あたら)しい本(ほん)",
           "answer_raw": "新しい本",
           "choices": [
-            "新(あたら)しい本(ほん)",
+            "新(あたら)し本(ほん)",
             "新(あたら)しく本(ほん)",
             "新(あたら)しいな本(ほん)",
-            "新(あたら)し本(ほん)"
+            "新(あたら)しい本(ほん)"
           ],
           "choices_raw": [
-            "新しい本",
+            "新し本",
             "新しく本",
             "新しいな本",
-            "新し本"
+            "新しい本"
           ],
           "id": 1,
           "question_en": "Choose the correct i-adjective + noun phrase.",
@@ -876,16 +876,16 @@
           "answer": "料理(りょうり)",
           "answer_raw": "料理",
           "choices": [
-            "料理(りょうり)",
             "です",
-            "に",
-            "な"
+            "な",
+            "料理(りょうり)",
+            "に"
           ],
           "choices_raw": [
-            "料理",
             "です",
-            "に",
-            "な"
+            "な",
+            "料理",
+            "に"
           ],
           "id": 2,
           "question_en": "Choose the word that completes the noun phrase.",
@@ -897,15 +897,15 @@
           "answer_raw": "小さい犬がいます。",
           "choices": [
             "小(ちい)さい犬(いぬ)がいます。",
-            "小(ちい)さく犬(いぬ)がいます。",
             "小(ちい)さいな犬(いぬ)がいます。",
-            "小(ちい)さ犬(いぬ)がいます。"
+            "小(ちい)さ犬(いぬ)がいます。",
+            "小(ちい)さく犬(いぬ)がいます。"
           ],
           "choices_raw": [
             "小さい犬がいます。",
-            "小さく犬がいます。",
             "小さいな犬がいます。",
-            "小さ犬がいます。"
+            "小さ犬がいます。",
+            "小さく犬がいます。"
           ],
           "id": 3,
           "question_en": "Choose the sentence with a correctly modified noun.",
@@ -947,14 +947,14 @@
           "answer": "静(しず)かな部屋(へや)",
           "answer_raw": "静かな部屋",
           "choices": [
-            "静(しず)かな部屋(へや)",
             "静(しず)か部屋(へや)",
+            "静(しず)かな部屋(へや)",
             "静(しず)かに部屋(へや)",
             "静(しず)かの部屋(へや)"
           ],
           "choices_raw": [
-            "静かな部屋",
             "静か部屋",
+            "静かな部屋",
             "静かに部屋",
             "静かの部屋"
           ],
@@ -968,14 +968,14 @@
           "choices": [
             "な",
             "に",
-            "で",
-            "の"
+            "の",
+            "で"
           ],
           "choices_raw": [
             "な",
             "に",
-            "で",
-            "の"
+            "の",
+            "で"
           ],
           "id": 2,
           "question_en": "Fill the blank with the connector used before a noun.",
@@ -1037,14 +1037,14 @@
           "answer": "の",
           "answer_raw": "の",
           "choices": [
-            "の",
+            "が",
             "は",
-            "が"
+            "の"
           ],
           "choices_raw": [
-            "の",
+            "が",
             "は",
-            "が"
+            "の"
           ],
           "id": 1,
           "question_en": "Choose the correct option to complete the Japanese sentence.",
@@ -1056,16 +1056,16 @@
           "answer": "の",
           "answer_raw": "の",
           "choices": [
-            "の",
             "は",
             "が",
-            "を"
+            "を",
+            "の"
           ],
           "choices_raw": [
-            "の",
             "は",
             "が",
-            "を"
+            "を",
+            "の"
           ],
           "id": 2,
           "question_en": "Fill the blank with the noun-linking particle.",
@@ -1076,15 +1076,15 @@
           "answer": "日本(にほん)の車(くるま)",
           "answer_raw": "日本の車",
           "choices": [
-            "日本(にほん)の車(くるま)",
             "日本(にほん)が車(くるま)",
             "日本(にほん)を車(くるま)",
+            "日本(にほん)の車(くるま)",
             "日本(にほん)で車(くるま)"
           ],
           "choices_raw": [
-            "日本の車",
             "日本が車",
             "日本を車",
+            "日本の車",
             "日本で車"
           ],
           "id": 3,
@@ -1127,16 +1127,16 @@
           "answer": "の",
           "answer_raw": "の",
           "choices": [
-            "の",
-            "もの",
+            "が",
             "こと",
-            "が"
+            "の",
+            "もの"
           ],
           "choices_raw": [
-            "の",
-            "もの",
+            "が",
             "こと",
-            "が"
+            "の",
+            "もの"
           ],
           "id": 1,
           "question_en": "Use の to replace the understood noun.",
@@ -1147,16 +1147,16 @@
           "answer": "赤(あか)いのをください。",
           "answer_raw": "赤いのをください。",
           "choices": [
-            "赤(あか)いのをください。",
-            "赤(あか)いの本(ほん)をください。",
             "赤(あか)いがをください。",
-            "赤(あか)いことをください。"
+            "赤(あか)いのをください。",
+            "赤(あか)いことをください。",
+            "赤(あか)いの本(ほん)をください。"
           ],
           "choices_raw": [
-            "赤いのをください。",
-            "赤いの本をください。",
             "赤いがをください。",
-            "赤いことをください。"
+            "赤いのをください。",
+            "赤いことをください。",
+            "赤いの本をください。"
           ],
           "id": 2,
           "question_en": "Choose the sentence where の means “one.”",
@@ -1166,16 +1166,16 @@
           "answer": "It is mine.",
           "answer_raw": "It is mine.",
           "choices": [
-            "It is mine.",
             "It is me.",
             "I am one.",
-            "It belongs to everyone."
+            "It belongs to everyone.",
+            "It is mine."
           ],
           "choices_raw": [
-            "It is mine.",
             "It is me.",
             "I am one.",
-            "It belongs to everyone."
+            "It belongs to everyone.",
+            "It is mine."
           ],
           "id": 3,
           "question_en": "What does わたしのです mean here?",
@@ -1218,36 +1218,36 @@
           "answer": "人(ひと)がいます",
           "answer_raw": "人がいます",
           "choices": [
-            "人(ひと)がいます",
             "人(ひと)がいません",
             "人(ひと)がいました",
-            "人(ひと)がいませんでした"
+            "人(ひと)がいませんでした",
+            "人(ひと)がいます"
           ],
           "choices_raw": [
-            "人がいます",
             "人がいません",
             "人がいました",
-            "人がいませんでした"
+            "人がいませんでした",
+            "人がいます"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "います",
           "answer_raw": "います",
           "choices": [
-            "います",
-            "あります",
+            "します",
             "です",
-            "します"
+            "います",
+            "あります"
           ],
           "choices_raw": [
-            "います",
-            "あります",
+            "します",
             "です",
-            "します"
+            "います",
+            "あります"
           ],
           "id": 2,
           "question_en": "Choose the existence verb for a living thing.",
@@ -1258,16 +1258,16 @@
           "answer": "庭(にわ)に猫(ねこ)がいます。",
           "answer_raw": "庭に猫がいます。",
           "choices": [
-            "庭(にわ)に猫(ねこ)がいます。",
-            "庭(にわ)に猫(ねこ)があります。",
             "庭(にわ)で猫(ねこ)がいます。",
-            "庭(にわ)を猫(ねこ)がいます。"
+            "庭(にわ)を猫(ねこ)がいます。",
+            "庭(にわ)に猫(ねこ)があります。",
+            "庭(にわ)に猫(ねこ)がいます。"
           ],
           "choices_raw": [
-            "庭に猫がいます。",
-            "庭に猫があります。",
             "庭で猫がいます。",
-            "庭を猫がいます。"
+            "庭を猫がいます。",
+            "庭に猫があります。",
+            "庭に猫がいます。"
           ],
           "id": 3,
           "question_en": "Choose the correct sentence for an animal.",
@@ -1309,16 +1309,16 @@
           "answer": "あります",
           "answer_raw": "あります",
           "choices": [
+            "なります",
             "あります",
-            "います",
             "します",
-            "なります"
+            "います"
           ],
           "choices_raw": [
+            "なります",
             "あります",
-            "います",
             "します",
-            "なります"
+            "います"
           ],
           "id": 1,
           "question_en": "Choose the existence verb for a non-living thing.",
@@ -1329,16 +1329,16 @@
           "answer": "机(つくえ)の上(うえ)に本(ほん)があります。",
           "answer_raw": "机の上に本があります。",
           "choices": [
+            "机(つくえ)の上(うえ)を本(ほん)があります。",
             "机(つくえ)の上(うえ)に本(ほん)があります。",
-            "机(つくえ)の上(うえ)に本(ほん)がいます。",
             "机(つくえ)の上(うえ)で本(ほん)があります。",
-            "机(つくえ)の上(うえ)を本(ほん)があります。"
+            "机(つくえ)の上(うえ)に本(ほん)がいます。"
           ],
           "choices_raw": [
+            "机の上を本があります。",
             "机の上に本があります。",
-            "机の上に本がいます。",
             "机の上で本があります。",
-            "机の上を本があります。"
+            "机の上に本がいます。"
           ],
           "id": 2,
           "question_en": "Choose the correct sentence for a book.",
@@ -1350,14 +1350,14 @@
           "choices": [
             "I have time.",
             "Time is alive.",
-            "I go at a time.",
-            "I make time into something."
+            "I make time into something.",
+            "I go at a time."
           ],
           "choices_raw": [
             "I have time.",
             "Time is alive.",
-            "I go at a time.",
-            "I make time into something."
+            "I make time into something.",
+            "I go at a time."
           ],
           "id": 3,
           "question_en": "Choose the best meaning.",
@@ -1400,36 +1400,36 @@
           "answer": "冷蔵庫(れいぞうこ)の中(なか)にケーキがあります",
           "answer_raw": "冷蔵庫の中にケーキがあります",
           "choices": [
+            "冷蔵庫(れいぞうこ)の中(なか)にケーキがありました",
             "冷蔵庫(れいぞうこ)の中(なか)にケーキがあります",
             "冷蔵庫(れいぞうこ)の中(なか)にケーキがありません",
-            "冷蔵庫(れいぞうこ)の中(なか)にケーキがありました",
             "冷蔵庫(れいぞうこ)の中(なか)にケーキがありませんでした"
           ],
           "choices_raw": [
+            "冷蔵庫の中にケーキがありました",
             "冷蔵庫の中にケーキがあります",
             "冷蔵庫の中にケーキがありません",
-            "冷蔵庫の中にケーキがありました",
             "冷蔵庫の中にケーキがありませんでした"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "に",
           "answer_raw": "に",
           "choices": [
-            "に",
-            "で",
             "を",
-            "へ"
+            "へ",
+            "に",
+            "で"
           ],
           "choices_raw": [
-            "に",
-            "で",
             "を",
-            "へ"
+            "へ",
+            "に",
+            "で"
           ],
           "id": 2,
           "question_en": "Choose the particle marking the location of existence.",
@@ -1441,15 +1441,15 @@
           "answer_raw": "が",
           "choices": [
             "が",
+            "へ",
             "を",
-            "で",
-            "へ"
+            "で"
           ],
           "choices_raw": [
             "が",
+            "へ",
             "を",
-            "で",
-            "へ"
+            "で"
           ],
           "id": 3,
           "question_en": "Choose the particle marking what exists.",
@@ -1493,15 +1493,15 @@
           "answer_raw": "は",
           "choices": [
             "は",
-            "が",
             "を",
-            "に"
+            "に",
+            "が"
           ],
           "choices_raw": [
             "は",
-            "が",
             "を",
-            "に"
+            "に",
+            "が"
           ],
           "id": 1,
           "question_en": "Choose the topic marker.",
@@ -1513,15 +1513,15 @@
           "answer_raw": "この本はおもしろいです。",
           "choices": [
             "この本(ほん)はおもしろいです。",
-            "この本(ほん)がおもしろいですか。",
             "この本(ほん)をおもしろいです。",
-            "この本(ほん)におもしろいです。"
+            "この本(ほん)におもしろいです。",
+            "この本(ほん)がおもしろいですか。"
           ],
           "choices_raw": [
             "この本はおもしろいです。",
-            "この本がおもしろいですか。",
             "この本をおもしろいです。",
-            "この本におもしろいです。"
+            "この本におもしろいです。",
+            "この本がおもしろいですか。"
           ],
           "id": 2,
           "question_en": "Choose the sentence that marks 本 as the topic.",
@@ -1531,16 +1531,16 @@
           "answer": "wa",
           "answer_raw": "wa",
           "choices": [
-            "wa",
             "ha",
             "ba",
-            "pa"
+            "pa",
+            "wa"
           ],
           "choices_raw": [
-            "wa",
             "ha",
             "ba",
-            "pa"
+            "pa",
+            "wa"
           ],
           "id": 3,
           "question_en": "How is the particle は pronounced in this sentence?",
@@ -1583,16 +1583,16 @@
           "answer": "肉(にく)は食(た)べますが、魚(さかな)は食(た)べません。",
           "answer_raw": "肉は食べますが、魚は食べません。",
           "choices": [
-            "肉(にく)は食(た)べますが、魚(さかな)は食(た)べません。",
-            "肉(にく)が食(た)べますが、魚(さかな)が食(た)べません。",
             "肉(にく)を食(た)べますが、魚(さかな)を食(た)べません。",
-            "肉(にく)に食(た)べますが、魚(さかな)に食(た)べません。"
+            "肉(にく)に食(た)べますが、魚(さかな)に食(た)べません。",
+            "肉(にく)が食(た)べますが、魚(さかな)が食(た)べません。",
+            "肉(にく)は食(た)べますが、魚(さかな)は食(た)べません。"
           ],
           "choices_raw": [
-            "肉は食べますが、魚は食べません。",
-            "肉が食べますが、魚が食べません。",
             "肉を食べますが、魚を食べません。",
-            "肉に食べますが、魚に食べません。"
+            "肉に食べますが、魚に食べません。",
+            "肉が食べますが、魚が食べません。",
+            "肉は食べますが、魚は食べません。"
           ],
           "id": 1,
           "question_en": "Choose the sentence showing contrast with two は topics.",
@@ -1602,16 +1602,16 @@
           "answer": "は",
           "answer_raw": "は",
           "choices": [
-            "は",
-            "を",
             "に",
-            "で"
+            "を",
+            "で",
+            "は"
           ],
           "choices_raw": [
-            "は",
-            "を",
             "に",
-            "で"
+            "を",
+            "で",
+            "は"
           ],
           "id": 2,
           "question_en": "Fill the contrastive topic marker.",
@@ -1622,15 +1622,15 @@
           "answer": "I am free today, but I will be busy tomorrow.",
           "answer_raw": "I am free today, but I will be busy tomorrow.",
           "choices": [
-            "I am free today, but I will be busy tomorrow.",
             "Today is free of charge, but tomorrow is expensive.",
             "I am busy today and free tomorrow.",
+            "I am free today, but I will be busy tomorrow.",
             "I was free yesterday."
           ],
           "choices_raw": [
-            "I am free today, but I will be busy tomorrow.",
             "Today is free of charge, but tomorrow is expensive.",
             "I am busy today and free tomorrow.",
+            "I am free today, but I will be busy tomorrow.",
             "I was free yesterday."
           ],
           "id": 3,
@@ -1674,17 +1674,17 @@
           "answer": "は",
           "answer_raw": "は",
           "choices": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "choices_raw": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "id": 1,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the topic of the sentence.",
           "question_jp": "兄(あに)（　）背(せ)が高(たか)いです。",
           "sentence_en": "My older brother is tall.",
           "type": "fill_blank"
@@ -1693,17 +1693,17 @@
           "answer": "は",
           "answer_raw": "は",
           "choices": [
+            "を",
             "は",
-            "が",
-            "を"
+            "が"
           ],
           "choices_raw": [
+            "を",
             "は",
-            "が",
-            "を"
+            "が"
           ],
           "id": 2,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the topic of the sentence.",
           "question_jp": "田中(たなか)さん（　）目(め)が大きい(おおきい)です。",
           "sentence_en": "Tanaka-san has big eyes.",
           "type": "fill_blank"
@@ -1712,17 +1712,17 @@
           "answer": "は",
           "answer_raw": "は",
           "choices": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "choices_raw": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "id": 3,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the topic of the sentence.",
           "question_jp": "このスマホ（　）カメラがいいです。",
           "sentence_en": "This smartphone has a good camera.",
           "type": "fill_blank"
@@ -1739,7 +1739,7 @@
           "romaji": "dore ga tanaka-san no koppu desu ka."
         },
         {
-          "en": "Who's in class?",
+          "en": "Who is in the classroom?",
           "jp": "だれが教室(きょうしつ)にいますか。",
           "romaji": "dare ga kyoushitsu ni imasu ka."
         },
@@ -1763,14 +1763,14 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
             "は",
+            "が",
             "を",
             "に"
           ],
           "choices_raw": [
-            "が",
             "は",
+            "が",
             "を",
             "に"
           ],
@@ -1783,16 +1783,16 @@
           "answer": "どれがあなたのですか。",
           "answer_raw": "どれがあなたのですか。",
           "choices": [
-            "どれがあなたのですか。",
-            "どれはあなたのですか。",
             "どれをあなたのですか。",
-            "どれにあなたのですか。"
+            "どれにあなたのですか。",
+            "どれはあなたのですか。",
+            "どれがあなたのですか。"
           ],
           "choices_raw": [
-            "どれがあなたのですか。",
-            "どれはあなたのですか。",
             "どれをあなたのですか。",
-            "どれにあなたのですか。"
+            "どれにあなたのですか。",
+            "どれはあなたのですか。",
+            "どれがあなたのですか。"
           ],
           "id": 2,
           "question_en": "Choose the natural question asking which one is yours.",
@@ -1802,16 +1802,16 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
             "は",
-            "で",
-            "へ"
+            "へ",
+            "が",
+            "で"
           ],
           "choices_raw": [
-            "が",
             "は",
-            "で",
-            "へ"
+            "へ",
+            "が",
+            "で"
           ],
           "id": 3,
           "question_en": "Complete the question.",
@@ -1854,16 +1854,16 @@
           "answer": "を",
           "answer_raw": "を",
           "choices": [
+            "で",
             "を",
             "が",
-            "に",
-            "で"
+            "に"
           ],
           "choices_raw": [
+            "で",
             "を",
             "が",
-            "に",
-            "で"
+            "に"
           ],
           "id": 1,
           "question_en": "Choose the direct-object particle.",
@@ -1874,16 +1874,16 @@
           "answer": "音楽(おんがく)を聞(き)きます。",
           "answer_raw": "音楽を聞きます。",
           "choices": [
-            "音楽(おんがく)を聞(き)きます。",
-            "音楽(おんがく)が聞(き)きます。",
+            "音楽(おんがく)で聞(き)きます。",
             "音楽(おんがく)に聞(き)きます。",
-            "音楽(おんがく)で聞(き)きます。"
+            "音楽(おんがく)を聞(き)きます。",
+            "音楽(おんがく)が聞(き)きます。"
           ],
           "choices_raw": [
-            "音楽を聞きます。",
-            "音楽が聞きます。",
+            "音楽で聞きます。",
             "音楽に聞きます。",
-            "音楽で聞きます。"
+            "音楽を聞きます。",
+            "音楽が聞きます。"
           ],
           "id": 2,
           "question_en": "Choose the sentence with a correctly marked direct object.",
@@ -1893,16 +1893,16 @@
           "answer": "The thing being studied",
           "answer_raw": "The thing being studied",
           "choices": [
+            "The time of study",
             "The thing being studied",
             "The place of study",
-            "The person studying",
-            "The time of study"
+            "The person studying"
           ],
           "choices_raw": [
+            "The time of study",
             "The thing being studied",
             "The place of study",
-            "The person studying",
-            "The time of study"
+            "The person studying"
           ],
           "id": 3,
           "question_en": "What does を mark in this sentence?",
@@ -1945,16 +1945,16 @@
           "answer": "を",
           "answer_raw": "を",
           "choices": [
-            "を",
             "に",
             "で",
-            "へ"
+            "へ",
+            "を"
           ],
           "choices_raw": [
-            "を",
             "に",
             "で",
-            "へ"
+            "へ",
+            "を"
           ],
           "id": 1,
           "question_en": "Choose the particle marking the route or path.",
@@ -1965,16 +1965,16 @@
           "answer": "橋(はし)を渡(わた)ります。",
           "answer_raw": "橋を渡ります。",
           "choices": [
+            "橋(はし)へ渡(わた)ります。",
             "橋(はし)を渡(わた)ります。",
             "橋(はし)に渡(わた)ります。",
-            "橋(はし)で渡(わた)ります。",
-            "橋(はし)へ渡(わた)ります。"
+            "橋(はし)で渡(わた)ります。"
           ],
           "choices_raw": [
+            "橋へ渡ります。",
             "橋を渡ります。",
             "橋に渡ります。",
-            "橋で渡ります。",
-            "橋へ渡ります。"
+            "橋で渡ります。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I cross the bridge.”",
@@ -2038,14 +2038,14 @@
           "choices": [
             "と",
             "を",
-            "に",
-            "で"
+            "で",
+            "に"
           ],
           "choices_raw": [
             "と",
             "を",
-            "に",
-            "で"
+            "で",
+            "に"
           ],
           "id": 1,
           "question_en": "Choose the particle meaning “with.”",
@@ -2127,15 +2127,15 @@
           "answer": "8時(じ)に来(き)てください。",
           "answer_raw": "8時に来てください。",
           "choices": [
-            "8時(じ)に来(き)てください。",
             "8時(じ)で来(き)てください。",
             "8時(じ)を来(き)てください。",
+            "8時(じ)に来(き)てください。",
             "8時(じ)から来(き)てください。"
           ],
           "choices_raw": [
-            "8時に来てください。",
             "8時で来てください。",
             "8時を来てください。",
+            "8時に来てください。",
             "8時から来てください。"
           ],
           "hint_en": "Target: time particle に",
@@ -2147,16 +2147,16 @@
           "answer": "に",
           "answer_raw": "に",
           "choices": [
-            "に",
+            "が",
             "で",
-            "を",
-            "が"
+            "に",
+            "を"
           ],
           "choices_raw": [
-            "に",
+            "が",
             "で",
-            "を",
-            "が"
+            "に",
+            "を"
           ],
           "id": 2,
           "question_en": "Fill the blank with the correct particle.",
@@ -2167,14 +2167,14 @@
           "answer": "8時(じ)に来(き)て。",
           "answer_raw": "8時に来て。",
           "choices": [
-            "8時(じ)に来(き)て。",
+            "8時(じ)に来(き)ます。",
             "8時(じ)に来(き)てください。",
-            "8時(じ)に来(き)ます。"
+            "8時(じ)に来(き)て。"
           ],
           "choices_raw": [
-            "8時に来て。",
+            "8時に来ます。",
             "8時に来てください。",
-            "8時に来ます。"
+            "8時に来て。"
           ],
           "id": 3,
           "question_en": "Which option is the more casual way to say the target sentence?",
@@ -2220,14 +2220,14 @@
           "choices": [
             "に",
             "で",
-            "を",
-            "から"
+            "から",
+            "を"
           ],
           "choices_raw": [
             "に",
             "で",
-            "を",
-            "から"
+            "から",
+            "を"
           ],
           "id": 1,
           "question_en": "Choose the destination particle.",
@@ -2239,15 +2239,15 @@
           "answer_raw": "図書館に本があります。",
           "choices": [
             "図書館(としょかん)に本(ほん)があります。",
+            "図書館(としょかん)へ本(ほん)があります。",
             "図書館(としょかん)で本(ほん)があります。",
-            "図書館(としょかん)を本(ほん)があります。",
-            "図書館(としょかん)へ本(ほん)があります。"
+            "図書館(としょかん)を本(ほん)があります。"
           ],
           "choices_raw": [
             "図書館に本があります。",
+            "図書館へ本があります。",
             "図書館で本があります。",
-            "図書館を本があります。",
-            "図書館へ本があります。"
+            "図書館を本があります。"
           ],
           "id": 2,
           "question_en": "Choose the sentence where に marks existence location.",
@@ -2257,16 +2257,16 @@
           "answer": "会社(かいしゃ)に入(はい)ります。",
           "answer_raw": "会社に入ります。",
           "choices": [
-            "会社(かいしゃ)に入(はい)ります。",
             "会社(かいしゃ)で入(はい)ります。",
             "会社(かいしゃ)を入(はい)ります。",
-            "会社(かいしゃ)から入(はい)ります。"
+            "会社(かいしゃ)から入(はい)ります。",
+            "会社(かいしゃ)に入(はい)ります。"
           ],
           "choices_raw": [
-            "会社に入ります。",
             "会社で入ります。",
             "会社を入ります。",
-            "会社から入ります。"
+            "会社から入ります。",
+            "会社に入ります。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “I will join the company.”",
@@ -2308,16 +2308,16 @@
           "answer": "で",
           "answer_raw": "で",
           "choices": [
+            "へ",
             "で",
             "に",
-            "を",
-            "へ"
+            "を"
           ],
           "choices_raw": [
+            "へ",
             "で",
             "に",
-            "を",
-            "へ"
+            "を"
           ],
           "id": 1,
           "question_en": "Choose the particle marking where an action happens.",
@@ -2330,14 +2330,14 @@
           "choices": [
             "うちで勉強(べんきょう)します。",
             "うちに勉強(べんきょう)します。",
-            "うちを勉強(べんきょう)します。",
-            "うちへ勉強(べんきょう)します。"
+            "うちへ勉強(べんきょう)します。",
+            "うちを勉強(べんきょう)します。"
           ],
           "choices_raw": [
             "うちで勉強します。",
             "うちに勉強します。",
-            "うちを勉強します。",
-            "うちへ勉強します。"
+            "うちへ勉強します。",
+            "うちを勉強します。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I study at home.”",
@@ -2347,16 +2347,16 @@
           "answer": "学校(がっこう)で勉強(べんきょう)します。学校(がっこう)に先生(せんせい)がいます。",
           "answer_raw": "学校で勉強します。学校に先生がいます。",
           "choices": [
-            "学校(がっこう)で勉強(べんきょう)します。学校(がっこう)に先生(せんせい)がいます。",
-            "学校(がっこう)に勉強(べんきょう)します。学校(がっこう)で先生(せんせい)がいます。",
             "学校(がっこう)を勉強(べんきょう)します。学校(がっこう)へ先生(せんせい)がいます。",
-            "学校(がっこう)へ勉強(べんきょう)します。学校(がっこう)を先生(せんせい)がいます。"
+            "学校(がっこう)で勉強(べんきょう)します。学校(がっこう)に先生(せんせい)がいます。",
+            "学校(がっこう)へ勉強(べんきょう)します。学校(がっこう)を先生(せんせい)がいます。",
+            "学校(がっこう)に勉強(べんきょう)します。学校(がっこう)で先生(せんせい)がいます。"
           ],
           "choices_raw": [
-            "学校で勉強します。学校に先生がいます。",
-            "学校に勉強します。学校で先生がいます。",
             "学校を勉強します。学校へ先生がいます。",
-            "学校へ勉強します。学校を先生がいます。"
+            "学校で勉強します。学校に先生がいます。",
+            "学校へ勉強します。学校を先生がいます。",
+            "学校に勉強します。学校で先生がいます。"
           ],
           "id": 3,
           "question_en": "Choose the correct contrast between action and existence locations.",
@@ -2398,15 +2398,15 @@
           "answer": "で",
           "answer_raw": "で",
           "choices": [
-            "で",
-            "に",
             "を",
+            "に",
+            "で",
             "へ"
           ],
           "choices_raw": [
-            "で",
-            "に",
             "を",
+            "に",
+            "で",
             "へ"
           ],
           "id": 1,
@@ -2418,16 +2418,16 @@
           "answer": "箸(はし)で食(た)べます。",
           "answer_raw": "箸で食べます。",
           "choices": [
-            "箸(はし)で食(た)べます。",
             "箸(はし)に食(た)べます。",
+            "箸(はし)へ食(た)べます。",
             "箸(はし)を食(た)べます。",
-            "箸(はし)へ食(た)べます。"
+            "箸(はし)で食(た)べます。"
           ],
           "choices_raw": [
-            "箸で食べます。",
             "箸に食べます。",
+            "箸へ食べます。",
             "箸を食べます。",
-            "箸へ食べます。"
+            "箸で食べます。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I eat with chopsticks.”",
@@ -2437,16 +2437,16 @@
           "answer": "で",
           "answer_raw": "で",
           "choices": [
+            "から",
             "で",
             "を",
-            "が",
-            "から"
+            "が"
           ],
           "choices_raw": [
+            "から",
             "で",
             "を",
-            "が",
-            "から"
+            "が"
           ],
           "id": 3,
           "question_en": "Choose the particle meaning “in Japanese.”",
@@ -2490,15 +2490,15 @@
           "answer_raw": "も",
           "choices": [
             "も",
-            "は",
             "を",
-            "だけ"
+            "だけ",
+            "は"
           ],
           "choices_raw": [
             "も",
-            "は",
             "を",
-            "だけ"
+            "だけ",
+            "は"
           ],
           "id": 1,
           "question_en": "Choose the particle meaning “also/too.”",
@@ -2509,16 +2509,16 @@
           "answer": "わたしも行(い)きます。",
           "answer_raw": "わたしも行きます。",
           "choices": [
-            "わたしも行(い)きます。",
-            "わたしは行(い)きますも。",
+            "わたしだけ行(い)きません。",
             "わたしを行(い)きます。",
-            "わたしだけ行(い)きません。"
+            "わたしも行(い)きます。",
+            "わたしは行(い)きますも。"
           ],
           "choices_raw": [
-            "わたしも行きます。",
-            "わたしは行きますも。",
+            "わたしだけ行きません。",
             "わたしを行きます。",
-            "わたしだけ行きません。"
+            "わたしも行きます。",
+            "わたしは行きますも。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I am going too.”",
@@ -2528,15 +2528,15 @@
           "answer": "I like both coffee and tea.",
           "answer_raw": "I like both coffee and tea.",
           "choices": [
+            "I do not like tea.",
             "I like both coffee and tea.",
             "I like only coffee.",
-            "I do not like tea.",
             "I drink coffee or tea."
           ],
           "choices_raw": [
+            "I do not like tea.",
             "I like both coffee and tea.",
             "I like only coffee.",
-            "I do not like tea.",
             "I drink coffee or tea."
           ],
           "id": 3,
@@ -2580,14 +2580,14 @@
           "answer": "も",
           "answer_raw": "も",
           "choices": [
-            "も",
             "か",
+            "も",
             "でも",
             "だけ"
           ],
           "choices_raw": [
-            "も",
             "か",
+            "も",
             "でも",
             "だけ"
           ],
@@ -2600,16 +2600,16 @@
           "answer": "だれも来(き)ませんでした。",
           "answer_raw": "だれも来ませんでした。",
           "choices": [
-            "だれも来(き)ませんでした。",
             "だれか来(き)ませんでした。",
-            "だれでも来(き)ませんでした。",
-            "だれは来(き)ませんでした。"
+            "だれも来(き)ませんでした。",
+            "だれは来(き)ませんでした。",
+            "だれでも来(き)ませんでした。"
           ],
           "choices_raw": [
-            "だれも来ませんでした。",
             "だれか来ませんでした。",
-            "だれでも来ませんでした。",
-            "だれは来ませんでした。"
+            "だれも来ませんでした。",
+            "だれは来ませんでした。",
+            "だれでも来ませんでした。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “No one came.”",
@@ -2670,16 +2670,16 @@
           "answer": "か",
           "answer_raw": "か",
           "choices": [
-            "か",
             "と",
-            "や",
-            "も"
+            "も",
+            "か",
+            "や"
           ],
           "choices_raw": [
-            "か",
             "と",
-            "や",
-            "も"
+            "も",
+            "か",
+            "や"
           ],
           "id": 1,
           "question_en": "Choose the particle meaning “or.”",
@@ -2690,15 +2690,15 @@
           "answer": "土曜日(どようび)か日曜日(にちようび)に行(い)きます。",
           "answer_raw": "土曜日か日曜日に行きます。",
           "choices": [
-            "土曜日(どようび)か日曜日(にちようび)に行(い)きます。",
-            "土曜日(どようび)と日曜日(にちようび)に行(い)きます。",
             "土曜日(どようび)や日曜日(にちようび)だけ行(い)きます。",
+            "土曜日(どようび)と日曜日(にちようび)に行(い)きます。",
+            "土曜日(どようび)か日曜日(にちようび)に行(い)きます。",
             "土曜日(どようび)も日曜日(にちようび)も行(い)きません。"
           ],
           "choices_raw": [
-            "土曜日か日曜日に行きます。",
-            "土曜日と日曜日に行きます。",
             "土曜日や日曜日だけ行きます。",
+            "土曜日と日曜日に行きます。",
+            "土曜日か日曜日に行きます。",
             "土曜日も日曜日も行きません。"
           ],
           "id": 2,
@@ -2710,15 +2710,15 @@
           "answer_raw": "学生ですか。",
           "choices": [
             "学生(がくせい)ですか。",
-            "コーヒーか紅茶(こうちゃ)",
+            "バスか電車(でんしゃ)",
             "土曜日(どようび)か日曜日(にちようび)",
-            "バスか電車(でんしゃ)"
+            "コーヒーか紅茶(こうちゃ)"
           ],
           "choices_raw": [
             "学生ですか。",
-            "コーヒーか紅茶",
+            "バスか電車",
             "土曜日か日曜日",
-            "バスか電車"
+            "コーヒーか紅茶"
           ],
           "id": 3,
           "question_en": "Which use of か forms a question?",
@@ -2741,7 +2741,7 @@
           "romaji": "shuumatsu wa benkyou ya kaimono o shimasu."
         },
         {
-          "en": "There are books, pens, and so on on the desk.",
+          "en": "There are books, pens, and other things on the desk.",
           "jp": "机(つくえ)の上(うえ)に本(ほん)やペンがあります。",
           "romaji": "tsukue no ue ni hon ya pen ga arimasu."
         },
@@ -2760,16 +2760,16 @@
           "answer": "や",
           "answer_raw": "や",
           "choices": [
-            "や",
-            "と",
             "か",
-            "も"
+            "と",
+            "も",
+            "や"
           ],
           "choices_raw": [
-            "や",
-            "と",
             "か",
-            "も"
+            "と",
+            "も",
+            "や"
           ],
           "id": 1,
           "question_en": "Choose the particle for a non-exhaustive list.",
@@ -2780,16 +2780,16 @@
           "answer": "本(ほん)やペンなど",
           "answer_raw": "本やペンなど",
           "choices": [
-            "本(ほん)やペンなど",
-            "本(ほん)とペンだけ",
+            "本(ほん)もペンもありません",
             "本(ほん)かペン",
-            "本(ほん)もペンもありません"
+            "本(ほん)やペンなど",
+            "本(ほん)とペンだけ"
           ],
           "choices_raw": [
-            "本やペンなど",
-            "本とペンだけ",
+            "本もペンもありません",
             "本かペン",
-            "本もペンもありません"
+            "本やペンなど",
+            "本とペンだけ"
           ],
           "id": 2,
           "question_en": "Choose the phrase meaning “books, pens, and so on.”",
@@ -2799,16 +2799,16 @@
           "answer": "I want to visit places such as Japan and Korea.",
           "answer_raw": "I want to visit places such as Japan and Korea.",
           "choices": [
-            "I want to visit places such as Japan and Korea.",
-            "I want to visit only Japan and Korea.",
+            "I have visited every country.",
             "I must choose Japan or Korea.",
-            "I have visited every country."
+            "I want to visit only Japan and Korea.",
+            "I want to visit places such as Japan and Korea."
           ],
           "choices_raw": [
-            "I want to visit places such as Japan and Korea.",
-            "I want to visit only Japan and Korea.",
+            "I have visited every country.",
             "I must choose Japan or Korea.",
-            "I have visited every country."
+            "I want to visit only Japan and Korea.",
+            "I want to visit places such as Japan and Korea."
           ],
           "id": 3,
           "question_en": "Choose the best translation.",
@@ -2851,16 +2851,16 @@
           "answer": "から",
           "answer_raw": "から",
           "choices": [
+            "で",
             "から",
             "まで",
-            "に",
-            "で"
+            "に"
           ],
           "choices_raw": [
+            "で",
             "から",
             "まで",
-            "に",
-            "で"
+            "に"
           ],
           "id": 1,
           "question_en": "Choose the starting-point particle.",
@@ -2873,14 +2873,14 @@
           "choices": [
             "授業(じゅぎょう)は12時(じ)までです。",
             "授業(じゅぎょう)は12時(じ)からです。",
-            "授業(じゅぎょう)は12時(じ)にです。",
-            "授業(じゅぎょう)は12時(じ)でです。"
+            "授業(じゅぎょう)は12時(じ)でです。",
+            "授業(じゅぎょう)は12時(じ)にです。"
           ],
           "choices_raw": [
             "授業は12時までです。",
             "授業は12時からです。",
-            "授業は12時にです。",
-            "授業は12時でです。"
+            "授業は12時でです。",
+            "授業は12時にです。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “Class ends at 12:00.”",
@@ -2890,16 +2890,16 @@
           "answer": "まで",
           "answer_raw": "まで",
           "choices": [
+            "を",
             "まで",
-            "から",
             "で",
-            "を"
+            "から"
           ],
           "choices_raw": [
+            "を",
             "まで",
-            "から",
             "で",
-            "を"
+            "から"
           ],
           "id": 3,
           "question_en": "Choose the ending-point particle.",
@@ -2924,7 +2924,7 @@
         },
         {
           "en": "I was in Japan about a week.",
-          "jp": "一(いち)週間(しゅうかん)ぐらい日本(にほん)にいました。",
+          "jp": "一週間(いっしゅうかん)ぐらい日本(にほん)にいました。",
           "romaji": "isshuukan gurai nihon ni imashita."
         },
         {
@@ -2943,15 +2943,15 @@
           "answer_raw": "ごろ",
           "choices": [
             "ごろ",
-            "ぐらい",
-            "だけ",
-            "まで"
+            "まで",
+            "ずつ",
+            "だけ"
           ],
           "choices_raw": [
             "ごろ",
-            "ぐらい",
-            "だけ",
-            "まで"
+            "まで",
+            "ずつ",
+            "だけ"
           ],
           "id": 1,
           "question_en": "Choose the expression for an approximate clock time.",
@@ -2962,16 +2962,16 @@
           "answer": "ぐらい",
           "answer_raw": "ぐらい",
           "choices": [
-            "ぐらい",
             "ごろ",
             "まで",
-            "から"
+            "から",
+            "ぐらい"
           ],
           "choices_raw": [
-            "ぐらい",
             "ごろ",
             "まで",
-            "から"
+            "から",
+            "ぐらい"
           ],
           "id": 2,
           "question_en": "Choose the expression for an approximate duration.",
@@ -2982,16 +2982,16 @@
           "answer": "だけ",
           "answer_raw": "だけ",
           "choices": [
-            "だけ",
             "ごろ",
             "ぐらい",
-            "まで"
+            "まで",
+            "だけ"
           ],
           "choices_raw": [
-            "だけ",
             "ごろ",
             "ぐらい",
-            "まで"
+            "まで",
+            "だけ"
           ],
           "id": 3,
           "question_en": "Choose the expression meaning “only.”",
@@ -3034,17 +3034,17 @@
           "answer": "は",
           "answer_raw": "は",
           "choices": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "choices_raw": [
-            "は",
             "が",
-            "を"
+            "を",
+            "は"
           ],
           "id": 1,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the topic of the sentence.",
           "question_jp": "国(くに)（　）どちらですか",
           "sentence_en": "Where are you from?",
           "type": "fill_blank"
@@ -3053,14 +3053,14 @@
           "answer": "いつ",
           "answer_raw": "いつ",
           "choices": [
-            "いつ",
             "どこ",
+            "いつ",
             "だれ",
             "どう"
           ],
           "choices_raw": [
-            "いつ",
             "どこ",
+            "いつ",
             "だれ",
             "どう"
           ],
@@ -3072,17 +3072,17 @@
           "answer": "を",
           "answer_raw": "を",
           "choices": [
-            "を",
             "は",
-            "が"
+            "が",
+            "を"
           ],
           "choices_raw": [
-            "を",
             "は",
-            "が"
+            "が",
+            "を"
           ],
           "id": 3,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the direct object without adding emphasis or contrast.",
           "question_jp": "どこで昼ご飯(ひるごはん)（　）食べ(たべ)ますか。",
           "sentence_en": "Where do you eat lunch?",
           "type": "fill_blank"
@@ -3123,16 +3123,16 @@
           "answer": "か",
           "answer_raw": "か",
           "choices": [
-            "か",
             "も",
-            "でも",
-            "まで"
+            "か",
+            "まで",
+            "でも"
           ],
           "choices_raw": [
-            "か",
             "も",
-            "でも",
-            "まで"
+            "か",
+            "まで",
+            "でも"
           ],
           "id": 1,
           "question_en": "Complete the word meaning “someone.”",
@@ -3144,15 +3144,15 @@
           "answer_raw": "何か食べたいです。",
           "choices": [
             "何(なに)か食(た)べたいです。",
-            "何(なに)も食(た)べたいです。",
+            "何(なに)だけ食(た)べたいです。",
             "何(なに)でも食(た)べません。",
-            "何(なに)だけ食(た)べたいです。"
+            "何(なに)も食(た)べたいです。"
           ],
           "choices_raw": [
             "何か食べたいです。",
-            "何も食べたいです。",
+            "何だけ食べたいです。",
             "何でも食べません。",
-            "何だけ食べたいです。"
+            "何も食べたいです。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I want to eat something.”",
@@ -3162,16 +3162,16 @@
           "answer": "どこかへ行(い)きましょう。",
           "answer_raw": "どこかへ行きましょう。",
           "choices": [
-            "どこかへ行(い)きましょう。",
-            "どこもへ行(い)きましょう。",
             "どこでもへ行(い)きません。",
-            "どこだけへ行(い)きましょう。"
+            "どこだけへ行(い)きましょう。",
+            "どこもへ行(い)きましょう。",
+            "どこかへ行(い)きましょう。"
           ],
           "choices_raw": [
-            "どこかへ行きましょう。",
-            "どこもへ行きましょう。",
             "どこでもへ行きません。",
-            "どこだけへ行きましょう。"
+            "どこだけへ行きましょう。",
+            "どこもへ行きましょう。",
+            "どこかへ行きましょう。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “Let’s go somewhere.”",
@@ -3213,16 +3213,16 @@
           "answer": "いつでも来(き)てください。",
           "answer_raw": "いつでも来てください。",
           "choices": [
+            "いつまで来(き)てください。",
             "いつでも来(き)てください。",
-            "いつか来(き)てください。",
             "いつも来(き)てください。",
-            "いつまで来(き)てください。"
+            "いつか来(き)てください。"
           ],
           "choices_raw": [
+            "いつまで来てください。",
             "いつでも来てください。",
-            "いつか来てください。",
             "いつも来てください。",
-            "いつまで来てください。"
+            "いつか来てください。"
           ],
           "hint_en": "Target: いつでも",
           "id": 1,
@@ -3233,15 +3233,15 @@
           "answer": "でも",
           "answer_raw": "でも",
           "choices": [
+            "も",
             "でも",
             "か",
-            "も",
             "まで"
           ],
           "choices_raw": [
+            "も",
             "でも",
             "か",
-            "も",
             "まで"
           ],
           "id": 2,
@@ -3253,14 +3253,14 @@
           "answer": "いつでも来(き)て。",
           "answer_raw": "いつでも来て。",
           "choices": [
+            "いつでも来(き)ます。",
             "いつでも来(き)て。",
-            "いつでも来(き)てください。",
-            "いつでも来(き)ます。"
+            "いつでも来(き)てください。"
           ],
           "choices_raw": [
+            "いつでも来ます。",
             "いつでも来て。",
-            "いつでも来てください。",
-            "いつでも来ます。"
+            "いつでも来てください。"
           ],
           "id": 3,
           "question_en": "Which option is the more casual way to say the target sentence?",
@@ -3280,9 +3280,9 @@
           "romaji": "yasukute, oishii desu."
         },
         {
-          "en": "This store is cheap and delicious.",
-          "jp": "この店(みせ)は安(やす)くておいしいです。",
-          "romaji": "kono mise wa yasukute oishii desu."
+          "en": "The curry at this restaurant is inexpensive and delicious.",
+          "jp": "この店(みせ)のカレーは安(やす)くておいしいです。",
+          "romaji": "kono mise no karee wa yasukute oishii desu."
         },
         {
           "en": "The room is spacious and clean.",
@@ -3305,15 +3305,15 @@
           "answer_raw": "安くて、おいしいです。",
           "choices": [
             "安(やす)くて、おいしいです。",
-            "安(やす)いで、おいしいです。",
             "安(やす)くて、おいしいでした。",
-            "安(やす)いくて、おいしいです。"
+            "安(やす)いくて、おいしいです。",
+            "安(やす)いで、おいしいです。"
           ],
           "choices_raw": [
             "安くて、おいしいです。",
-            "安いで、おいしいです。",
             "安くて、おいしいでした。",
-            "安いくて、おいしいです。"
+            "安いくて、おいしいです。",
+            "安いで、おいしいです。"
           ],
           "hint_en": "Target: the -くて form",
           "id": 1,
@@ -3324,16 +3324,16 @@
           "answer": "くて",
           "answer_raw": "くて",
           "choices": [
-            "くて",
             "いで",
+            "くないで",
             "かった",
-            "くないで"
+            "くて"
           ],
           "choices_raw": [
-            "くて",
             "いで",
+            "くないで",
             "かった",
-            "くないで"
+            "くて"
           ],
           "id": 2,
           "question_en": "Fill the blank with the correct connector.",
@@ -3345,13 +3345,13 @@
           "answer_raw": "安くて、おいしい。",
           "choices": [
             "安(やす)くて、おいしい。",
-            "安(やす)くて、おいしいです。",
-            "安(やす)い、おいしいです。"
+            "安(やす)い、おいしいです。",
+            "安(やす)くて、おいしいです。"
           ],
           "choices_raw": [
             "安くて、おいしい。",
-            "安くて、おいしいです。",
-            "安い、おいしいです。"
+            "安い、おいしいです。",
+            "安くて、おいしいです。"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -3395,16 +3395,16 @@
           "answer": "きれいで、やさしいです。",
           "answer_raw": "きれいで、やさしいです。",
           "choices": [
-            "きれいで、やさしいです。",
             "きれいくて、やさしいです。",
             "きれいな、やさしいです。",
-            "きれいで、やさしいでした。"
+            "きれいで、やさしいでした。",
+            "きれいで、やさしいです。"
           ],
           "choices_raw": [
-            "きれいで、やさしいです。",
             "きれいくて、やさしいです。",
             "きれいな、やさしいです。",
-            "きれいで、やさしいでした。"
+            "きれいで、やさしいでした。",
+            "きれいで、やさしいです。"
           ],
           "hint_en": "Target: the -で form",
           "id": 1,
@@ -3415,16 +3415,16 @@
           "answer": "で",
           "answer_raw": "で",
           "choices": [
-            "で",
             "に",
+            "な",
             "を",
-            "な"
+            "で"
           ],
           "choices_raw": [
-            "で",
             "に",
+            "な",
             "を",
-            "な"
+            "で"
           ],
           "id": 2,
           "question_en": "Fill the blank with the correct connector.",
@@ -3435,13 +3435,13 @@
           "answer": "きれいで、やさしい。",
           "answer_raw": "きれいで、やさしい。",
           "choices": [
-            "きれいで、やさしい。",
             "きれいで、やさしいです。",
+            "きれいで、やさしい。",
             "きれいな、やさしいです。"
           ],
           "choices_raw": [
-            "きれいで、やさしい。",
             "きれいで、やさしいです。",
+            "きれいで、やさしい。",
             "きれいな、やさしいです。"
           ],
           "id": 3,
@@ -3505,15 +3505,15 @@
           "answer": "行(い)って",
           "answer_raw": "行って",
           "choices": [
-            "行(い)って",
-            "行(い)きて",
             "行(い)いた",
+            "行(い)きて",
+            "行(い)って",
             "行(い)くて"
           ],
           "choices_raw": [
-            "行って",
-            "行きて",
             "行いた",
+            "行きて",
+            "行って",
             "行くて"
           ],
           "id": 2,
@@ -3525,16 +3525,16 @@
           "answer": "音楽(おんがく)を聞(き)いて、勉強(べんきょう)します。",
           "answer_raw": "音楽を聞いて、勉強します。",
           "choices": [
-            "音楽(おんがく)を聞(き)いて、勉強(べんきょう)します。",
-            "音楽(おんがく)を聞(き)く、勉強(べんきょう)します。",
             "音楽(おんがく)を聞(き)いたで、勉強(べんきょう)します。",
-            "音楽(おんがく)を聞(き)きますて、勉強(べんきょう)します。"
+            "音楽(おんがく)を聞(き)きますて、勉強(べんきょう)します。",
+            "音楽(おんがく)を聞(き)く、勉強(べんきょう)します。",
+            "音楽(おんがく)を聞(き)いて、勉強(べんきょう)します。"
           ],
           "choices_raw": [
-            "音楽を聞いて、勉強します。",
-            "音楽を聞く、勉強します。",
             "音楽を聞いたで、勉強します。",
-            "音楽を聞きますて、勉強します。"
+            "音楽を聞きますて、勉強します。",
+            "音楽を聞く、勉強します。",
+            "音楽を聞いて、勉強します。"
           ],
           "id": 3,
           "question_en": "Choose the sentence showing two actions in sequence.",
@@ -3576,16 +3576,16 @@
           "answer": "てから",
           "answer_raw": "てから",
           "choices": [
-            "てから",
-            "る前(まえ)に",
             "たり",
-            "ながら"
+            "る前(まえ)に",
+            "ながら",
+            "てから"
           ],
           "choices_raw": [
-            "てから",
-            "る前に",
             "たり",
-            "ながら"
+            "る前に",
+            "ながら",
+            "てから"
           ],
           "id": 1,
           "question_en": "Choose the expression meaning “after doing.”",
@@ -3597,15 +3597,15 @@
           "answer_raw": "宿題をしてからテレビを見ます。",
           "choices": [
             "宿題(しゅくだい)をしてからテレビを見(み)ます。",
-            "宿題(しゅくだい)をする前(まえ)にテレビを見(み)ます。",
             "宿題(しゅくだい)をしたりテレビを見(み)ます。",
-            "宿題(しゅくだい)をしながらテレビを見(み)ません。"
+            "宿題(しゅくだい)をしながらテレビを見(み)ません。",
+            "宿題(しゅくだい)をする前(まえ)にテレビを見(み)ます。"
           ],
           "choices_raw": [
             "宿題をしてからテレビを見ます。",
-            "宿題をする前にテレビを見ます。",
             "宿題をしたりテレビを見ます。",
-            "宿題をしながらテレビを見ません。"
+            "宿題をしながらテレビを見ません。",
+            "宿題をする前にテレビを見ます。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “After doing homework, I watch TV.”",
@@ -3615,16 +3615,16 @@
           "answer": "Taking a shower",
           "answer_raw": "Taking a shower",
           "choices": [
+            "The order is unknown",
             "Taking a shower",
-            "Going to bed",
             "Both happen at the same time",
-            "The order is unknown"
+            "Going to bed"
           ],
           "choices_raw": [
+            "The order is unknown",
             "Taking a shower",
-            "Going to bed",
             "Both happen at the same time",
-            "The order is unknown"
+            "Going to bed"
           ],
           "id": 3,
           "question_en": "Which action happens first?",
@@ -3667,15 +3667,15 @@
           "answer": "わたしはねこがほしいです",
           "answer_raw": "わたしはねこがほしいです",
           "choices": [
-            "わたしはねこがほしいです",
-            "わたしはねこがほしくないです",
             "わたしはねこがほしかったです",
+            "わたしはねこがほしくないです",
+            "わたしはねこがほしいです",
             "わたしはねこがほしくなかったです"
           ],
           "choices_raw": [
-            "わたしはねこがほしいです",
-            "わたしはねこがほしくないです",
             "わたしはねこがほしかったです",
+            "わたしはねこがほしくないです",
+            "わたしはねこがほしいです",
             "わたしはねこがほしくなかったです"
           ],
           "hint_en": "Target: present aff",
@@ -3687,16 +3687,16 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
-            "を",
+            "で",
             "に",
-            "で"
+            "を",
+            "が"
           ],
           "choices_raw": [
-            "が",
-            "を",
+            "で",
             "に",
-            "で"
+            "を",
+            "が"
           ],
           "id": 2,
           "question_en": "Choose the particle used with ほしい.",
@@ -3707,14 +3707,14 @@
           "answer": "わたしはねこがほしい",
           "answer_raw": "わたしはねこがほしい",
           "choices": [
+            "わたしはねこがほしかったです",
             "わたしはねこがほしい",
-            "わたしはねこがほしいです",
-            "わたしはねこがほしかったです"
+            "わたしはねこがほしいです"
           ],
           "choices_raw": [
+            "わたしはねこがほしかったです",
             "わたしはねこがほしい",
-            "わたしはねこがほしいです",
-            "わたしはねこがほしかったです"
+            "わたしはねこがほしいです"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -3758,16 +3758,16 @@
           "answer": "食(た)べたいです",
           "answer_raw": "食べたいです",
           "choices": [
+            "食(た)べたです",
             "食(た)べたいです",
-            "食(た)べますたいです",
             "食(た)べてほしいです",
-            "食(た)べたです"
+            "食(た)べますたいです"
           ],
           "choices_raw": [
+            "食べたです",
             "食べたいです",
-            "食べますたいです",
             "食べてほしいです",
-            "食べたです"
+            "食べますたいです"
           ],
           "id": 1,
           "question_en": "Choose the correct form meaning “want to eat.”",
@@ -3777,16 +3777,16 @@
           "answer": "行(い)きたいです",
           "answer_raw": "行きたいです",
           "choices": [
-            "行(い)きたいです",
-            "行(い)きますたいです",
             "行(い)くたいです",
-            "行(い)ってたいです"
+            "行(い)きますたいです",
+            "行(い)ってたいです",
+            "行(い)きたいです"
           ],
           "choices_raw": [
-            "行きたいです",
-            "行きますたいです",
             "行くたいです",
-            "行ってたいです"
+            "行きますたいです",
+            "行ってたいです",
+            "行きたいです"
           ],
           "id": 2,
           "question_en": "Remove ます and add たいです.",
@@ -3797,14 +3797,14 @@
           "answer": "何(なに)をしたいですか。",
           "answer_raw": "何をしたいですか。",
           "choices": [
-            "何(なに)をしたいですか。",
             "何(なに)がほしいですか。",
+            "何(なに)をしたいですか。",
             "何(なに)をしてください。",
             "何(なに)をしませんか。"
           ],
           "choices_raw": [
-            "何をしたいですか。",
             "何がほしいですか。",
+            "何をしたいですか。",
             "何をしてください。",
             "何をしませんか。"
           ],
@@ -3849,19 +3849,19 @@
           "answer_raw": "今ピアノをひいています",
           "choices": [
             "今(いま)ピアノをひいています",
-            "今(いま)ピアノをひいていません",
+            "今(いま)ピアノをひいていませんでした",
             "今(いま)ピアノをひいていました",
-            "今(いま)ピアノをひいていませんでした"
+            "今(いま)ピアノをひいていません"
           ],
           "choices_raw": [
             "今ピアノをひいています",
-            "今ピアノをひいていません",
+            "今ピアノをひいていませんでした",
             "今ピアノをひいていました",
-            "今ピアノをひいていませんでした"
+            "今ピアノをひいていません"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
@@ -3888,14 +3888,14 @@
           "answer_raw": "田中さんは結婚しています。",
           "choices": [
             "田中(たなか)さんは結婚(けっこん)しています。",
-            "田中(たなか)さんは今(いま)走(はし)っています。",
             "田中(たなか)さんは昨日(きのう)走(はし)りました。",
+            "田中(たなか)さんは今(いま)走(はし)っています。",
             "田中(たなか)さんは走(はし)ってください。"
           ],
           "choices_raw": [
             "田中さんは結婚しています。",
-            "田中さんは今走っています。",
             "田中さんは昨日走りました。",
+            "田中さんは今走っています。",
             "田中さんは走ってください。"
           ],
           "id": 3,
@@ -3938,16 +3938,16 @@
           "answer": "ペンを貸(か)してください。",
           "answer_raw": "ペンを貸してください。",
           "choices": [
-            "ペンを貸(か)してください。",
+            "ペンを貸(か)しました。",
             "ペンを貸(か)します。",
-            "ペンを貸(か)しません。",
-            "ペンを貸(か)しました。"
+            "ペンを貸(か)してください。",
+            "ペンを貸(か)しません。"
           ],
           "choices_raw": [
-            "ペンを貸してください。",
+            "ペンを貸しました。",
             "ペンを貸します。",
-            "ペンを貸しません。",
-            "ペンを貸しました。"
+            "ペンを貸してください。",
+            "ペンを貸しません。"
           ],
           "hint_en": "Target: V-てください",
           "id": 1,
@@ -3959,15 +3959,15 @@
           "answer_raw": "てください",
           "choices": [
             "てください",
-            "ます",
+            "ました",
             "ません",
-            "ました"
+            "ます"
           ],
           "choices_raw": [
             "てください",
-            "ます",
+            "ました",
             "ません",
-            "ました"
+            "ます"
           ],
           "id": 2,
           "question_en": "Fill the blank to make a polite request.",
@@ -3978,14 +3978,14 @@
           "answer": "ペンを貸(か)して。",
           "answer_raw": "ペンを貸して。",
           "choices": [
-            "ペンを貸(か)して。",
+            "ペンを貸(か)します。",
             "ペンを貸(か)してください。",
-            "ペンを貸(か)します。"
+            "ペンを貸(か)して。"
           ],
           "choices_raw": [
-            "ペンを貸して。",
+            "ペンを貸します。",
             "ペンを貸してください。",
-            "ペンを貸します。"
+            "ペンを貸して。"
           ],
           "id": 3,
           "question_en": "Which option is the more casual request?",
@@ -4049,16 +4049,16 @@
           "answer": "ないでください",
           "answer_raw": "ないでください",
           "choices": [
-            "ないでください",
-            "てください",
+            "ました",
             "ます",
-            "ました"
+            "てください",
+            "ないでください"
           ],
           "choices_raw": [
-            "ないでください",
-            "てください",
+            "ました",
             "ます",
-            "ました"
+            "てください",
+            "ないでください"
           ],
           "id": 2,
           "question_en": "Fill the blank to make a polite prohibition request.",
@@ -4069,13 +4069,13 @@
           "answer": "ここで写真(しゃしん)を撮(と)らないで。",
           "answer_raw": "ここで写真を撮らないで。",
           "choices": [
-            "ここで写真(しゃしん)を撮(と)らないで。",
             "ここで写真(しゃしん)を撮(と)らないでください。",
+            "ここで写真(しゃしん)を撮(と)らないで。",
             "ここで写真(しゃしん)を撮(と)りません。"
           ],
           "choices_raw": [
-            "ここで写真を撮らないで。",
             "ここで写真を撮らないでください。",
+            "ここで写真を撮らないで。",
             "ここで写真を撮りません。"
           ],
           "id": 3,
@@ -4121,34 +4121,34 @@
           "answer_raw": "父から時計をもらいます",
           "choices": [
             "父(ちち)から時計(とけい)をもらいます",
-            "父(ちち)から時計(とけい)をもらいません",
+            "父(ちち)から時計(とけい)をもらいませんでした",
             "父(ちち)から時計(とけい)をもらいました",
-            "父(ちち)から時計(とけい)をもらいませんでした"
+            "父(ちち)から時計(とけい)をもらいません"
           ],
           "choices_raw": [
             "父から時計をもらいます",
-            "父から時計をもらいません",
+            "父から時計をもらいませんでした",
             "父から時計をもらいました",
-            "父から時計をもらいませんでした"
+            "父から時計をもらいません"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "を",
           "answer_raw": "を",
           "choices": [
+            "に",
             "を",
             "が",
-            "に",
             "で"
           ],
           "choices_raw": [
+            "に",
             "を",
             "が",
-            "に",
             "で"
           ],
           "id": 2,
@@ -4211,36 +4211,36 @@
           "answer": "友だち(ともだち)にチョコレートをあげます",
           "answer_raw": "友だちにチョコレートをあげます",
           "choices": [
+            "友だち(ともだち)にチョコレートをあげませんでした",
             "友だち(ともだち)にチョコレートをあげます",
             "友だち(ともだち)にチョコレートをあげません",
-            "友だち(ともだち)にチョコレートをあげました",
-            "友だち(ともだち)にチョコレートをあげませんでした"
+            "友だち(ともだち)にチョコレートをあげました"
           ],
           "choices_raw": [
+            "友だちにチョコレートをあげませんでした",
             "友だちにチョコレートをあげます",
             "友だちにチョコレートをあげません",
-            "友だちにチョコレートをあげました",
-            "友だちにチョコレートをあげませんでした"
+            "友だちにチョコレートをあげました"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "に",
           "answer_raw": "に",
           "choices": [
-            "に",
             "から",
-            "が",
-            "で"
+            "で",
+            "に",
+            "が"
           ],
           "choices_raw": [
-            "に",
             "から",
-            "が",
-            "で"
+            "で",
+            "に",
+            "が"
           ],
           "id": 2,
           "question_en": "Choose the particle marking the receiver.",
@@ -4251,16 +4251,16 @@
           "answer": "田中(たなか)さんに花(はな)をあげました。",
           "answer_raw": "田中さんに花をあげました。",
           "choices": [
-            "田中(たなか)さんに花(はな)をあげました。",
-            "田中(たなか)さんが花(はな)をくれました。",
+            "田中(たなか)さんを花(はな)にあげました。",
             "田中(たなか)さんから花(はな)をもらいました。",
-            "田中(たなか)さんを花(はな)にあげました。"
+            "田中(たなか)さんが花(はな)をくれました。",
+            "田中(たなか)さんに花(はな)をあげました。"
           ],
           "choices_raw": [
-            "田中さんに花をあげました。",
-            "田中さんが花をくれました。",
+            "田中さんを花にあげました。",
             "田中さんから花をもらいました。",
-            "田中さんを花にあげました。"
+            "田中さんが花をくれました。",
+            "田中さんに花をあげました。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “I gave flowers to Tanaka-san.”",
@@ -4302,20 +4302,20 @@
           "answer": "友だち(ともだち)がチョコレートをくれます",
           "answer_raw": "友だちがチョコレートをくれます",
           "choices": [
-            "友だち(ともだち)がチョコレートをくれます",
-            "友だち(ともだち)がチョコレートをくれません",
             "友だち(ともだち)がチョコレートをくれました",
-            "友だち(ともだち)がチョコレートをくれませんでした"
+            "友だち(ともだち)がチョコレートをくれませんでした",
+            "友だち(ともだち)がチョコレートをくれます",
+            "友だち(ともだち)がチョコレートをくれません"
           ],
           "choices_raw": [
-            "友だちがチョコレートをくれます",
-            "友だちがチョコレートをくれません",
             "友だちがチョコレートをくれました",
-            "友だちがチョコレートをくれませんでした"
+            "友だちがチョコレートをくれませんでした",
+            "友だちがチョコレートをくれます",
+            "友だちがチョコレートをくれません"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
@@ -4323,15 +4323,15 @@
           "answer_raw": "が",
           "choices": [
             "が",
+            "で",
             "に",
-            "を",
-            "で"
+            "を"
           ],
           "choices_raw": [
             "が",
+            "で",
             "に",
-            "を",
-            "で"
+            "を"
           ],
           "id": 2,
           "question_en": "Choose the particle marking the giver in this くれます sentence.",
@@ -4344,14 +4344,14 @@
           "choices": [
             "先生(せんせい)がアドバイスをくれました。",
             "先生(せんせい)にアドバイスをあげました。",
-            "先生(せんせい)からアドバイスをあげました。",
-            "先生(せんせい)をアドバイスにもらいました。"
+            "先生(せんせい)をアドバイスにもらいました。",
+            "先生(せんせい)からアドバイスをあげました。"
           ],
           "choices_raw": [
             "先生がアドバイスをくれました。",
             "先生にアドバイスをあげました。",
-            "先生からアドバイスをあげました。",
-            "先生をアドバイスにもらいました。"
+            "先生をアドバイスにもらいました。",
+            "先生からアドバイスをあげました。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “My teacher gave me advice.”",
@@ -4393,16 +4393,16 @@
           "answer": "歩(ある)きましょう。",
           "answer_raw": "歩きましょう。",
           "choices": [
-            "歩(ある)きましょう。",
-            "歩(ある)きますか。",
             "歩(ある)きません。",
-            "歩(ある)いてください。"
+            "歩(ある)いてください。",
+            "歩(ある)きますか。",
+            "歩(ある)きましょう。"
           ],
           "choices_raw": [
-            "歩きましょう。",
-            "歩きますか。",
             "歩きません。",
-            "歩いてください。"
+            "歩いてください。",
+            "歩きますか。",
+            "歩きましょう。"
           ],
           "id": 1,
           "question_en": "Choose the correct invitation meaning “Let’s walk.”",
@@ -4412,19 +4412,19 @@
           "answer": "ましょう",
           "answer_raw": "ましょう",
           "choices": [
-            "ましょう",
+            "たいです",
             "ませんか",
-            "てください",
-            "たいです"
+            "ましょう",
+            "てください"
           ],
           "choices_raw": [
-            "ましょう",
+            "たいです",
             "ませんか",
-            "てください",
-            "たいです"
+            "ましょう",
+            "てください"
           ],
           "id": 2,
-          "question_en": "Complete the invitation.",
+          "question_en": "Complete the invitation meaning “Let’s have lunch together.”",
           "question_jp": "一緒(いっしょ)に昼ご飯(ひるごはん)を食(た)べ（　）。",
           "type": "fill_target_form"
         },
@@ -4432,16 +4432,16 @@
           "answer": "休(やす)みましょう。",
           "answer_raw": "休みましょう。",
           "choices": [
-            "休(やす)みましょう。",
+            "休(やす)みません。",
             "休(やす)みたいです。",
             "休(やす)んでください。",
-            "休(やす)みません。"
+            "休(やす)みましょう。"
           ],
           "choices_raw": [
-            "休みましょう。",
+            "休みません。",
             "休みたいです。",
             "休んでください。",
-            "休みません。"
+            "休みましょう。"
           ],
           "id": 3,
           "question_en": "Choose the sentence inviting the group to take a break.",
@@ -4483,16 +4483,16 @@
           "answer": "手伝(てつだ)いましょうか。",
           "answer_raw": "手伝いましょうか。",
           "choices": [
-            "手伝(てつだ)いましょうか。",
-            "手伝(てつだ)いませんか。",
             "手伝(てつだ)ってください。",
-            "手伝(てつだ)いたいです。"
+            "手伝(てつだ)いませんか。",
+            "手伝(てつだ)いたいです。",
+            "手伝(てつだ)いましょうか。"
           ],
           "choices_raw": [
-            "手伝いましょうか。",
-            "手伝いませんか。",
             "手伝ってください。",
-            "手伝いたいです。"
+            "手伝いませんか。",
+            "手伝いたいです。",
+            "手伝いましょうか。"
           ],
           "id": 1,
           "question_en": "Choose the sentence offering to help.",
@@ -4502,17 +4502,17 @@
           "answer": "を",
           "answer_raw": "を",
           "choices": [
+            "が",
             "を",
-            "は",
-            "が"
+            "は"
           ],
           "choices_raw": [
+            "が",
             "を",
-            "は",
-            "が"
+            "は"
           ],
           "id": 2,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the direct object without adding emphasis or contrast.",
           "question_jp": "荷物(にもつ)（　）持ち(もち)ましょうか。",
           "sentence_en": "Shall I carry your luggage?",
           "type": "fill_blank"
@@ -4531,7 +4531,7 @@
             "が"
           ],
           "id": 3,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the direct object without adding emphasis or contrast.",
           "question_jp": "窓(まど)（　）開け(あけ)ましょうか。",
           "sentence_en": "Shall I open the window?",
           "type": "fill_blank"
@@ -4572,14 +4572,14 @@
           "answer": "ません",
           "answer_raw": "ません",
           "choices": [
-            "ません",
+            "ました",
             "ます",
-            "ました"
+            "ません"
           ],
           "choices_raw": [
-            "ません",
+            "ました",
             "ます",
-            "ました"
+            "ません"
           ],
           "id": 1,
           "question_en": "Choose the correct option to complete the Japanese sentence.",
@@ -4591,35 +4591,35 @@
           "answer": "映画(えいが)を見(み)ませんか。",
           "answer_raw": "映画を見ませんか。",
           "choices": [
+            "映画(えいが)を見(み)ましょうか。",
             "映画(えいが)を見(み)ませんか。",
             "映画(えいが)を見(み)ません。",
-            "映画(えいが)を見(み)ましょうか。",
             "映画(えいが)を見(み)てください。"
           ],
           "choices_raw": [
+            "映画を見ましょうか。",
             "映画を見ませんか。",
             "映画を見ません。",
-            "映画を見ましょうか。",
             "映画を見てください。"
           ],
           "id": 2,
-          "question_en": "Choose the polite invitation to watch a movie.",
+          "question_en": "Choose the negative-form invitation meaning “Would you like to watch a movie?”",
           "type": "mc_target_usage"
         },
         {
           "answer": "Would you like to study Japanese together?",
           "answer_raw": "Would you like to study Japanese together?",
           "choices": [
-            "Would you like to study Japanese together?",
-            "You must not study Japanese.",
             "Shall I teach Japanese?",
-            "I do not study Japanese."
+            "I do not study Japanese.",
+            "You must not study Japanese.",
+            "Would you like to study Japanese together?"
           ],
           "choices_raw": [
-            "Would you like to study Japanese together?",
-            "You must not study Japanese.",
             "Shall I teach Japanese?",
-            "I do not study Japanese."
+            "I do not study Japanese.",
+            "You must not study Japanese.",
+            "Would you like to study Japanese together?"
           ],
           "id": 3,
           "question_en": "Choose the best meaning.",
@@ -4662,17 +4662,17 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
+            "を",
             "は",
-            "を"
+            "が"
           ],
           "choices_raw": [
-            "が",
+            "を",
             "は",
-            "を"
+            "が"
           ],
           "id": 1,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the subject inside the clause that describes the following noun.",
           "question_jp": "父(ちち)（　）働い(はたらい)ている会社(かいしゃ)",
           "sentence_en": "The company my father works for.",
           "type": "fill_blank"
@@ -4681,17 +4681,17 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
             "は",
+            "が",
             "を"
           ],
           "choices_raw": [
-            "が",
             "は",
+            "が",
             "を"
           ],
           "id": 2,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the subject inside the clause that describes the following noun.",
           "question_jp": "わたし（　）作っ(つくっ)た料理(りょうり)です。",
           "sentence_en": "This is a dish I made.",
           "type": "fill_blank"
@@ -4701,16 +4701,16 @@
           "answer_raw": "は",
           "choices": [
             "は",
-            "が",
-            "を"
+            "を",
+            "が"
           ],
           "choices_raw": [
             "は",
-            "が",
-            "を"
+            "を",
+            "が"
           ],
           "id": 3,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the topic of the sentence.",
           "question_jp": "昨日(きのう)見(み)た映画(えいが)（　）おもしろかったです。",
           "sentence_en": "The movie I saw yesterday was interesting.",
           "type": "fill_blank"
@@ -4727,7 +4727,7 @@
           "romaji": "atsui kara, mado o akemashou."
         },
         {
-          "en": "Because of the rain, I'm not leaving.",
+          "en": "It's raining, so I won't go.",
           "jp": "雨(あめ)ですから、行(い)きません。",
           "romaji": "ame desu kara, ikimasen."
         },
@@ -4751,16 +4751,16 @@
           "answer": "から",
           "answer_raw": "から",
           "choices": [
-            "から",
-            "けど",
             "まで",
-            "より"
+            "より",
+            "けど",
+            "から"
           ],
           "choices_raw": [
-            "から",
-            "けど",
             "まで",
-            "より"
+            "より",
+            "けど",
+            "から"
           ],
           "id": 1,
           "question_en": "Choose the connector meaning “because.”",
@@ -4772,15 +4772,15 @@
           "answer_raw": "雨ですから、行きません。",
           "choices": [
             "雨(あめ)ですから、行(い)きません。",
+            "雨(あめ)をから、行(い)きません。",
             "雨(あめ)でですから、行(い)きません。",
-            "雨(あめ)だからです、行(い)きません。",
-            "雨(あめ)をから、行(い)きません。"
+            "雨(あめ)だからです、行(い)きません。"
           ],
           "choices_raw": [
             "雨ですから、行きません。",
+            "雨をから、行きません。",
             "雨でですから、行きません。",
-            "雨だからです、行きません。",
-            "雨をから、行きません。"
+            "雨だからです、行きません。"
           ],
           "id": 2,
           "question_en": "Choose the grammatically correct noun + から sentence.",
@@ -4790,16 +4790,16 @@
           "answer": "ので",
           "answer_raw": "ので",
           "choices": [
-            "ので",
-            "のに",
             "けど",
-            "まで"
+            "まで",
+            "のに",
+            "ので"
           ],
           "choices_raw": [
-            "ので",
-            "のに",
             "けど",
-            "まで"
+            "まで",
+            "のに",
+            "ので"
           ],
           "id": 3,
           "question_en": "Choose the softer reason connector.",
@@ -4843,15 +4843,15 @@
           "answer_raw": "が",
           "choices": [
             "が",
+            "まで",
             "から",
-            "ので",
-            "まで"
+            "ので"
           ],
           "choices_raw": [
             "が",
+            "まで",
             "から",
-            "ので",
-            "まで"
+            "ので"
           ],
           "id": 1,
           "question_en": "Choose the connector meaning “but.”",
@@ -4862,16 +4862,16 @@
           "answer": "この本(ほん)は難(むずか)しいけど、おもしろいです。",
           "answer_raw": "この本は難しいけど、おもしろいです。",
           "choices": [
-            "この本(ほん)は難(むずか)しいけど、おもしろいです。",
-            "この本(ほん)は難(むずか)しいから、おもしろいです。",
             "この本(ほん)は難(むずか)しいので、おもしろいです。",
-            "この本(ほん)は難(むずか)しいまで、おもしろいです。"
+            "この本(ほん)は難(むずか)しいまで、おもしろいです。",
+            "この本(ほん)は難(むずか)しいから、おもしろいです。",
+            "この本(ほん)は難(むずか)しいけど、おもしろいです。"
           ],
           "choices_raw": [
-            "この本は難しいけど、おもしろいです。",
-            "この本は難しいから、おもしろいです。",
             "この本は難しいので、おもしろいです。",
-            "この本は難しいまで、おもしろいです。"
+            "この本は難しいまで、おもしろいです。",
+            "この本は難しいから、おもしろいです。",
+            "この本は難しいけど、おもしろいです。"
           ],
           "id": 2,
           "question_en": "Choose the casual contrast sentence.",
@@ -4881,15 +4881,15 @@
           "answer": "I want to go, but I do not have time.",
           "answer_raw": "I want to go, but I do not have time.",
           "choices": [
+            "I do not want to go and I have time.",
             "I want to go, but I do not have time.",
             "I want to go because I have time.",
-            "I do not want to go and I have time.",
             "I went although there was time."
           ],
           "choices_raw": [
+            "I do not want to go and I have time.",
             "I want to go, but I do not have time.",
             "I want to go because I have time.",
-            "I do not want to go and I have time.",
             "I went although there was time."
           ],
           "id": 3,
@@ -4933,17 +4933,17 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
             "は",
+            "が",
             "を"
           ],
           "choices_raw": [
-            "が",
             "は",
+            "が",
             "を"
           ],
           "id": 1,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Mark the skill in the pattern Xが上手です.",
           "question_jp": "日本語(にほんご)（　）とても上手(じょうず)ですね",
           "sentence_en": "Your Japanese is very good.",
           "type": "fill_blank"
@@ -4952,14 +4952,14 @@
           "answer": "あまり",
           "answer_raw": "あまり",
           "choices": [
-            "あまり",
             "とても",
+            "あまり",
             "いつも",
             "もう"
           ],
           "choices_raw": [
-            "あまり",
             "とても",
+            "あまり",
             "いつも",
             "もう"
           ],
@@ -4973,15 +4973,15 @@
           "answer_raw": "ぜんぜん",
           "choices": [
             "ぜんぜん",
+            "まだ",
             "とても",
-            "よく",
-            "まだ"
+            "よく"
           ],
           "choices_raw": [
             "ぜんぜん",
+            "まだ",
             "とても",
-            "よく",
-            "まだ"
+            "よく"
           ],
           "id": 3,
           "question_en": "Choose the adverb meaning “not at all.”",
@@ -5024,16 +5024,16 @@
           "answer": "いつも",
           "answer_raw": "いつも",
           "choices": [
-            "いつも",
-            "ときどき",
+            "まだ",
             "もう",
-            "まだ"
+            "ときどき",
+            "いつも"
           ],
           "choices_raw": [
-            "いつも",
-            "ときどき",
+            "まだ",
             "もう",
-            "まだ"
+            "ときどき",
+            "いつも"
           ],
           "id": 1,
           "question_en": "Choose the frequency adverb meaning “always.”",
@@ -5044,16 +5044,16 @@
           "answer": "ときどき",
           "answer_raw": "ときどき",
           "choices": [
-            "ときどき",
             "いつも",
             "ぜんぜん",
-            "だけ"
+            "だけ",
+            "ときどき"
           ],
           "choices_raw": [
-            "ときどき",
             "いつも",
             "ぜんぜん",
-            "だけ"
+            "だけ",
+            "ときどき"
           ],
           "id": 2,
           "question_en": "Choose the frequency adverb meaning “sometimes.”",
@@ -5064,16 +5064,16 @@
           "answer": "よく",
           "answer_raw": "よく",
           "choices": [
-            "よく",
-            "まだ",
             "もう",
-            "ごろ"
+            "ごろ",
+            "よく",
+            "まだ"
           ],
           "choices_raw": [
-            "よく",
-            "まだ",
             "もう",
-            "ごろ"
+            "ごろ",
+            "よく",
+            "まだ"
           ],
           "id": 3,
           "question_en": "Choose the frequency adverb meaning “often.”",
@@ -5116,16 +5116,16 @@
           "answer": "もう",
           "answer_raw": "もう",
           "choices": [
-            "もう",
-            "まだ",
+            "だけ",
             "いつも",
-            "だけ"
+            "もう",
+            "まだ"
           ],
           "choices_raw": [
-            "もう",
-            "まだ",
+            "だけ",
             "いつも",
-            "だけ"
+            "もう",
+            "まだ"
           ],
           "id": 1,
           "question_en": "Choose the adverb meaning “already.”",
@@ -5136,16 +5136,16 @@
           "answer": "まだ",
           "answer_raw": "まだ",
           "choices": [
+            "とても",
             "まだ",
-            "もう",
             "よく",
-            "とても"
+            "もう"
           ],
           "choices_raw": [
+            "とても",
             "まだ",
-            "もう",
             "よく",
-            "とても"
+            "もう"
           ],
           "id": 2,
           "question_en": "Choose the expression meaning “not yet.”",
@@ -5156,15 +5156,15 @@
           "answer": "まだ昼ご飯(ひるごはん)を食(た)べていません。",
           "answer_raw": "まだ昼ご飯を食べていません。",
           "choices": [
+            "いつも昼ご飯(ひるごはん)を食(た)べます。",
             "まだ昼ご飯(ひるごはん)を食(た)べていません。",
             "もう昼ご飯(ひるごはん)を食(た)べました。",
-            "いつも昼ご飯(ひるごはん)を食(た)べます。",
             "昼ご飯(ひるごはん)だけ食(た)べません。"
           ],
           "choices_raw": [
+            "いつも昼ご飯を食べます。",
             "まだ昼ご飯を食べていません。",
             "もう昼ご飯を食べました。",
-            "いつも昼ご飯を食べます。",
             "昼ご飯だけ食べません。"
           ],
           "id": 3,
@@ -5207,16 +5207,16 @@
           "answer": "野菜(やさい)を小(ちい)さく切(き)ってください。",
           "answer_raw": "野菜を小さく切ってください。",
           "choices": [
-            "野菜(やさい)を小(ちい)さく切(き)ってください。",
             "野菜(やさい)を小(ちい)さい切(き)ってください。",
             "野菜(やさい)を小(ちい)さな切(き)ってください。",
-            "野菜(やさい)を小(ちい)さに切(き)ってください。"
+            "野菜(やさい)を小(ちい)さに切(き)ってください。",
+            "野菜(やさい)を小(ちい)さく切(き)ってください。"
           ],
           "choices_raw": [
-            "野菜を小さく切ってください。",
             "野菜を小さい切ってください。",
             "野菜を小さな切ってください。",
-            "野菜を小さに切ってください。"
+            "野菜を小さに切ってください。",
+            "野菜を小さく切ってください。"
           ],
           "hint_en": "Target: 小さく / 上手に",
           "id": 1,
@@ -5227,15 +5227,15 @@
           "answer": "く",
           "answer_raw": "く",
           "choices": [
-            "く",
             "い",
             "に",
+            "く",
             "な"
           ],
           "choices_raw": [
-            "く",
             "い",
             "に",
+            "く",
             "な"
           ],
           "id": 2,
@@ -5247,14 +5247,14 @@
           "answer": "上手(じょうず)に日本語(にほんご)を話(はな)したい。",
           "answer_raw": "上手に日本語を話したい。",
           "choices": [
-            "上手(じょうず)に日本語(にほんご)を話(はな)したい。",
             "上手(じょうず)に日本語(にほんご)を話(はな)したいです。",
-            "上手(じょうず)な日本語(にほんご)を話(はな)したいです。"
+            "上手(じょうず)な日本語(にほんご)を話(はな)したいです。",
+            "上手(じょうず)に日本語(にほんご)を話(はな)したい。"
           ],
           "choices_raw": [
-            "上手に日本語を話したい。",
             "上手に日本語を話したいです。",
-            "上手な日本語を話したいです。"
+            "上手な日本語を話したいです。",
+            "上手に日本語を話したい。"
           ],
           "id": 3,
           "question_en": "Which option is the casual (plain) version of the target sentence?",
@@ -5298,17 +5298,17 @@
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
             "は",
-            "を"
+            "を",
+            "が"
           ],
           "choices_raw": [
-            "が",
             "は",
-            "を"
+            "を",
+            "が"
           ],
           "id": 1,
-          "question_en": "Choose the correct option to complete the Japanese sentence.",
+          "question_en": "Use the subject marker, not the topic marker, for what changed.",
           "question_jp": "天気(てんき)（　）よくなりました",
           "sentence_en": "The weather got better.",
           "type": "fill_blank"
@@ -5317,13 +5317,13 @@
           "answer": "ます",
           "answer_raw": "ます",
           "choices": [
-            "ます",
             "ました",
+            "ます",
             "ません"
           ],
           "choices_raw": [
-            "ます",
             "ました",
+            "ます",
             "ません"
           ],
           "id": 2,
@@ -5336,16 +5336,16 @@
           "answer": "静(しず)かになりました",
           "answer_raw": "静かになりました",
           "choices": [
-            "静(しず)かになりました",
-            "静(しず)かくなりました",
             "静(しず)かなりました",
-            "静(しず)かをなりました"
+            "静(しず)かをなりました",
+            "静(しず)かくなりました",
+            "静(しず)かになりました"
           ],
           "choices_raw": [
-            "静かになりました",
-            "静かくなりました",
             "静かなりました",
-            "静かをなりました"
+            "静かをなりました",
+            "静かくなりました",
+            "静かになりました"
           ],
           "id": 3,
           "question_en": "Choose the correct form meaning “became quiet.”",
@@ -5387,13 +5387,13 @@
           "answer": "ます",
           "answer_raw": "ます",
           "choices": [
-            "ます",
             "ました",
+            "ます",
             "ません"
           ],
           "choices_raw": [
-            "ます",
             "ました",
+            "ます",
             "ません"
           ],
           "id": 1,
@@ -5406,16 +5406,16 @@
           "answer": "お茶(ちゃ)にします。",
           "answer_raw": "お茶にします。",
           "choices": [
+            "お茶(ちゃ)をなります。",
             "お茶(ちゃ)にします。",
             "お茶(ちゃ)になります。",
-            "お茶(ちゃ)がします。",
-            "お茶(ちゃ)をなります。"
+            "お茶(ちゃ)がします。"
           ],
           "choices_raw": [
+            "お茶をなります。",
             "お茶にします。",
             "お茶になります。",
-            "お茶がします。",
-            "お茶をなります。"
+            "お茶がします。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “I will have tea.”",
@@ -5425,16 +5425,16 @@
           "answer": "短(みじか)く",
           "answer_raw": "短く",
           "choices": [
-            "短(みじか)く",
-            "短(みじか)い",
             "短(みじか)な",
-            "短(みじか)に"
+            "短(みじか)に",
+            "短(みじか)い",
+            "短(みじか)く"
           ],
           "choices_raw": [
-            "短く",
-            "短い",
             "短な",
-            "短に"
+            "短に",
+            "短い",
+            "短く"
           ],
           "id": 3,
           "question_en": "Choose the correct adverbial form before します.",
@@ -5477,16 +5477,16 @@
           "answer": "読(よ)むとき",
           "answer_raw": "読むとき",
           "choices": [
-            "読(よ)むとき",
             "読(よ)んだとき",
-            "読(よ)みますとき",
-            "読(よ)んでとき"
+            "読(よ)んでとき",
+            "読(よ)むとき",
+            "読(よ)みますとき"
           ],
           "choices_raw": [
-            "読むとき",
             "読んだとき",
-            "読みますとき",
-            "読んでとき"
+            "読んでとき",
+            "読むとき",
+            "読みますとき"
           ],
           "id": 1,
           "question_en": "Choose the form used for a habitual/simultaneous situation.",
@@ -5497,16 +5497,16 @@
           "answer": "日本(にほん)へ行(い)ったとき、富士山(ふじさん)を見(み)ました。",
           "answer_raw": "日本へ行ったとき、富士山を見ました。",
           "choices": [
-            "日本(にほん)へ行(い)ったとき、富士山(ふじさん)を見(み)ました。",
             "日本(にほん)へ行(い)くとき、富士山(ふじさん)を見(み)ました。",
-            "日本(にほん)へ行(い)ってとき、富士山(ふじさん)を見(み)ました。",
-            "日本(にほん)へ行(い)きますとき、富士山(ふじさん)を見(み)ました。"
+            "日本(にほん)へ行(い)ったとき、富士山(ふじさん)を見(み)ました。",
+            "日本(にほん)へ行(い)きますとき、富士山(ふじさん)を見(み)ました。",
+            "日本(にほん)へ行(い)ってとき、富士山(ふじさん)を見(み)ました。"
           ],
           "choices_raw": [
-            "日本へ行ったとき、富士山を見ました。",
             "日本へ行くとき、富士山を見ました。",
-            "日本へ行ってとき、富士山を見ました。",
-            "日本へ行きますとき、富士山を見ました。"
+            "日本へ行ったとき、富士山を見ました。",
+            "日本へ行きますとき、富士山を見ました。",
+            "日本へ行ってとき、富士山を見ました。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “When I went to Japan, I saw Mount Fuji.”",
@@ -5516,14 +5516,14 @@
           "answer": "困(こま)ったとき、先生(せんせい)に聞(き)きます。",
           "answer_raw": "困ったとき、先生に聞きます。",
           "choices": [
-            "困(こま)ったとき、先生(せんせい)に聞(き)きます。",
             "困(こま)るとき、先生(せんせい)を聞(き)きます。",
+            "困(こま)ったとき、先生(せんせい)に聞(き)きます。",
             "困(こま)ってとき、先生(せんせい)で聞(き)きます。",
             "困(こま)りましたとき、先生(せんせい)が聞(き)きます。"
           ],
           "choices_raw": [
-            "困ったとき、先生に聞きます。",
             "困るとき、先生を聞きます。",
+            "困ったとき、先生に聞きます。",
             "困ってとき、先生で聞きます。",
             "困りましたとき、先生が聞きます。"
           ],
@@ -5567,16 +5567,16 @@
           "answer": "寝(ね)る前(まえ)に",
           "answer_raw": "寝る前に",
           "choices": [
+            "寝(ね)ます前(まえ)に",
             "寝(ね)る前(まえ)に",
-            "寝(ね)た前(まえ)に",
             "寝(ね)て前(まえ)に",
-            "寝(ね)ます前(まえ)に"
+            "寝(ね)た前(まえ)に"
           ],
           "choices_raw": [
+            "寝ます前に",
             "寝る前に",
-            "寝た前に",
             "寝て前に",
-            "寝ます前に"
+            "寝た前に"
           ],
           "id": 1,
           "question_en": "Choose the dictionary-form construction meaning “before sleeping.”",
@@ -5587,16 +5587,16 @@
           "answer": "出(で)かける前(まえ)に電話(でんわ)します。",
           "answer_raw": "出かける前に電話します。",
           "choices": [
+            "出(で)かける後(あと)で電話(でんわ)します。",
             "出(で)かける前(まえ)に電話(でんわ)します。",
-            "出(で)かけた前(まえ)に電話(でんわ)します。",
             "出(で)かけて前(まえ)に電話(でんわ)します。",
-            "出(で)かける後(あと)で電話(でんわ)します。"
+            "出(で)かけた前(まえ)に電話(でんわ)します。"
           ],
           "choices_raw": [
+            "出かける後で電話します。",
             "出かける前に電話します。",
-            "出かけた前に電話します。",
             "出かけて前に電話します。",
-            "出かける後で電話します。"
+            "出かけた前に電話します。"
           ],
           "id": 2,
           "question_en": "Choose the sentence meaning “Before going out, I call.”",
@@ -5608,14 +5608,14 @@
           "choices": [
             "の",
             "が",
-            "を",
-            "で"
+            "で",
+            "を"
           ],
           "choices_raw": [
             "の",
             "が",
-            "を",
-            "で"
+            "で",
+            "を"
           ],
           "id": 3,
           "question_en": "Choose the particle required after a noun before 前に.",
@@ -5659,19 +5659,19 @@
           "answer_raw": "食べたあとで",
           "choices": [
             "食(た)べたあとで",
+            "食(た)べますあとで",
             "食(た)べるあとで",
-            "食(た)べてあとで",
-            "食(た)べますあとで"
+            "食(た)べてあとで"
           ],
           "choices_raw": [
             "食べたあとで",
+            "食べますあとで",
             "食べるあとで",
-            "食べてあとで",
-            "食べますあとで"
+            "食べてあとで"
           ],
           "id": 1,
           "question_en": "Choose the past-form construction meaning “after eating.”",
-          "question_jp": "ご飯(はん)を（　）、勉強(べんきょう)します。",
+          "question_jp": "ご飯(ごはん)を（　）、勉強(べんきょう)します。",
           "type": "fill_target_form"
         },
         {
@@ -5679,14 +5679,14 @@
           "answer_raw": "授業のあとで、家に帰ります。",
           "choices": [
             "授業(じゅぎょう)のあとで、家(いえ)に帰(かえ)ります。",
-            "授業(じゅぎょう)があとで、家(いえ)に帰(かえ)ります。",
             "授業(じゅぎょう)をあとで、家(いえ)に帰(かえ)ります。",
+            "授業(じゅぎょう)があとで、家(いえ)に帰(かえ)ります。",
             "授業(じゅぎょう)にあとで、家(いえ)に帰(かえ)ります。"
           ],
           "choices_raw": [
             "授業のあとで、家に帰ります。",
-            "授業があとで、家に帰ります。",
             "授業をあとで、家に帰ります。",
+            "授業があとで、家に帰ります。",
             "授業にあとで、家に帰ります。"
           ],
           "id": 2,
@@ -5697,16 +5697,16 @@
           "answer": "Finishing the movie",
           "answer_raw": "Finishing the movie",
           "choices": [
-            "Finishing the movie",
-            "Drinking coffee",
+            "The order is unknown",
             "Both happen at the same time",
-            "The order is unknown"
+            "Finishing the movie",
+            "Drinking coffee"
           ],
           "choices_raw": [
-            "Finishing the movie",
-            "Drinking coffee",
+            "The order is unknown",
             "Both happen at the same time",
-            "The order is unknown"
+            "Finishing the movie",
+            "Drinking coffee"
           ],
           "id": 3,
           "question_en": "Which action happens first?",
@@ -5749,36 +5749,36 @@
           "answer": "映画(えいが)を見(み)に行き(いき)ます",
           "answer_raw": "映画を見に行きます",
           "choices": [
+            "映画(えいが)を見(み)に行き(いき)ませんでした",
             "映画(えいが)を見(み)に行き(いき)ます",
-            "映画(えいが)を見(み)に行き(いき)ません",
             "映画(えいが)を見(み)に行き(いき)ました",
-            "映画(えいが)を見(み)に行き(いき)ませんでした"
+            "映画(えいが)を見(み)に行き(いき)ません"
           ],
           "choices_raw": [
+            "映画を見に行きませんでした",
             "映画を見に行きます",
-            "映画を見に行きません",
             "映画を見に行きました",
-            "映画を見に行きませんでした"
+            "映画を見に行きません"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "に",
           "answer_raw": "に",
           "choices": [
-            "に",
-            "で",
+            "が",
             "を",
-            "が"
+            "に",
+            "で"
           ],
           "choices_raw": [
-            "に",
-            "で",
+            "が",
             "を",
-            "が"
+            "に",
+            "で"
           ],
           "id": 2,
           "question_en": "Choose the particle marking purpose after the ます-stem.",
@@ -5789,15 +5789,15 @@
           "answer": "映画(えいが)を見(み)に行き(いき)ません",
           "answer_raw": "映画を見に行きません",
           "choices": [
+            "映画(えいが)を見(み)に行き(いき)ました",
             "映画(えいが)を見(み)に行き(いき)ません",
             "映画(えいが)を見(み)に行き(いき)ます",
-            "映画(えいが)を見(み)に行き(いき)ました",
             "映画(えいが)を見(み)に行き(いき)ませんでした"
           ],
           "choices_raw": [
+            "映画を見に行きました",
             "映画を見に行きません",
             "映画を見に行きます",
-            "映画を見に行きました",
             "映画を見に行きませんでした"
           ],
           "id": 3,
@@ -5841,36 +5841,36 @@
           "answer": "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)です",
           "answer_raw": "父は母より料理が上手です",
           "choices": [
-            "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)です",
+            "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)ではありませんでした",
             "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)ではありません",
             "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)でした",
-            "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)ではありませんでした"
+            "父(ちち)は母(はは)より料理(りょうり)が上手(じょうず)です"
           ],
           "choices_raw": [
-            "父は母より料理が上手です",
+            "父は母より料理が上手ではありませんでした",
             "父は母より料理が上手ではありません",
             "父は母より料理が上手でした",
-            "父は母より料理が上手ではありませんでした"
+            "父は母より料理が上手です"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct sentence for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_copula_time"
         },
         {
           "answer": "より",
           "answer_raw": "より",
           "choices": [
-            "より",
-            "まで",
             "ぐらい",
-            "だけ"
+            "より",
+            "だけ",
+            "まで"
           ],
           "choices_raw": [
-            "より",
-            "まで",
             "ぐらい",
-            "だけ"
+            "より",
+            "だけ",
+            "まで"
           ],
           "id": 2,
           "question_en": "Choose the comparative particle.",
@@ -5881,16 +5881,16 @@
           "answer": "この本(ほん)はあの本(ほん)よりおもしろいです。",
           "answer_raw": "この本はあの本よりおもしろいです。",
           "choices": [
-            "この本(ほん)はあの本(ほん)よりおもしろいです。",
-            "この本(ほん)よりあの本(ほん)はおもしろいです。",
+            "この本(ほん)はあの本(ほん)までおもしろいです。",
             "この本(ほん)はあの本(ほん)がよりおもしろいです。",
-            "この本(ほん)はあの本(ほん)までおもしろいです。"
+            "この本(ほん)はあの本(ほん)よりおもしろいです。",
+            "この本(ほん)よりあの本(ほん)はおもしろいです。"
           ],
           "choices_raw": [
-            "この本はあの本よりおもしろいです。",
-            "この本よりあの本はおもしろいです。",
+            "この本はあの本までおもしろいです。",
             "この本はあの本がよりおもしろいです。",
-            "この本はあの本までおもしろいです。"
+            "この本はあの本よりおもしろいです。",
+            "この本よりあの本はおもしろいです。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “This book is more interesting than that book.”",
@@ -5932,16 +5932,16 @@
           "answer": "どちら",
           "answer_raw": "どちら",
           "choices": [
-            "どちら",
-            "どこ",
+            "いつ",
             "だれ",
-            "いつ"
+            "どちら",
+            "どこ"
           ],
           "choices_raw": [
-            "どちら",
-            "どこ",
+            "いつ",
             "だれ",
-            "いつ"
+            "どちら",
+            "どこ"
           ],
           "id": 1,
           "question_en": "Choose the question word for comparing two items.",
@@ -5952,16 +5952,16 @@
           "answer": "犬(いぬ)のほうが好(す)きです。",
           "answer_raw": "犬のほうが好きです。",
           "choices": [
-            "犬(いぬ)のほうが好(す)きです。",
             "犬(いぬ)とほうが好(す)きです。",
             "犬(いぬ)より猫(ねこ)が好(す)きです。",
-            "犬(いぬ)がどちらです。"
+            "犬(いぬ)がどちらです。",
+            "犬(いぬ)のほうが好(す)きです。"
           ],
           "choices_raw": [
-            "犬のほうが好きです。",
             "犬とほうが好きです。",
             "犬より猫が好きです。",
-            "犬がどちらです。"
+            "犬がどちらです。",
+            "犬のほうが好きです。"
           ],
           "id": 2,
           "question_en": "Choose the natural answer meaning “I like dogs better.”",
@@ -5972,15 +5972,15 @@
           "answer_raw": "電車とバスとどちらが便利ですか。",
           "choices": [
             "電車(でんしゃ)とバスとどちらが便利(べんり)ですか。",
-            "電車(でんしゃ)よりバスとどこが便利(べんり)ですか。",
+            "電車(でんしゃ)とバスにどちらを便利(べんり)ですか。",
             "電車(でんしゃ)がバスがどちら便利(べんり)ですか。",
-            "電車(でんしゃ)とバスにどちらを便利(べんり)ですか。"
+            "電車(でんしゃ)よりバスとどこが便利(べんり)ですか。"
           ],
           "choices_raw": [
             "電車とバスとどちらが便利ですか。",
-            "電車よりバスとどこが便利ですか。",
+            "電車とバスにどちらを便利ですか。",
             "電車がバスがどちら便利ですか。",
-            "電車とバスにどちらを便利ですか。"
+            "電車よりバスとどこが便利ですか。"
           ],
           "id": 3,
           "question_en": "Choose the correct comparison question.",
@@ -6022,16 +6022,16 @@
           "answer": "いちばん",
           "answer_raw": "いちばん",
           "choices": [
-            "いちばん",
             "より",
+            "ぐらい",
             "どちら",
-            "ぐらい"
+            "いちばん"
           ],
           "choices_raw": [
-            "いちばん",
             "より",
+            "ぐらい",
             "どちら",
-            "ぐらい"
+            "いちばん"
           ],
           "id": 1,
           "question_en": "Choose the superlative expression meaning “the most.”",
@@ -6042,16 +6042,16 @@
           "answer": "で",
           "answer_raw": "で",
           "choices": [
-            "で",
-            "より",
+            "へ",
             "を",
-            "へ"
+            "より",
+            "で"
           ],
           "choices_raw": [
-            "で",
-            "より",
+            "へ",
             "を",
-            "へ"
+            "より",
+            "で"
           ],
           "id": 2,
           "question_en": "Choose the particle marking the comparison scope.",
@@ -6062,16 +6062,16 @@
           "answer": "クラスで田中(たなか)さんがいちばん背(せ)が高(たか)いです。",
           "answer_raw": "クラスで田中さんがいちばん背が高いです。",
           "choices": [
-            "クラスで田中(たなか)さんがいちばん背(せ)が高(たか)いです。",
             "田中(たなか)さんはクラスより背(せ)が高(たか)いです。",
-            "クラスと田中(たなか)さんとどちらが高(たか)いですか。",
-            "田中(たなか)さんがクラスぐらい高(たか)いです。"
+            "田中(たなか)さんがクラスぐらい高(たか)いです。",
+            "クラスで田中(たなか)さんがいちばん背(せ)が高(たか)いです。",
+            "クラスと田中(たなか)さんとどちらが高(たか)いですか。"
           ],
           "choices_raw": [
-            "クラスで田中さんがいちばん背が高いです。",
             "田中さんはクラスより背が高いです。",
-            "クラスと田中さんとどちらが高いですか。",
-            "田中さんがクラスぐらい高いです。"
+            "田中さんがクラスぐらい高いです。",
+            "クラスで田中さんがいちばん背が高いです。",
+            "クラスと田中さんとどちらが高いですか。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “Tanaka-san is the tallest in the class.”",
@@ -6114,19 +6114,19 @@
           "answer_raw": "休みの日は本を読んだり、テレビを見たりします",
           "choices": [
             "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりします",
+            "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりしませんでした",
             "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりしません",
-            "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりしました",
-            "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりしませんでした"
+            "休み(やすみ)の日(ひ)は本(ほん)を読(よ)んだり、テレビを見(み)たりしました"
           ],
           "choices_raw": [
             "休みの日は本を読んだり、テレビを見たりします",
+            "休みの日は本を読んだり、テレビを見たりしませんでした",
             "休みの日は本を読んだり、テレビを見たりしません",
-            "休みの日は本を読んだり、テレビを見たりしました",
-            "休みの日は本を読んだり、テレビを見たりしませんでした"
+            "休みの日は本を読んだり、テレビを見たりしました"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
@@ -6134,18 +6134,18 @@
           "answer_raw": "見たり",
           "choices": [
             "見(み)たり",
-            "見(み)てり",
+            "見(み)ますり",
             "見(み)るり",
-            "見(み)ますり"
+            "見(み)てり"
           ],
           "choices_raw": [
             "見たり",
-            "見てり",
+            "見ますり",
             "見るり",
-            "見ますり"
+            "見てり"
           ],
           "id": 2,
-          "question_en": "Choose the form used before り.",
+          "question_en": "Choose the correct たり-form of 見る to list an example activity.",
           "question_jp": "週末(しゅうまつ)は映画(えいが)を（　）、買(か)い物(もの)をしたりします。",
           "type": "fill_target_form"
         },
@@ -6153,16 +6153,16 @@
           "answer": "日曜日(にちようび)は本(ほん)を読(よ)んだり、音楽(おんがく)を聞(き)いたりします。",
           "answer_raw": "日曜日は本を読んだり、音楽を聞いたりします。",
           "choices": [
+            "日曜日(にちようび)は本(ほん)を読(よ)みたり、音楽(おんがく)を聞(き)きたりです。",
             "日曜日(にちようび)は本(ほん)を読(よ)んだり、音楽(おんがく)を聞(き)いたりします。",
             "日曜日(にちようび)は本(ほん)を読(よ)んで、音楽(おんがく)を聞(き)きますだけ。",
-            "日曜日(にちようび)は本(ほん)を読(よ)むたり、音楽(おんがく)を聞(き)くたりします。",
-            "日曜日(にちようび)は本(ほん)を読(よ)みたり、音楽(おんがく)を聞(き)きたりです。"
+            "日曜日(にちようび)は本(ほん)を読(よ)むたり、音楽(おんがく)を聞(き)くたりします。"
           ],
           "choices_raw": [
+            "日曜日は本を読みたり、音楽を聞きたりです。",
             "日曜日は本を読んだり、音楽を聞いたりします。",
             "日曜日は本を読んで、音楽を聞きますだけ。",
-            "日曜日は本を読むたり、音楽を聞くたりします。",
-            "日曜日は本を読みたり、音楽を聞きたりです。"
+            "日曜日は本を読むたり、音楽を聞くたりします。"
           ],
           "id": 3,
           "question_en": "Choose the sentence listing example activities.",
@@ -6204,16 +6204,16 @@
           "answer": "こと",
           "answer_raw": "こと",
           "choices": [
-            "こと",
-            "から",
             "まで",
-            "より"
+            "こと",
+            "より",
+            "から"
           ],
           "choices_raw": [
-            "こと",
-            "から",
             "まで",
-            "より"
+            "こと",
+            "より",
+            "から"
           ],
           "id": 1,
           "question_en": "Choose the nominalizer.",
@@ -6224,16 +6224,16 @@
           "answer": "の",
           "answer_raw": "の",
           "choices": [
-            "の",
-            "から",
+            "より",
             "まで",
-            "より"
+            "から",
+            "の"
           ],
           "choices_raw": [
-            "の",
-            "から",
+            "より",
             "まで",
-            "より"
+            "から",
+            "の"
           ],
           "id": 2,
           "question_en": "Choose the natural nominalizer for a liked activity.",
@@ -6244,16 +6244,16 @@
           "answer": "泳(およ)ぐのは楽(たの)しいです。",
           "answer_raw": "泳ぐのは楽しいです。",
           "choices": [
-            "泳(およ)ぐのは楽(たの)しいです。",
             "泳(およ)ぐから楽(たの)しいです。",
+            "泳(およ)ぐまで楽(たの)しいです。",
             "泳(およ)いで楽(たの)しいです。",
-            "泳(およ)ぐまで楽(たの)しいです。"
+            "泳(およ)ぐのは楽(たの)しいです。"
           ],
           "choices_raw": [
-            "泳ぐのは楽しいです。",
             "泳ぐから楽しいです。",
+            "泳ぐまで楽しいです。",
             "泳いで楽しいです。",
-            "泳ぐまで楽しいです。"
+            "泳ぐのは楽しいです。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “Swimming is fun.”",
@@ -6295,36 +6295,36 @@
           "answer": "スキーができます",
           "answer_raw": "スキーができます",
           "choices": [
-            "スキーができます",
-            "スキーができません",
+            "スキーができませんでした",
             "スキーができました",
-            "スキーができませんでした"
+            "スキーができます",
+            "スキーができません"
           ],
           "choices_raw": [
-            "スキーができます",
-            "スキーができません",
+            "スキーができませんでした",
             "スキーができました",
-            "スキーができませんでした"
+            "スキーができます",
+            "スキーができません"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "が",
           "answer_raw": "が",
           "choices": [
-            "が",
-            "を",
             "に",
-            "で"
+            "が",
+            "で",
+            "を"
           ],
           "choices_raw": [
-            "が",
-            "を",
             "に",
-            "で"
+            "が",
+            "で",
+            "を"
           ],
           "id": 2,
           "question_en": "Choose the particle used with an activity noun and できます.",
@@ -6335,16 +6335,16 @@
           "answer": "ここでコピーができます。",
           "answer_raw": "ここでコピーができます。",
           "choices": [
-            "ここでコピーができます。",
-            "ここでカードが使(つか)えます。",
             "ここでコピーをしますたいです。",
-            "ここでコピーにできます。"
+            "ここでコピーにできます。",
+            "ここでカードが使(つか)えます。",
+            "ここでコピーができます。"
           ],
           "choices_raw": [
-            "ここでコピーができます。",
-            "ここでカードが使えます。",
             "ここでコピーをしますたいです。",
-            "ここでコピーにできます。"
+            "ここでコピーにできます。",
+            "ここでカードが使えます。",
+            "ここでコピーができます。"
           ],
           "id": 3,
           "question_en": "Choose the sentence that matches Nができます.",
@@ -6386,20 +6386,20 @@
           "answer": "漢字(かんじ)を読む(よむ)ことができます",
           "answer_raw": "漢字を読むことができます",
           "choices": [
-            "漢字(かんじ)を読む(よむ)ことができます",
             "漢字(かんじ)を読む(よむ)ことができません",
             "漢字(かんじ)を読む(よむ)ことができました",
+            "漢字(かんじ)を読む(よむ)ことができます",
             "漢字(かんじ)を読む(よむ)ことができませんでした"
           ],
           "choices_raw": [
-            "漢字を読むことができます",
             "漢字を読むことができません",
             "漢字を読むことができました",
+            "漢字を読むことができます",
             "漢字を読むことができませんでした"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
@@ -6408,14 +6408,14 @@
           "choices": [
             "こと",
             "のに",
-            "から",
-            "まで"
+            "まで",
+            "から"
           ],
           "choices_raw": [
             "こと",
             "のに",
-            "から",
-            "まで"
+            "まで",
+            "から"
           ],
           "id": 2,
           "question_en": "Choose the nominalizer used before できます.",
@@ -6426,16 +6426,16 @@
           "answer": "泳(およ)ぐことができます。",
           "answer_raw": "泳ぐことができます。",
           "choices": [
-            "泳(およ)ぐことができます。",
-            "泳(およ)ぎことができます。",
             "泳(およ)いでことができます。",
-            "泳(およ)ぐことをできます。"
+            "泳(およ)ぐことをできます。",
+            "泳(およ)ぎことができます。",
+            "泳(およ)ぐことができます。"
           ],
           "choices_raw": [
-            "泳ぐことができます。",
-            "泳ぎことができます。",
             "泳いでことができます。",
-            "泳ぐことをできます。"
+            "泳ぐことをできます。",
+            "泳ぎことができます。",
+            "泳ぐことができます。"
           ],
           "id": 3,
           "question_en": "Choose the sentence meaning “I can swim.”",
@@ -6477,35 +6477,35 @@
           "answer": "漢字(かんじ)が少し(すこし)読め(よめ)ます",
           "answer_raw": "漢字が少し読めます",
           "choices": [
-            "漢字(かんじ)が少し(すこし)読め(よめ)ます",
             "漢字(かんじ)が少し(すこし)読め(よめ)ません",
+            "漢字(かんじ)が少し(すこし)読め(よめ)ます",
             "漢字(かんじ)が少し(すこし)読め(よめ)ました",
             "漢字(かんじ)が少し(すこし)読め(よめ)ませんでした"
           ],
           "choices_raw": [
-            "漢字が少し読めます",
             "漢字が少し読めません",
+            "漢字が少し読めます",
             "漢字が少し読めました",
             "漢字が少し読めませんでした"
           ],
           "hint_en": "Target: present aff",
           "id": 1,
-          "question_en": "Choose the correct polite verb form for today (今日).",
+          "question_en": "Choose the polite nonpast affirmative form.",
           "type": "mc_masu_conjugation_time"
         },
         {
           "answer": "書(か)けます",
           "answer_raw": "書けます",
           "choices": [
-            "書(か)けます",
-            "書(か)きます",
             "書(か)かれます",
+            "書(か)きます",
+            "書(か)けます",
             "書(か)くできます"
           ],
           "choices_raw": [
-            "書けます",
-            "書きます",
             "書かれます",
+            "書きます",
+            "書けます",
             "書くできます"
           ],
           "id": 2,
@@ -6516,16 +6516,16 @@
           "answer": "食(た)べられます",
           "answer_raw": "食べられます",
           "choices": [
-            "食(た)べられます",
-            "食(た)べれます",
+            "食(た)べできます",
             "食(た)べります",
-            "食(た)べできます"
+            "食(た)べられます",
+            "食(た)べれます"
           ],
           "choices_raw": [
-            "食べられます",
-            "食べれます",
+            "食べできます",
             "食べります",
-            "食べできます"
+            "食べられます",
+            "食べれます"
           ],
           "id": 3,
           "question_en": "Choose the standard potential form of 食(た)べる.",
@@ -6543,7 +6543,7 @@
     "notes": [
       "Translated Indonesian text to English (titles, categories, example translations).",
       "Normalized Japanese example spacing and filled romaji fields.",
-      "Added 3 fill-in-the-blank quizzes per lesson."
+      "Includes three graded questions per lesson (multiple choice or fill-in)."
     ],
     "review_sources": [
       "grammar_n5-teacher-corrected.json",

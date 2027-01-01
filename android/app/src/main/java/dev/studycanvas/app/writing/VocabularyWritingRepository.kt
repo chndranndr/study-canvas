@@ -32,6 +32,9 @@ class VocabularyJsonDataSource {
                     reading = obj.getString("reading"),
                     meaningEn = obj.optJSONObject("glossEn")?.getString("base") ?: obj.getString("meaning_en"),
                     level = obj.optString("level", defaultLevel),
+                    kanaVariants = obj.optJSONArray("kanaVariants")?.let { a ->
+                        List(a.length()) { j -> a.getString(j) }.filter { it.isNotBlank() }.distinct()
+                    }.orEmpty(),
                 ),
             )
         }
@@ -53,7 +56,7 @@ class JsonVocabularyWritingRepository(
                 category = "Vocabulary",
                 promptEn = "Write Japanese for: \"${entry.meaningEn}\"",
                 hint = "Reading: ${entry.reading}",
-                acceptedAnswers = listOf(entry.word, entry.reading).distinct(),
+                acceptedAnswers = (listOf(entry.word, entry.reading) + entry.kanaVariants).distinct(),
             )
         }
     }

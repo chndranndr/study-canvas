@@ -9,7 +9,7 @@ The product is designed as an **Android-only, local-first app** for the MVP. Lea
 
 - [`docs/PRD.md`](docs/PRD.md) — product requirements, learning model, UX principles, MVP phases, and definition of done
 - [`docs/architecture.md`](docs/architecture.md) — local-first Android architecture and layer boundaries
-- [`docs/deterministic-sentence-generator-plan.md`](docs/deterministic-sentence-generator-plan.md) — implementation and verification notes ([#13](https://github.com/chndranndr/study-canvas/issues/13)) for offline lexicon enrichment, deterministic sentence generation (N5 shipped on this branch, N4–N1 deferred), E2E scenarios, and formal verification
+- [`docs/deterministic-sentence-generator-plan.md`](docs/deterministic-sentence-generator-plan.md) — implementation and verification notes ([#13](https://github.com/chndranndr/study-canvas/issues/13)) for offline lexicon enrichment, deterministic sentence generation (N5 generated sentence practice; N4–N1 curated offline practice), E2E scenarios, and formal verification
 
 ## Architecture
 
@@ -53,7 +53,7 @@ A learner should be able to complete many exercises on the same canvas with mini
 
 Curated JSON owns:
 
-- canonical grammar entries (`GrammarEntry`: 72 N5 lessons first, with phased expansion toward N4–N1);
+- canonical grammar entries (`GrammarEntry`: 72 N5 lessons and curated starter packs for N4–N1);
 - canonical titles, categories, patterns, base explanations, reviewed examples, and 3 curated quizzes per lesson (`choices_raw` and `answer_raw`);
 - enriched JLPT vocabulary (morphology, semantic tags, valency frames, clean English glosses) and grammar sentence templates.
 
@@ -74,15 +74,15 @@ Local deterministic code owns:
 
 ## Practice on a tablet
 
-Open **Study** and choose one of the 72 N5 lessons. The first visit creates ten exercises locally. Reopening the lesson restores the saved batch. Use **View lesson** to expand the native reference text or **More → Jump to quiz** for the curated questions.
+Open **Study**, choose the JLPT level, then select Grammar, Vocabulary, or Kanji. N5 grammar creates ten offline sentence-production exercises on the first visit and restores the saved batch on reopening. N4–N1 grammar uses curated examples and keyed offline quizzes, rather than unreviewed generated sentences. Reopening a lesson restores its saved learning evidence. Use the separate vocabulary and kanji views to search a word or character without displaying the full list at once.
 
 Write on the answer line with the pen. **Hint** reveals vocabulary, the grammar pattern, then a kana reading. **Check** grades the recognized text locally. Use a finger to pan or two fingers to zoom. Freehand notes and highlights stay separate from graded ink. Undo and redo apply to notes.
 
 Choose **More → Generate 10 offline** for a fresh batch. Earlier attempts stay in history and do not count toward the new batch. To use Gemini for explicit regeneration, configure a key in **Settings** and turn on the Gemini switch. A failed request leaves the previous batch available.
 
-## N5 curriculum
+## JLPT-oriented curriculum
 
-The writing dataset contains 738 entries. The generator uses 179 reviewed entries with slot constraints and English glosses. See the [N5 template audit](docs/n5-template-audit.md) for coverage and bilingual examples. N4 through N1 are outside this release.
+N5 retains its 738 vocabulary entries and 179 reviewed generator lexemes. See the [N5 template audit](docs/n5-template-audit.md) for coverage, bilingual examples, and the latest data corrections. N4–N1 add level-scoped curated grammar, vocabulary and writing packs. These are unofficial study selections, not an exhaustive official exam syllabus. See [curriculum readiness and coverage](docs/curriculum-readiness.md) and [advanced kanji sources](docs/advanced-kanji.md).
 
 Edit the N5 grammar, vocabulary, lexicon and template inputs in `data/raw/`, then run these commands from the repository root.
 
@@ -120,3 +120,7 @@ python scripts/repo.py gc --dry-run
 See [`docs/index.md`](docs/index.md) for the repository map, source-of-truth links, smoke path, and maintenance workflow. `doctor` is the required pre-handoff check; `gc --dry-run` reports only reproducible Android build/cache output.
 
 On Windows, `dev` starts the configured tablet emulator; on other hosts it builds the debug APK through the Gradle wrapper.
+
+## Third-party curriculum data
+
+The software licence does not add restrictions to separately licensed dictionary, level-list and stroke-order components. See [kanji source notices](android/app/src/main/assets/licenses/kanji/NOTICE.txt) and [vocabulary source notices](android/app/src/main/assets/licenses/vocabulary-sources.txt) for terms and attribution.
