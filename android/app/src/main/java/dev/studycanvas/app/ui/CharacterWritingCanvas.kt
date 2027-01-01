@@ -746,7 +746,7 @@ private fun CharacterPracticeRow(
             ) {
                 Button(
                     onClick = ::checkBox,
-                    enabled = strokes.isNotEmpty() && !isChecking,
+                    enabled = isHydrated && strokes.isNotEmpty() && !isChecking,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = FantasyTheme.colors.wine,
                         contentColor = Color.White,
@@ -756,7 +756,7 @@ private fun CharacterPracticeRow(
                 }
                 OutlinedButton(
                     onClick = ::clearBox,
-                    enabled = strokes.isNotEmpty() || evaluation != null,
+                    enabled = isHydrated && (strokes.isNotEmpty() || evaluation != null),
                 ) {
                     Text("Hapus")
                 }

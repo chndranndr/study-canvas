@@ -1581,22 +1581,24 @@ fun StudyCanvasScreen(
     }
     val book = remember(lesson.id) { Notebook() }
     fun moveElement(elementId: String, deltaPx: Offset) {
+        val current = lessonState?.takeIf { it.id == selectedLessonId } ?: return
         val deltaWorld = viewport.screenDeltaToWorld(deltaPx, density)
-        lessonState = lesson.copy(
-            elements = lesson.elements.map { element ->
+        lessonState = current.copy(
+            elements = current.elements.map { element ->
                 if (element.id == elementId && element.movable) element.copy(position = element.position + deltaWorld) else element
             },
         )
     }
 
     fun persistElement(elementId: String) {
-        val element = lesson.elements.firstOrNull { it.id == elementId } ?: return
+        val current = lessonState?.takeIf { it.id == selectedLessonId } ?: return
+        val element = current.elements.firstOrNull { it.id == elementId } ?: return
         if (!element.movable) return
         syncState = SyncState.SAVING
         persistenceScope.launch {
             runCatching {
                 repository.saveLayout(
-                    lessonId = lesson.id,
+                    lessonId = current.id,
                     layouts = listOf(CanvasElementLayout(element.id, element.position)),
                 )
             }.onSuccess {
